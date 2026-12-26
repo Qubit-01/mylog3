@@ -2,11 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { LogScope } from '../../generated/prisma/enums.js';
 import { LogRow, PrismaService } from '../prisma/prisma.service';
 import { CreateLogDto } from './dto/create-log.dto';
-import {
-  LogListDto,
-  LogListResultDto,
-  LogMineListDto,
-} from './dto/log-list.dto';
+import { LogListDto, LogListResultDto, LogMineListDto } from './dto/log-list.dto';
 import { LogDto } from './dto/log.dto';
 import { UpdateLogDto } from './dto/update-log.dto';
 
@@ -53,10 +49,7 @@ export class LogService {
    * 我的列表：当前用户的全部 log（PRIVATE + PUBLIC）
    * - 服务端 userId 覆盖客户端同名筛选，确保鉴权边界
    */
-  async listMine(
-    userId: number,
-    dto: LogMineListDto,
-  ): Promise<LogListResultDto> {
+  async listMine(userId: number, dto: LogMineListDto): Promise<LogListResultDto> {
     // where 是前后端共享 Prisma 类型的内部契约，非法条件保留 Prisma 原始 500。
     const items = await this.prisma.log.findMany({
       where: { ...dto.where, userId },
@@ -75,10 +68,7 @@ export class LogService {
     const log = await this.prisma.log.findFirst({
       where: {
         id,
-        OR: [
-          { scope: LogScope.PUBLIC },
-          ...(userId === undefined ? [] : [{ userId }]),
-        ],
+        OR: [{ scope: LogScope.PUBLIC }, ...(userId === undefined ? [] : [{ userId }])],
       },
     });
     if (!log) throw new NotFoundException('Log 不存在');
@@ -94,8 +84,7 @@ export class LogService {
         data: { ...rest, ...(logAt && { logAt: new Date(logAt) }) },
       })
       .catch((e: { code?: string }) => {
-        if (e.code === 'P2025')
-          throw new NotFoundException('Log 不存在或无权操作');
+        if (e.code === 'P2025') throw new NotFoundException('Log 不存在或无权操作');
         throw e;
       }) as Promise<LogDto>;
   }

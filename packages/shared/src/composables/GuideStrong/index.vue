@@ -3,7 +3,7 @@
 默认有平滑切换
 -->
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed } from 'vue';
 
 /**
  * 蒙版样式，会应用到蒙层上的css
@@ -11,26 +11,26 @@ import { computed } from 'vue'
  */
 type MaskAttr = {
   /** 宽度 */
-  width: string
+  width: string;
   /** 高度 */
-  height: string
+  height: string;
   /** 距离可视区域顶部的距离 */
-  top?: string
+  top?: string;
   /** 距离可视区域左边的距离，如果传入了isCenter，不用定义left */
-  left?: string
+  left?: string;
   /** 其他需要自定义的css参数 */
-  [key: string]: string | undefined
-}
+  [key: string]: string | undefined;
+};
 const props = defineProps<{
   /** 步数 */
-  step: number
+  step: number;
   /** 每一布的蒙层参数 */
-  attrList: (() => MaskAttr)[]
+  attrList: (() => MaskAttr)[];
   /** 蒙层是否要去除平滑切换，低端机上会掉帧 */
-  noSmooth?: boolean
-}>()
+  noSmooth?: boolean;
+}>();
 /** 点击框内外触发的事件 */
-const emits = defineEmits(['clickInner', 'clickMask'])
+const emits = defineEmits(['clickInner', 'clickMask']);
 
 /**
  * 蒙层样式
@@ -40,15 +40,15 @@ const maskStyle = computed<MaskAttr>(() => {
   const attr = props.attrList[props.step]?.() ?? {
     width: '0.1px',
     height: '0.1px',
-  }
+  };
   if (!attr.width || attr.width === '0px') {
-    attr.width = '0.1px'
+    attr.width = '0.1px';
   }
   if (!attr.height || attr.height === '0px') {
-    attr.height = '0.1px'
+    attr.height = '0.1px';
   }
-  return attr
-})
+  return attr;
+});
 </script>
 
 <template>

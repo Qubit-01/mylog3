@@ -5,89 +5,86 @@ sign-in-qq QQ 登录回调页：
 - 个人页发起的绑定授权自动绑定原账号，完成后回到个人页。
 -->
 <script lang="ts" setup>
-import { bindQq, callbackQq, signIn, signUpQq } from '@/api'
+import { bindQq, callbackQq, signIn, signUpQq } from '@/api';
 
-definePage({ meta: { title: 'QQ 登录' } })
+definePage({ meta: { title: 'QQ 登录' } });
 
-const route = useRoute()
+const route = useRoute();
 /** 授权回调或自动绑定失败时在页面展示的提示 */
-const error = ref('')
+const error = ref('');
 /** 未绑定时是否展开已有账号的登录表单 */
-const showSignIn = ref(false)
+const showSignIn = ref(false);
 /** 正在使用 QQ 资料创建账号 */
-const registering = ref(false)
+const registering = ref(false);
 /** 个人页发起绑定时的回跳地址，绑定失败后用于返回原页面 */
-const bindingRedirect = ref('')
+const bindingRedirect = ref('');
 /** 仅未绑定账号的 QQ 需要保留回调资料，供用户选择登录或注册 */
-const qq = shallowRef<Awaited<ReturnType<typeof callbackQq>>>()
+const qq = shallowRef<Awaited<ReturnType<typeof callbackQq>>>();
 /** 回调页离开后不再强制跳转；已发出的请求可自然结束。 */
-let shouldRedirect = true
+let shouldRedirect = true;
 
 /** 完成 QQ 登录流程；离开回调页后不再强制跳转 */
 const completeQqSignIn = (redirect: string) => {
-  if (!shouldRedirect) return
-  location.replace(redirect)
-}
+  if (!shouldRedirect) return;
+  location.replace(redirect);
+};
 
 /** 从本地 Error 或后端异常契约中读取适合页面展示的消息 */
 const getErrorMessage = (cause: unknown) => {
-  const message = (cause as { message?: string | string[] }).message
-  return Array.isArray(message)
-    ? message.join('；')
-    : (message ?? 'QQ 登录失败，请返回重试')
-}
+  const message = (cause as { message?: string | string[] }).message;
+  return Array.isArray(message) ? message.join('；') : (message ?? 'QQ 登录失败，请返回重试');
+};
 
 /** 放弃当前 QQ 登录并返回本站登录页；个人页发起的绑定返回原页面 */
 const redirectToSignIn = () => {
-  location.replace(bindingRedirect.value || '/sign-in')
-}
+  location.replace(bindingRedirect.value || '/sign-in');
+};
 
 /** 使用 QQ 昵称和头像创建本站账号并登录 */
 const signUp = async () => {
-  registering.value = true
+  registering.value = true;
   try {
-    await signUpQq()
-    completeQqSignIn(qq.value!.redirect)
+    await signUpQq();
+    completeQqSignIn(qq.value!.redirect);
   } catch {
     /* 错误提示由 api middleware 兜底 */
   } finally {
-    registering.value = false
+    registering.value = false;
   }
-}
+};
 
 /** 登录已有本站账号后，绑定当前 QQ 并跳回原页面 */
 const signInAndBind = async (payload: Parameters<typeof signIn>[0]) => {
-  await signIn(payload)
-  await bindQq()
-  completeQqSignIn(qq.value!.redirect)
-}
+  await signIn(payload);
+  await bindQq();
+  completeQqSignIn(qq.value!.redirect);
+};
 
 /** 校验回调后按发起入口完成绑定、登录或展示账号选择 */
 onMounted(async () => {
   try {
     const result = await callbackQq({
       code: typeof route.query.code === 'string' ? route.query.code : undefined,
-      state:
-        typeof route.query.state === 'string' ? route.query.state : undefined,
-    })
+      state: typeof route.query.state === 'string' ? route.query.state : undefined,
+    });
     if (result.binding) {
-      bindingRedirect.value = result.redirect
-      await bindQq()
-      completeQqSignIn(result.redirect)
+      bindingRedirect.value = result.redirect;
+      await bindQq();
+      completeQqSignIn(result.redirect);
     } else if (!result.profile) {
-      completeQqSignIn(result.redirect)
+      completeQqSignIn(result.redirect);
     } else {
-      qq.value = result
+      qq.value = result;
     }
   } catch (cause) {
-    error.value = getErrorMessage(cause)
+    error.value = getErrorMessage(cause);
   }
-})
+});
 
 /** 离开回调页后不再强制跳转；短期 QQ 身份由服务端自动过期 */
 onBeforeRouteLeave(() => {
-  shouldRedirect = false
-})
+  shouldRedirect = false;
+});
 </script>
 
 <template>
@@ -116,12 +113,8 @@ onBeforeRouteLeave(() => {
       </template>
       <template v-else>
         <p class="tip">你有本站账号吗？</p>
-        <ElButton type="primary" @click="showSignIn = true">
-          有，登录并绑定
-        </ElButton>
-        <ElButton :loading="registering" @click="signUp">
-          没有，注册并登录
-        </ElButton>
+        <ElButton type="primary" @click="showSignIn = true"> 有，登录并绑定 </ElButton>
+        <ElButton :loading="registering" @click="signUp"> 没有，注册并登录 </ElButton>
       </template>
     </div>
   </div>

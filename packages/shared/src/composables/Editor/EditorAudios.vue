@@ -6,56 +6,54 @@
 - 仅维护编辑状态和本地试听地址，不负责上传或删除远端资源。
 -->
 <script lang="ts" setup>
-import type { AudioResource } from './utils'
-import { toResourceUrl } from 'shared/cos'
-import { vEllipsis } from 'shared/ellipsis'
-import { ElMessage, type UploadProps, type UploadUserFile } from 'element-plus'
-import { Delete, Headset, Plus } from '@element-plus/icons-vue'
+import type { AudioResource } from './utils';
+import { toResourceUrl } from 'shared/cos';
+import { vEllipsis } from 'shared/ellipsis';
+import { ElMessage, type UploadProps, type UploadUserFile } from 'element-plus';
+import { Delete, Headset, Plus } from '@element-plus/icons-vue';
 
 /** 带业务资源字段的音频上传文件 */
-type AudioFile = UploadUserFile & AudioResource
+type AudioFile = UploadUserFile & AudioResource;
 
 /** 音频编辑列表；本地待上传项通过 `raw` 保留原始 File */
 const audios = defineModel<AudioFile[]>({
   required: true,
-})
+});
 
 /** 获取音频试听地址；既有项解析远端 key，本地项直接使用 blob URL */
 const audioUrl = (file: UploadUserFile) => {
-  if (file.raw) return file.url
-  const audio = audios.value.find((item) => item.uid === file.uid)
-  return toResourceUrl(audio?.url ?? file.url ?? '')
-}
+  if (file.raw) return file.url;
+  const audio = audios.value.find((item) => item.uid === file.uid);
+  return toResourceUrl(audio?.url ?? file.url ?? '');
+};
 
 /** 释放本地试听 blob URL，避免反复选文件后残留 */
 const revoke = (file: UploadUserFile) => {
-  if (!file.url?.startsWith('blob:')) return
-  URL.revokeObjectURL(file.url)
-  file.url = undefined
-}
+  if (!file.url?.startsWith('blob:')) return;
+  URL.revokeObjectURL(file.url);
+  file.url = undefined;
+};
 
 /** 选择后校验类型并生成本地试听地址；类型不符直接从列表移除 */
 const onChange: UploadProps['onChange'] = (_file) => {
   if (!_file.raw?.type.startsWith('audio/')) {
-    ElMessage.warning('只能添加音频')
-    audios.value = audios.value.filter((item) => item.uid !== _file.uid)
-    return
+    ElMessage.warning('只能添加音频');
+    audios.value = audios.value.filter((item) => item.uid !== _file.uid);
+    return;
   }
 
-  const audio = audios.value.find((item) => item.uid === _file.uid)
-  if (!audio) return
+  const audio = audios.value.find((item) => item.uid === _file.uid);
+  if (!audio) return;
   Object.assign(audio, {
     type: 'audio',
     url: audio.url ?? URL.createObjectURL(_file.raw),
-  })
-}
+  });
+};
 
 /** 本地音频移除时回收试听地址 */
 watch(audios, (value, oldValue) => {
-  oldValue
-    .filter((old) => !value.some((file) => file.uid === old.uid))
-    .forEach(revoke)
-})
+  oldValue.filter((old) => !value.some((file) => file.uid === old.uid)).forEach(revoke);
+});
 </script>
 
 <template>
@@ -79,9 +77,7 @@ watch(audios, (value, oldValue) => {
             circle
             size="small"
             text
-            @click.stop="
-              audios = audios.filter((item) => item.uid !== file.uid)
-            "
+            @click.stop="audios = audios.filter((item) => item.uid !== file.uid)"
           />
         </div>
         <audio :src="audioUrl(file)" controls preload="metadata" />

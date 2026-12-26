@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import PictureImg from '@pet/quantum.PictureImg'
+import { ref } from 'vue';
+import PictureImg from '@pet/quantum.PictureImg';
 // import examplePic from './assets/example.jpg?preset=modern';
 
 // 示例图片对象，项目中应该是由插件自动转换生成
@@ -14,23 +14,19 @@ const demoSrc = {
     avif: 'https://p4-plat.wsukwai.com/kcdn/cdn-kcdn112543/wishTravel/share/num1.png',
     webp: 'https://p4-plat.wsukwai.com/kcdn/cdn-kcdn112543/wishTravel/share/num2.png',
   },
-}
+};
 
 const onLoad = (text?: string) => {
-  console.log('load', text)
-}
+  console.log('load', text);
+};
 
-const $lazyBox = ref<HTMLDivElement>()
+const $lazyBox = ref<HTMLDivElement>();
 </script>
 
 <template>
   <div>imgAttrs 添加的属性会直接被添加到 img 标签上</div>
 
-  <PictureImg
-    :src="demoSrc"
-    :imgAttrs="{ class: 'img-class' }"
-    @load="onLoad('本地图')"
-  />
+  <PictureImg :src="demoSrc" :imgAttrs="{ class: 'img-class' }" @load="onLoad('本地图')" />
   <hr />
   <PictureImg
     src="https://static.yximgs.com/udata/pkg/frontend-explore/pet/assets/gallery-bg1-8ef45b7e.webp"

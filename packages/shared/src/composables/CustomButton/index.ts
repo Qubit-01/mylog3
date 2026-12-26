@@ -1,3 +1,3 @@
-import CustomButton from './index.vue'
+import CustomButton from './index.vue';
 
-export default CustomButton
+export default CustomButton;

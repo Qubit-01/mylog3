@@ -1,105 +1,54 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { menuData } from './data'
-import MultiMenu from '../index.vue'
-import type { MultiMenuData } from '..'
+import { ref } from 'vue';
+import { menuData } from './data';
+import MultiMenu from '../index.vue';
+import type { MultiMenuData } from '..';
 
 const menuProps = ref<{
-  show: boolean
-  position: 'lt' | 'lb' | 'rt' | 'rb' | 'tl' | 'tr' | 'bl' | 'br'
-  relativeEl: string | HTMLElement
+  show: boolean;
+  position: 'lt' | 'lb' | 'rt' | 'rb' | 'tl' | 'tr' | 'bl' | 'br';
+  relativeEl: string | HTMLElement;
 }>({
   show: false,
   position: 'lt',
   relativeEl: '',
-})
+});
 
-const menu = ref<MultiMenuData[]>(menuData)
+const menu = ref<MultiMenuData[]>(menuData);
 
 const pushItem = () => {
   setTimeout(() => {
     menu.value.push({
       type: 'item',
       text: '新菜单项',
-    })
-  }, 2000)
-}
+    });
+  }, 2000);
+};
 
-const enter = (
-  event: Event,
-  position: 'lt' | 'lb' | 'rt' | 'rb' | 'tl' | 'tr' | 'bl' | 'br',
-) => {
+const enter = (event: Event, position: 'lt' | 'lb' | 'rt' | 'rb' | 'tl' | 'tr' | 'bl' | 'br') => {
   menuProps.value = {
     show: true,
     position,
     relativeEl: event.target as HTMLElement,
-  }
-}
+  };
+};
 
 const leave = () => {
-  menuProps.value.show = false
-}
+  menuProps.value.show = false;
+};
 </script>
 
 <template>
   <div class="demo">
     <button @click="pushItem">2秒后添加菜单项</button>
-    <div
-      class="item lt"
-      @pointerenter="enter($event, 'lt')"
-      @pointerleave="leave"
-    >
-      lt
-    </div>
-    <div
-      class="item lb"
-      @pointerenter="enter($event, 'lb')"
-      @pointerleave="leave"
-    >
-      lb
-    </div>
-    <div
-      class="item rt"
-      @pointerenter="enter($event, 'rt')"
-      @pointerleave="leave"
-    >
-      rt
-    </div>
-    <div
-      class="item rb"
-      @pointerenter="enter($event, 'rb')"
-      @pointerleave="leave"
-    >
-      rb
-    </div>
-    <div
-      class="item tl"
-      @pointerenter="enter($event, 'tl')"
-      @pointerleave="leave"
-    >
-      tl
-    </div>
-    <div
-      class="item tr"
-      @pointerenter="enter($event, 'tr')"
-      @pointerleave="leave"
-    >
-      tr
-    </div>
-    <div
-      class="item bl"
-      @pointerenter="enter($event, 'bl')"
-      @pointerleave="leave"
-    >
-      bl
-    </div>
-    <div
-      class="item br"
-      @pointerenter="enter($event, 'br')"
-      @pointerleave="leave"
-    >
-      br
-    </div>
+    <div class="item lt" @pointerenter="enter($event, 'lt')" @pointerleave="leave">lt</div>
+    <div class="item lb" @pointerenter="enter($event, 'lb')" @pointerleave="leave">lb</div>
+    <div class="item rt" @pointerenter="enter($event, 'rt')" @pointerleave="leave">rt</div>
+    <div class="item rb" @pointerenter="enter($event, 'rb')" @pointerleave="leave">rb</div>
+    <div class="item tl" @pointerenter="enter($event, 'tl')" @pointerleave="leave">tl</div>
+    <div class="item tr" @pointerenter="enter($event, 'tr')" @pointerleave="leave">tr</div>
+    <div class="item bl" @pointerenter="enter($event, 'bl')" @pointerleave="leave">bl</div>
+    <div class="item br" @pointerenter="enter($event, 'br')" @pointerleave="leave">br</div>
     <MultiMenu
       :menu="menu"
       :show="menuProps.show"

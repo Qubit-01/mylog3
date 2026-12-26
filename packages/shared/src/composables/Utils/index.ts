@@ -1,5 +1,5 @@
-import { isClient, camelize } from '@vueuse/core'
-import type { CSSProperties } from 'vue'
+import { isClient, camelize } from '@vueuse/core';
+import type { CSSProperties } from 'vue';
 
 /**
  * 获取元素css属性值
@@ -7,24 +7,21 @@ import type { CSSProperties } from 'vue'
  * @param styleName css属性名
  * @returns 属性值，找不到返回空字符串
  */
-export const getStyle = (
-  element: HTMLElement,
-  styleName: keyof CSSProperties,
-): string => {
-  if (!isClient || !element || !styleName) return ''
+export const getStyle = (element: HTMLElement, styleName: keyof CSSProperties): string => {
+  if (!isClient || !element || !styleName) return '';
 
-  let key = camelize(styleName)
-  if (key === 'float') key = 'cssFloat'
+  let key = camelize(styleName);
+  if (key === 'float') key = 'cssFloat';
   try {
-    const style = (element.style as any)[key]
-    if (style) return style
+    const style = (element.style as any)[key];
+    if (style) return style;
     // 如果没有，尝试获取计算样式
-    const computed: any = document.defaultView?.getComputedStyle(element, '')
-    return computed ? computed[key] : ''
+    const computed: any = document.defaultView?.getComputedStyle(element, '');
+    return computed ? computed[key] : '';
   } catch {
-    return (element.style as any)[key]
+    return (element.style as any)[key];
   }
-}
+};
 
 /**
  * 获取元素距离文档顶部的距离
@@ -33,16 +30,16 @@ export const getStyle = (
  * @returns 元素距离文档顶部的距离
  */
 export const getOffsetTop = (el: HTMLElement) => {
-  let offset = 0
-  let parent = el
+  let offset = 0;
+  let parent = el;
 
   while (parent) {
-    offset += parent.offsetTop
-    parent = parent.offsetParent as HTMLElement
+    offset += parent.offsetTop;
+    parent = parent.offsetParent as HTMLElement;
   }
 
-  return offset
-}
+  return offset;
+};
 
 /**
  * 获取元素距离容器顶部的距离
@@ -51,12 +48,9 @@ export const getOffsetTop = (el: HTMLElement) => {
  * @param containerEl 容器元素
  * @returns 元素距离容器顶部的距离
  */
-export const getOffsetTopDistance = (
-  el: HTMLElement,
-  containerEl: HTMLElement,
-) => {
-  return Math.abs(getOffsetTop(el) - getOffsetTop(containerEl))
-}
+export const getOffsetTopDistance = (el: HTMLElement, containerEl: HTMLElement) => {
+  return Math.abs(getOffsetTop(el) - getOffsetTop(containerEl));
+};
 
 /**
  * 格式化数字，保留小数点后1位
@@ -67,21 +61,21 @@ export const getOffsetTopDistance = (
  * @returns 格式化后的数字
  */
 export const formatCount = (count: any): number | string | undefined => {
-  const num = Number(count)
+  const num = Number(count);
   if (Number.isNaN(num)) {
-    console.warn('formatCount: count 不是数字', count)
-    return undefined
+    console.warn('formatCount: count 不是数字', count);
+    return undefined;
   }
 
-  const tenThousand = 1e4
+  const tenThousand = 1e4;
   if (num < tenThousand) {
-    return num
+    return num;
   }
 
-  const billion = 1e8
+  const billion = 1e8;
   if (num < billion) {
-    return +(num / tenThousand).toFixed(1) + '万'
+    return +(num / tenThousand).toFixed(1) + '万';
   }
 
-  return +(num / billion).toFixed(1) + '亿'
-}
+  return +(num / billion).toFixed(1) + '亿';
+};

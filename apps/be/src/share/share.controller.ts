@@ -1,10 +1,5 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import {
-  ApiBody,
-  ApiCreatedResponse,
-  ApiOkResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Auth, UserId } from '../auth/auth.guard';
 import { LogListResultDto } from '../log/dto/log-list.dto';
 import { CreateShareDto, ShareTokenDto } from './dto/create-share.dto';
@@ -24,10 +19,7 @@ export class ShareController {
     type: ShareTokenDto,
     description: '创建成功，返回加密分享凭证',
   })
-  create(
-    @UserId() userId: number,
-    @Body() dto: CreateShareDto,
-  ): Promise<ShareTokenDto> {
+  create(@UserId() userId: number, @Body() dto: CreateShareDto): Promise<ShareTokenDto> {
     return this.shareService.create(userId, dto);
   }
 

@@ -4,15 +4,15 @@ EditorTime 记录时间编辑器：
 -->
 <script lang="ts" setup>
 /** 草稿中的 ISO 格式记录时间 */
-const time = defineModel<string>({ required: true })
+const time = defineModel<string>({ required: true });
 
 /** 日期选择器读写 Date，写回时转换为 ISO 字符串 */
 const value = computed({
   get: () => new Date(time.value),
   set: (v: Date) => {
-    time.value = v.toISOString()
+    time.value = v.toISOString();
   },
-})
+});
 </script>
 
 <template>

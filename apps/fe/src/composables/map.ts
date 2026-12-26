@@ -1,11 +1,11 @@
-import '@amap/amap-jsapi-types'
+import '@amap/amap-jsapi-types';
 
 Object.assign(globalThis, {
   /** 高德安全配置：由线上 Nginx 代理追加 securityJsCode */
   _AMapSecurityConfig: {
     serviceHost: 'https://mylog.ink/_AMapService',
   },
-})
+});
 
 /**
  * 获取高德 JS API；官方 Loader 内部复用已加载资源，多处地图不会重复请求 SDK。
@@ -24,13 +24,13 @@ export const getAMap = (): Promise<typeof AMap> =>
         // 'AMap.Scale',
       ],
     }),
-  )
+  );
 
 /** `AMap.LngLat` 对象转 `[lng, lat]` 元组，方便与高德接口的 `Vector2` 参数互通 */
-export const l2v = (p: AMap.LngLat): AMap.Vector2 => [p.lng, p.lat]
+export const l2v = (p: AMap.LngLat): AMap.Vector2 => [p.lng, p.lat];
 
 /** 兜底坐标：成都天府广场 */
-const 天府广场: AMap.Vector2 = [104.065739, 30.657452]
+const 天府广场: AMap.Vector2 = [104.065739, 30.657452];
 
 /****************
  * 定位
@@ -47,7 +47,7 @@ const 天府广场: AMap.Vector2 = [104.065739, 30.657452]
  * 默认 PC 端先精确 IP 定位、失败后浏览器定位，手机端反之。
  * @see https://lbs.amap.com/api/javascript-api-v2/documentation#geolocation
  */
-let _geolocation: Promise<AMap.Geolocation> | null = null
+let _geolocation: Promise<AMap.Geolocation> | null = null;
 /** 获取共享定位控件，首次调用后复用同一个加载请求 */
 export const getGeolocation = () =>
   (_geolocation ??= getAMap().then(
@@ -67,7 +67,7 @@ export const getGeolocation = () =>
         panToLocation: false, // 定位成功后，是否把定位得到的坐标设置为地图中心点坐标 true
         // zoomToAccuracy: false,  // 定位成功且显示精度范围时，是否把地图视野调整到正好显示精度范围 false
       }),
-  ))
+  ));
 
 /**
  * IP定位: 根据IP返回对应城市信息。不要权限，但有代理时不会返回结果
@@ -80,17 +80,17 @@ export const getGeolocation = () =>
  *   no_data => 代表检索返回0结果，result空对象
  */
 export const getCityByIp = async (ip?: string) => {
-  const AMap = await getAMap()
+  const AMap = await getAMap();
   return new Promise<AMap.CitySearchResult>((resolve, reject) => {
-    const citySearch = new AMap.CitySearch()
+    const citySearch = new AMap.CitySearch();
     const cb = (status: string, result: AMap.CitySearchResult) => {
-      console.info('getCityByIp', status, result)
-      if (status === 'complete' && result.info === 'OK') resolve(result)
-      else reject({ status, result })
-    }
-    ip ? citySearch.getCityByIp(ip, cb) : citySearch.getLocalCity(cb)
-  })
-}
+      console.info('getCityByIp', status, result);
+      if (status === 'complete' && result.info === 'OK') resolve(result);
+      else reject({ status, result });
+    };
+    ip ? citySearch.getCityByIp(ip, cb) : citySearch.getLocalCity(cb);
+  });
+};
 
 /**
  * 获取精确位置，有失败几率，浏览器定位，要权限。有几率失败，可能是因为没给权限
@@ -102,56 +102,54 @@ export const getCityByIp = async (ip?: string) => {
  *     originMessage: "User denied Geolocation"
  */
 export const getPositionByGeo = async (gl?: AMap.Geolocation) => {
-  const geolocation = gl ?? (await getGeolocation())
+  const geolocation = gl ?? (await getGeolocation());
   return new Promise<{ position: AMap.LngLat }>((resolve, reject) => {
     geolocation.getCurrentPosition((status, result) => {
-      console.info('getPositionByGeo', status, result)
-      status === 'complete' ? resolve(result) : reject({ status, result })
-    })
-  })
-}
+      console.info('getPositionByGeo', status, result);
+      status === 'complete' ? resolve(result) : reject({ status, result });
+    });
+  });
+};
 
 /**
  * 获取当前城市信息，浏览器定位，不要权限。而且在使用代理时，也会通过ip返回结果，有几率失败
  * @returns Promise<{position坐标数组, ...}>
  */
 export const getCityInfoByGeo = async (gl?: AMap.Geolocation) => {
-  const geolocation = gl ?? (await getGeolocation())
+  const geolocation = gl ?? (await getGeolocation());
   return new Promise<{ position: AMap.Vector2 }>((resolve, reject) => {
     geolocation.getCityInfo((status: string, result: any) => {
-      console.info('getCityInfoByGeo', status, result)
-      status === 'complete' ? resolve(result) : reject({ status, result })
-    })
-  })
-}
+      console.info('getCityInfoByGeo', status, result);
+      status === 'complete' ? resolve(result) : reject({ status, result });
+    });
+  });
+};
 
 /** 不管有没有权限都要给出一个坐标，天府广场兜底 */
 export const getPosition = async (gl?: AMap.Geolocation) =>
   getPositionByGeo(gl)
     .then((res) => l2v(res.position))
-    .catch(() =>
-      getCityInfoByGeo(gl).then((res) => res.position as AMap.Vector2),
-    )
+    .catch(() => getCityInfoByGeo(gl).then((res) => res.position as AMap.Vector2))
     .catch(() => getCityByIp().then((res) => l2v(res.bounds.getCenter())))
-    .catch(() => 天府广场)
+    .catch(() => 天府广场);
 
 /** 坐标转描述 */
 export const getAddress = async (p: AMap.Vector2) => {
-  const AMap = await getAMap()
+  const AMap = await getAMap();
   const geocoder = new AMap.Geocoder({
     // city: '',
     // radius: 1000,
     // batch: false,
     // extensions: 'all',
-  })
+  });
   return new Promise<AMap.ReGeocoderResult['regeocode']>((resolve, reject) => {
     geocoder.getAddress(p, (status, result) => {
       status === 'complete' && result.info === 'OK'
         ? resolve(result.regeocode)
-        : reject([status, result])
-    })
-  })
-}
+        : reject([status, result]);
+    });
+  });
+};
 
 /**
  * 连接 Vue 生命周期与高德地图实例。
@@ -163,20 +161,18 @@ export const useAMap = (
   container: Readonly<Ref<HTMLDivElement | null>>,
   options?: AMap.MapOptions,
 ) => {
-  const map = shallowRef<AMap.Map>()
-  const geolocation = shallowRef<AMap.Geolocation>()
-  const error = ref('')
+  const map = shallowRef<AMap.Map>();
+  const geolocation = shallowRef<AMap.Geolocation>();
+  const error = ref('');
   // 已解析的颜色模式（'dark' | 'light'，auto 会被 VueUse 自动解析）
-  const mode = useColorMode()
-  const mapStyle = computed(
-    () => `amap://styles/${mode.value === 'dark' ? 'dark' : 'normal'}`,
-  )
+  const mode = useColorMode();
+  const mapStyle = computed(() => `amap://styles/${mode.value === 'dark' ? 'dark' : 'normal'}`);
 
   onMounted(async () => {
     try {
       // 1. 等待 SDK 加载完成后再确认容器仍然存在
-      const AMap = await getAMap()
-      if (!container.value) return
+      const AMap = await getAMap();
+      if (!container.value) return;
 
       // 2. 创建地图并挂载专用定位控件
       map.value = new AMap.Map(container.value, {
@@ -184,7 +180,7 @@ export const useAMap = (
         // center: 天府广场,
         mapStyle: mapStyle.value,
         ...options,
-      })
+      });
 
       // 定位控件与地图强绑定：坐标系偏移、marker、精度圈都依赖 map 上下文，随 map 一起销毁
       // 也作为编程式定位入口（`getPositionByGeo(geolocation)` 等）——同一实例既是控件又是工具
@@ -192,23 +188,23 @@ export const useAMap = (
         enableHighAccuracy: true, // 是否使用高精度定位，默认:true
         timeout: 10000, // 超过10秒后停止定位，默认：无穷大
         panToLocation: false,
-      })
-      geolocation.value.addTo(map.value)
-      geolocation.value.hide()
+      });
+      geolocation.value.addTo(map.value);
+      geolocation.value.hide();
 
       // 3. 将地图中心移到定位结果或兜底坐标
-      map.value.setCenter(await getPosition(geolocation.value), true)
+      map.value.setCenter(await getPosition(geolocation.value), true);
     } catch (e) {
-      error.value = e instanceof Error ? e.message : '高德地图加载失败'
+      error.value = e instanceof Error ? e.message : '高德地图加载失败';
     }
-  })
+  });
 
   // 颜色模式变化时同步切换底图
-  watch(mapStyle, (style) => map.value?.setMapStyle(style))
+  watch(mapStyle, (style) => map.value?.setMapStyle(style));
 
   onUnmounted(() => {
-    map.value?.destroy()
-  })
+    map.value?.destroy();
+  });
 
   return {
     /** 当前地图实例；SDK 加载与组件挂载完成前为空 */
@@ -217,5 +213,5 @@ export const useAMap = (
     geolocation,
     /** 地图初始化失败信息，空字符串表示无错误 */
     error,
-  }
-}
+  };
+};

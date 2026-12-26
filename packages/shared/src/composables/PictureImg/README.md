@@ -19,7 +19,7 @@
 使用官方 `as=picture` 作为入口，只给它补默认 `w` 和 `format`。用户在 import 里显式传入的 `w` / `format` 会覆盖这里的默认值。
 
 ```ts
-import { imagetools } from 'vite-imagetools'
+import { imagetools } from 'vite-imagetools';
 
 export default defineConfig({
   plugins: [
@@ -30,13 +30,13 @@ export default defineConfig({
           return new URLSearchParams({
             w: '640;1280;1920',
             format: `avif;webp;${url.pathname.split('.').pop()}`,
-          })
+          });
         }
-        return new URLSearchParams()
+        return new URLSearchParams();
       },
     }),
   ],
-})
+});
 ```
 
 3. 根据上面的配置添加全局类型： `vite-env.d.ts`
@@ -44,11 +44,11 @@ export default defineConfig({
 这一步是避免 TS 把 `?as=picture` 当成普通图片 URL。
 
 ```ts
-type Picture = import('vite-imagetools').Picture
+type Picture = import('vite-imagetools').Picture;
 
 declare module '*as=picture' {
-  const src: Picture
-  export default src
+  const src: Picture;
+  export default src;
 }
 ```
 
@@ -60,8 +60,8 @@ declare module '*as=picture' {
 
 ```html
 <script setup lang="ts">
-  import PictureImg from 'shared/PictureImg'
-  import examplePic from './components/example.jpg?as=picture'
+  import PictureImg from 'shared/PictureImg';
+  import examplePic from './components/example.jpg?as=picture';
 </script>
 
 <template>
@@ -83,8 +83,8 @@ as=picture
 如果某张图需要单独控制尺寸或格式，直接在后面追加官方参数覆盖默认值：
 
 ```ts
-import bannerPic from './banner.jpg?w=768;1440;1920&as=picture'
-import jpgOnlyPic from './cover.jpg?format=webp;jpg&as=picture'
+import bannerPic from './banner.jpg?w=768;1440;1920&as=picture';
+import jpgOnlyPic from './cover.jpg?format=webp;jpg&as=picture';
 ```
 
 PictureImg 的 `src` 接收一个对象，如：
@@ -100,7 +100,7 @@ PictureImg 的 `src` 接收一个对象，如：
 
 ```html
 <script setup lang="ts">
-  import PictureImg from 'shared/PictureImg'
+  import PictureImg from 'shared/PictureImg';
 </script>
 
 <template>
@@ -119,10 +119,7 @@ PictureImg 的 `src` 接收一个对象，如：
      使用的 IntersectionObserver，可以进行更精细化的控制，如 { rootMargin: '-50px 0px -50px 0px' }
      详情见 https://developer.mozilla.org/zh-CN/docs/Web/API/IntersectionObserver/IntersectionObserver
     -->
-  <PictureImg
-    src="https://example.com/1.png"
-    :lazy="{ rootMargin: '-50px 0px -50px 0px' }"
-  />
+  <PictureImg src="https://example.com/1.png" :lazy="{ rootMargin: '-50px 0px -50px 0px' }" />
 
   <!-- 加载出错重试，传入错误重试次数，默认不重试，每次重试间隔 1s -->
   <PictureImg src="https://example.com/1.png" :retry="3" />

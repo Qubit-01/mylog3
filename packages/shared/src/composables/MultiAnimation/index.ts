@@ -1,3 +1,3 @@
-import MultiAnimation from './index.vue'
+import MultiAnimation from './index.vue';
 
-export default MultiAnimation
+export default MultiAnimation;

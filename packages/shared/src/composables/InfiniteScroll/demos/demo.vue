@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import vInfiniteScroll from '..'
-import { ref } from 'vue'
+import vInfiniteScroll from '..';
+import { ref } from 'vue';
 
-const count = ref(0)
+const count = ref(0);
 const load = () => {
-  count.value += 2
-}
+  count.value += 2;
+};
 </script>
 
 <template>

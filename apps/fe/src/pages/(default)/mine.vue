@@ -5,49 +5,44 @@ mine 我的日志页：
 - 滚动到底部自动加载下一页。
 -->
 <script lang="ts" setup>
-import { Share } from '@element-plus/icons-vue'
-import type { TimelineItemProps } from 'element-plus'
-import { createShare, type Log, type Where } from '@/api'
-import { useLogList } from '@/stores/log'
+import { Share } from '@element-plus/icons-vue';
+import type { TimelineItemProps } from 'element-plus';
+import { createShare, type Log, type Where } from '@/api';
+import { useLogList } from '@/stores/log';
 
 /** 时间线包含年份、日期和日志三种节点 */
 interface TimelineEntry extends TimelineItemProps {
   /** 跨分页更新时保持稳定的节点 key */
-  key: string
+  key: string;
   /** 仅 Log 节点携带的数据，年份与日期节点不设置 */
-  log?: Log
+  log?: Log;
 }
 
-definePage({ meta: { auth: true, title: '我的' } })
+definePage({ meta: { auth: true, title: '我的' } });
 
-const { copy } = useClipboard({ legacy: true })
+const { copy } = useClipboard({ legacy: true });
 
 /** 0 是全部，-1 是自定义筛选，正数预留给已保存的筛选 */
-const whereId = ref(0)
+const whereId = ref(0);
 /** 自定义筛选编辑中的完整 Prisma where */
-const where = ref<Where>()
+const where = ref<Where>();
 /** 当前实际应用于列表的 where；未选择自定义筛选时不附加条件 */
-const activeWhere = computed(() =>
-  whereId.value < 0 ? where.value : undefined,
-)
-const { logs, footerText, loading, fetchMore, refresh } = useLogList(
-  'mine',
-  activeWhere,
-)
+const activeWhere = computed(() => (whereId.value < 0 ? where.value : undefined));
+const { logs, footerText, loading, fetchMore, refresh } = useLogList('mine', activeWhere);
 
 /** 分享确认框是否显示 */
-const shareVisible = ref(false)
+const shareVisible = ref(false);
 /** 是否创建随筛选结果变化的动态分享；默认 false 即固定当前列表 */
-const dynamicShare = ref(false)
+const dynamicShare = ref(false);
 /** 创建分享与复制链接是否正在执行 */
-const sharing = ref(false)
+const sharing = ref(false);
 
 /** 将 Log 列表转换为 Element Plus 可直接渲染的扁平时间线节点 */
 const timelineItems = computed<TimelineEntry[]>(() => {
-  const items: TimelineEntry[] = []
+  const items: TimelineEntry[] = [];
 
   for (const [index, log] of logs.value.entries()) {
-    const logAt = dayjs(log.logAt)
+    const logAt = dayjs(log.logAt);
 
     if (index === 0 || !logAt.isSame(logs.value[index - 1]?.logAt, 'year')) {
       items.push({
@@ -56,7 +51,7 @@ const timelineItems = computed<TimelineEntry[]>(() => {
         type: 'success',
         size: 'large',
         placement: 'top',
-      })
+      });
     }
 
     if (index === 0 || !logAt.isSame(logs.value[index - 1]?.logAt, 'day')) {
@@ -64,7 +59,7 @@ const timelineItems = computed<TimelineEntry[]>(() => {
         key: `day-${log.id}`,
         timestamp: logAt.format('YYYY-MM-DD'),
         placement: 'top',
-      })
+      });
     }
 
     items.push({
@@ -72,44 +67,43 @@ const timelineItems = computed<TimelineEntry[]>(() => {
       log,
       hideTimestamp: true,
       color: 'transparent',
-    })
+    });
   }
 
-  return items
-})
+  return items;
+});
 
 /** 每次打开确认框都恢复为默认的固定分享 */
 const openShare = () => {
-  dynamicShare.value = false
-  shareVisible.value = true
-}
+  dynamicShare.value = false;
+  shareVisible.value = true;
+};
 
 /** 创建当前筛选分享，成功后复制完整公开链接并关闭确认框 */
 const submitShare = async () => {
-  if (sharing.value) return
-  sharing.value = true
+  if (sharing.value) return;
+  sharing.value = true;
   try {
     const { token } = await createShare({
       dynamic: dynamicShare.value,
       where: where.value,
-    })
-    const url = new URL('/share', window.location.origin)
-    url.searchParams.set('token', token)
-    await copy(url.href)
-    shareVisible.value = false
-    ElMessage.success('分享链接已复制')
+    });
+    const url = new URL('/share', window.location.origin);
+    url.searchParams.set('token', token);
+    await copy(url.href);
+    shareVisible.value = false;
+    ElMessage.success('分享链接已复制');
   } finally {
-    sharing.value = false
+    sharing.value = false;
   }
-}
+};
 
 /** 将指定 Log ID 直接追加到当前 where 的排除条件 */
 const exclude = ({ id }: Log) => {
-  const excluded =
-    typeof where.value?.id === 'object' ? (where.value.id.notIn ?? []) : []
-  if (excluded.includes(id)) return
-  where.value = { ...where.value, id: { notIn: [...excluded, id] } }
-}
+  const excluded = typeof where.value?.id === 'object' ? (where.value.id.notIn ?? []) : [];
+  if (excluded.includes(id)) return;
+  where.value = { ...where.value, id: { notIn: [...excluded, id] } };
+};
 </script>
 
 <template>
@@ -143,25 +137,15 @@ const exclude = ({ id }: Log) => {
     <LogFilter v-show="whereId === -1" v-model="where" :loading />
     <!-- 按年和日期分组，仅筛选时允许排除单条记录 -->
     <ElTimeline class="timeline">
-      <ElTimelineItem
-        v-for="{ key, log, ...props } in timelineItems"
-        :key="key"
-        v-bind="props"
-      >
+      <ElTimelineItem v-for="{ key, log, ...props } in timelineItems" :key="key" v-bind="props">
         <LogCard v-if="log" :log hide-meta>
           <template v-if="whereId === -1" #tail>
-            <ElButton class="exclude" size="small" @click.stop="exclude(log)">
-              排除
-            </ElButton>
+            <ElButton class="exclude" size="small" @click.stop="exclude(log)"> 排除 </ElButton>
           </template>
         </LogCard>
       </ElTimelineItem>
 
-      <ElTimelineItem
-        v-if="footerText"
-        :timestamp="footerText"
-        placement="top"
-      />
+      <ElTimelineItem v-if="footerText" :timestamp="footerText" placement="top" />
     </ElTimeline>
 
     <!-- 选择固定结果或动态分享 -->
@@ -172,18 +156,10 @@ const exclude = ({ id }: Log) => {
       align-center
       append-to-body
     >
-      <ElSwitch
-        v-model="dynamicShare"
-        active-text="动态分享"
-        inactive-text="固定分享"
-      />
+      <ElSwitch v-model="dynamicShare" active-text="动态分享" inactive-text="固定分享" />
       <template #footer>
-        <ElButton :disabled="sharing" @click="shareVisible = false">
-          取消
-        </ElButton>
-        <ElButton type="primary" :loading="sharing" @click="submitShare">
-          创建并复制链接
-        </ElButton>
+        <ElButton :disabled="sharing" @click="shareVisible = false"> 取消 </ElButton>
+        <ElButton type="primary" :loading="sharing" @click="submitShare"> 创建并复制链接 </ElButton>
       </template>
     </ElDialog>
   </ElScrollbar>

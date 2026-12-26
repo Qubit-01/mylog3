@@ -1,36 +1,36 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { debounce } from 'lodash-unified'
+import { ref } from 'vue';
+import { debounce } from 'lodash-unified';
 
 const props = defineProps<{
   /** 禁用状态 */
-  disable?: boolean
+  disable?: boolean;
   /** 去除默认按下动画，按下动效需要自定义时 */
-  noDefaultActive?: boolean
+  noDefaultActive?: boolean;
   /* 扫光动效 */
-  shine?: boolean
+  shine?: boolean;
   /* 呼吸动效 */
-  breath?: boolean
+  breath?: boolean;
   /* 防抖时间间隔，默认200ms */
-  debounceWait?: number
-}>()
+  debounceWait?: number;
+}>();
 
 const emit = defineEmits<{
   /** 点击事件 */
-  (e: 'click', params: Event): void
+  (e: 'click', params: Event): void;
   /** 禁用时的点击事件 */
-  (e: 'disabled-click', params: Event): void
-}>()
+  (e: 'disabled-click', params: Event): void;
+}>();
 
 // 按下状态
-const active = ref(false)
+const active = ref(false);
 
 // 添加了防抖的点击事件
 const clickDebounce = debounce((e: Event) => {
-  props.disable ? emit('disabled-click', e) : emit('click', e)
-}, props.debounceWait)
+  props.disable ? emit('disabled-click', e) : emit('click', e);
+}, props.debounceWait);
 
-defineExpose({ active })
+defineExpose({ active });
 </script>
 
 <template>

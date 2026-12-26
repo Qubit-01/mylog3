@@ -1,25 +1,25 @@
-import { createApp } from 'vue'
-import './style.scss'
-import App from './App.vue'
+import { createApp } from 'vue';
+import './style.scss';
+import App from './App.vue';
 
-import { router } from './router'
+import { router } from './router';
 
-import { createPinia } from 'pinia'
+import { createPinia } from 'pinia';
 
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import 'dayjs/locale/zh-cn'
-import * as ElementIcons from '@element-plus/icons-vue'
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+import zhCn from 'element-plus/es/locale/lang/zh-cn';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import 'dayjs/locale/zh-cn';
+import * as ElementIcons from '@element-plus/icons-vue';
 
-const app = createApp(App)
-app.use(createPinia())
-app.use(router)
+const app = createApp(App);
+app.use(createPinia());
+app.use(router);
 
-app.use(ElementPlus, { locale: zhCn })
+app.use(ElementPlus, { locale: zhCn });
 for (const [k, c] of Object.entries(ElementIcons)) {
-  app.component(k, c)
+  app.component(k, c);
 }
 
-app.mount('#app')
+app.mount('#app');

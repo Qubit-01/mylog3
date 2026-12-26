@@ -1,4 +1,4 @@
-import type { MultiMenuData } from '..'
+import type { MultiMenuData } from '..';
 
 export const menuData: MultiMenuData[] = [
   {
@@ -143,4 +143,4 @@ export const menuData: MultiMenuData[] = [
       },
     ],
   },
-]
+];

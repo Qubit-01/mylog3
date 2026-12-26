@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import MarkdownViewer from './MarkdownViewer.vue'
+import MarkdownViewer from './MarkdownViewer.vue';
 
 const content = ref(`# MarkdownViewer
 
@@ -11,7 +11,7 @@ const content = ref(`# MarkdownViewer
 \`\`\`ts
 const message = 'hello markdown'
 \`\`\`
-`)
+`);
 </script>
 
 <template>

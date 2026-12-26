@@ -4,64 +4,61 @@ AuthSignInUp 登录注册表单：
 - 通过可选 v-model 与异步提交回调将流程控制留给宿主。
 -->
 <script lang="ts" setup>
-import { createCaptcha, type signIn, type signUp } from '@/api'
+import { createCaptcha, type signIn, type signUp } from '@/api';
 
 /** 当前登录或注册标签；宿主未控制时默认显示登录 */
-const activeTab = defineModel<'signIn' | 'signUp'>({ default: 'signIn' })
+const activeTab = defineModel<'signIn' | 'signUp'>({ default: 'signIn' });
 
 const { submitSignIn, submitSignUp } = defineProps<{
   /** 执行宿主提供的登录流程；失败时应 reject */
-  submitSignIn: (payload: Parameters<typeof signIn>[0]) => Promise<void>
+  submitSignIn: (payload: Parameters<typeof signIn>[0]) => Promise<void>;
   /** 执行宿主提供的注册流程；失败时应 reject */
-  submitSignUp?: (payload: Parameters<typeof signUp>[0]) => Promise<void>
-}>()
+  submitSignUp?: (payload: Parameters<typeof signUp>[0]) => Promise<void>;
+}>();
 
 /** 登录表单；与注册表单隔离，避免切换标签时复用密码 */
-const signInForm = reactive({ name: '', pswd: '' })
+const signInForm = reactive({ name: '', pswd: '' });
 /** 注册表单；captchaId 在提交时从当前验证码补入 */
-const signUpForm = reactive({ name: '', pswd: '', captcha: '' })
+const signUpForm = reactive({ name: '', pswd: '', captcha: '' });
 /** 二次确认密码，仅用于前端校验，不参与提交 */
-const pswdConfirm = ref('')
+const pswdConfirm = ref('');
 
 /** 当前一次性验证码；svg 包成 dataURL 用 <img> 渲染，避免 v-html */
-const captcha = ref<Awaited<ReturnType<typeof createCaptcha>>>()
+const captcha = ref<Awaited<ReturnType<typeof createCaptcha>>>();
 /** 当前验证码图片地址；尚未加载时为空字符串 */
 const captchaSrc = computed(() =>
-  captcha.value
-    ? `data:image/svg+xml;utf8,${encodeURIComponent(captcha.value.svg)}`
-    : '',
-)
+  captcha.value ? `data:image/svg+xml;utf8,${encodeURIComponent(captcha.value.svg)}` : '',
+);
 /** 获取一张新的验证码 */
-const refreshCaptcha = async () => (captcha.value = await createCaptcha())
+const refreshCaptcha = async () => (captcha.value = await createCaptcha());
 
 /** 提交登录表单 */
 const onSignIn = async () => {
   try {
-    await submitSignIn(signInForm)
+    await submitSignIn(signInForm);
   } catch {
     /* 错误提示由 api middleware 兜底 */
   }
-}
+};
 
 /** 校验并提交注册表单；失败后刷新一次性验证码 */
 const onSignUp = async () => {
-  if (!submitSignUp) return
-  if (signUpForm.name.includes('@')) return ElMessage.error('用户名不能包含 @')
-  if (signUpForm.pswd !== pswdConfirm.value)
-    return ElMessage.error('两次密码不一致')
-  if (!captcha.value) return ElMessage.warning('验证码加载中，请稍后')
+  if (!submitSignUp) return;
+  if (signUpForm.name.includes('@')) return ElMessage.error('用户名不能包含 @');
+  if (signUpForm.pswd !== pswdConfirm.value) return ElMessage.error('两次密码不一致');
+  if (!captcha.value) return ElMessage.warning('验证码加载中，请稍后');
 
   try {
-    await submitSignUp({ ...signUpForm, captchaId: captcha.value.id })
+    await submitSignUp({ ...signUpForm, captchaId: captcha.value.id });
   } catch {
-    void refreshCaptcha()
+    void refreshCaptcha();
   }
-}
+};
 
 /** 切到注册标签时自动拉取验证码 */
 watch(activeTab, (mode) => mode === 'signUp' && refreshCaptcha(), {
   immediate: true,
-})
+});
 </script>
 
 <template>

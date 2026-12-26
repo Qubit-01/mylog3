@@ -97,9 +97,7 @@ export class CosService {
     const region = process.env.CosRegion;
 
     if (!secretId || !secretKey || !bucket || !region) {
-      throw new Error(
-        'COS 配置缺失，请检查 CosSecretId / CosSecretKey / CosBucket / CosRegion',
-      );
+      throw new Error('COS 配置缺失，请检查 CosSecretId / CosSecretKey / CosBucket / CosRegion');
     }
 
     this.config = {

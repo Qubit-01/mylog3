@@ -4,15 +4,15 @@ LogCardAudios 日志卡片音频：
 - 仅负责只读播放，不包含上传、删除等编辑能力。
 -->
 <script lang="ts" setup>
-import { Headset } from '@element-plus/icons-vue'
-import { toResourceUrl } from 'shared/cos'
-import { vEllipsis } from 'shared/ellipsis'
-import type { LogAudio } from '@/api'
+import { Headset } from '@element-plus/icons-vue';
+import { toResourceUrl } from 'shared/cos';
+import { vEllipsis } from 'shared/ellipsis';
+import type { LogAudio } from '@/api';
 
 const { audios } = defineProps<{
   /** 当前 Log 的音频列表 */
-  audios: LogAudio[]
-}>()
+  audios: LogAudio[];
+}>();
 </script>
 
 <template>

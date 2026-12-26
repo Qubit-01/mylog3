@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import GuideStrong from '../index.vue'
+import { ref } from 'vue';
+import GuideStrong from '../index.vue';
 
 /** 控制步数 */
-const step = ref(-1)
+const step = ref(-1);
 /** 由返回蒙层参数的函数组成的列表 */
 const attrList = [
   () => ({
@@ -20,55 +20,55 @@ const attrList = [
   }),
   // 动态获取元素的位置宽高
   () => {
-    const rect = document.querySelector(`.demo>.start`)?.getBoundingClientRect()
+    const rect = document.querySelector(`.demo>.start`)?.getBoundingClientRect();
     return {
       width: (rect?.width ?? 0) + 16 + 'px',
       height: (rect?.height ?? 0) + 16 + 'px',
       left: (rect?.left ?? 0) - 8 + 'px',
       top: (rect?.top ?? 0) - 8 + 'px',
-    }
+    };
   },
   // 动态获取元素的位置宽高
   () => {
-    const rect = document.querySelector(`.demo>.box1`)?.getBoundingClientRect()
+    const rect = document.querySelector(`.demo>.box1`)?.getBoundingClientRect();
     return {
       width: (rect?.width ?? 0) + 16 + 'px',
       height: (rect?.height ?? 0) + 16 + 'px',
       left: (rect?.left ?? 0) - 8 + 'px',
       top: (rect?.top ?? 0) - 8 + 'px',
-    }
+    };
   },
   // 要先滚动在引导，这里用await模拟滚动延时
   () => {
-    const rect = document.querySelector(`.demo>.box2`)?.getBoundingClientRect()
+    const rect = document.querySelector(`.demo>.box2`)?.getBoundingClientRect();
     return {
       width: (rect?.width ?? 0) + 16 + 'px',
       height: (rect?.height ?? 0) + 16 + 'px',
       left: (rect?.left ?? 0) - 8 + 'px',
       top: (rect?.top ?? 0) - 8 + 'px',
-    }
+    };
   },
-]
+];
 
 const prev = () => {
-  step.value--
-}
+  step.value--;
+};
 
 const next = () => {
   // 切第四步前，滚动到box2
   if (step.value === 3) {
-    document.querySelector(`.demo>.box2`)?.scrollIntoView(false)
-    window.scrollBy(0, 40)
+    document.querySelector(`.demo>.box2`)?.scrollIntoView(false);
+    window.scrollBy(0, 40);
   }
-  step.value++
-}
+  step.value++;
+};
 
 const start = () => {
-  step.value = 0
-}
+  step.value = 0;
+};
 const end = () => {
-  step.value = -1
-}
+  step.value = -1;
+};
 </script>
 
 <template>
@@ -96,9 +96,7 @@ const end = () => {
             <button :height="38" @click.stop="next">下一步</button>
             <button :height="38" @click.stop="end">退出</button>
           </div>
-          <div class="text">
-            当前步数：{{ step }} 当前参数：{{ attrList[step]?.() }}
-          </div>
+          <div class="text">当前步数：{{ step }} 当前参数：{{ attrList[step]?.() }}</div>
         </template>
       </GuideStrong>
     </Transition>

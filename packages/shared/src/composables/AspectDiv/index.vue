@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue';
 
 defineProps<{
   /** 宽高比例，支持格式：[16,9] 或 1.777 */
-  ratio: [number, number] | number
-}>()
+  ratio: [number, number] | number;
+}>();
 
 // 浏览器是否支持 aspect-ratio
-const modern = ref(false)
+const modern = ref(false);
 
 onMounted(() => {
-  modern.value = CSS.supports('aspect-ratio', '1/1')
-})
+  modern.value = CSS.supports('aspect-ratio', '1/1');
+});
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -7,9 +7,7 @@ export default defineConfig({
   title: '多元记',
   titleTemplate: ':title｜多元记',
   description: '多元记使用指南：记录、整理、查询和分享生活中的多元内容。',
-  head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/logo.svg' }],
-  ],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/logo.svg' }]],
   lastUpdated: true,
   themeConfig: {
     logo: { src: '/logo.svg', alt: '多元记' },
@@ -82,4 +80,4 @@ export default defineConfig({
       copyright: '多元记',
     },
   },
-})
+});

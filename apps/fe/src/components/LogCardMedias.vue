@@ -3,23 +3,23 @@ LogCardMedias 日志卡片媒体画廊：
 - 单行平铺，点击后进入图片 / 视频混合预览
 -->
 <script lang="ts" setup>
-import { Close, VideoPlay } from '@element-plus/icons-vue'
-import { toResourceUrl } from 'shared/cos'
-import PictureImg from 'shared/PictureImg'
-import type { LogMedia } from '@/api'
+import { Close, VideoPlay } from '@element-plus/icons-vue';
+import { toResourceUrl } from 'shared/cos';
+import PictureImg from 'shared/PictureImg';
+import type { LogMedia } from '@/api';
 
 const { medias } = defineProps<{
   /** 图片 + 视频混排列表，原始资源使用 url，轻量展示资源使用可选 previewUrl */
-  medias: LogMedia[]
-}>()
+  medias: LogMedia[];
+}>();
 
 /** 当前预览下标，undefined 表示关闭预览 */
-const current = ref<number>()
+const current = ref<number>();
 
 /** 按 Esc 关闭全屏预览 */
 useEventListener('keyup', (event: KeyboardEvent) => {
-  if (event.key === 'Escape') current.value = undefined
-})
+  if (event.key === 'Escape') current.value = undefined;
+});
 </script>
 
 <template>
@@ -49,23 +49,9 @@ useEventListener('keyup', (event: KeyboardEvent) => {
 
     <!-- 全屏预览脱离卡片的滚动容器 -->
     <Teleport to="body">
-      <div
-        v-if="current !== undefined"
-        class="preview"
-        @click.self="current = undefined"
-      >
-        <ElButton
-          class="close"
-          :icon="Close"
-          circle
-          text
-          @click="current = undefined"
-        />
-        <MediaSwiper
-          :medias
-          :initial-slide="current"
-          @background-click="current = undefined"
-        />
+      <div v-if="current !== undefined" class="preview" @click.self="current = undefined">
+        <ElButton class="close" :icon="Close" circle text @click="current = undefined" />
+        <MediaSwiper :medias :initial-slide="current" @background-click="current = undefined" />
       </div>
     </Teleport>
   </div>

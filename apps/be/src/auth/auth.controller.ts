@@ -1,11 +1,4 @@
-import {
-  Body,
-  Controller,
-  HttpCode,
-  HttpStatus,
-  Post,
-  Res,
-} from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post, Res } from '@nestjs/common';
 import { ApiBody, ApiNoContentResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { AUTH_COOKIE_OPTIONS } from './auth.constants';
@@ -25,15 +18,8 @@ export class AuthController {
   @ApiNoContentResponse({
     description: '注册成功，token 已写入 httpOnly cookie',
   })
-  async signUp(
-    @Body() dto: SignUpDto,
-    @Res({ passthrough: true }) res: Response,
-  ): Promise<void> {
-    res.cookie(
-      'token',
-      await this.authService.signUp(dto),
-      AUTH_COOKIE_OPTIONS,
-    );
+  async signUp(@Body() dto: SignUpDto, @Res({ passthrough: true }) res: Response): Promise<void> {
+    res.cookie('token', await this.authService.signUp(dto), AUTH_COOKIE_OPTIONS);
   }
 
   /** 登录：Set-Cookie(token) + 204 */
@@ -43,15 +29,8 @@ export class AuthController {
   @ApiNoContentResponse({
     description: '登录成功，token 已写入 httpOnly cookie',
   })
-  async signIn(
-    @Body() dto: SignInDto,
-    @Res({ passthrough: true }) res: Response,
-  ): Promise<void> {
-    res.cookie(
-      'token',
-      await this.authService.signIn(dto),
-      AUTH_COOKIE_OPTIONS,
-    );
+  async signIn(@Body() dto: SignInDto, @Res({ passthrough: true }) res: Response): Promise<void> {
+    res.cookie('token', await this.authService.signIn(dto), AUTH_COOKIE_OPTIONS);
   }
 
   /** 登出：幂等清 cookie，即使未登录调用也无副作用 */

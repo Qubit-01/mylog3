@@ -3,9 +3,9 @@ index 首页：
 - 公开 Log 竖向列表，滚动到底部自动加载下一页
 -->
 <script lang="ts" setup>
-import { useLogList } from '@/stores/log'
+import { useLogList } from '@/stores/log';
 
-const { logs, footerText, fetchMore } = useLogList('public')
+const { logs, footerText, fetchMore } = useLogList('public');
 </script>
 
 <template>

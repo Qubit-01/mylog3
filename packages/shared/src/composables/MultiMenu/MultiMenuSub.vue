@@ -1,74 +1,64 @@
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
-import Floating, {
-  offset,
-  shift,
-  flip,
-  type Placement,
-  type Relate,
-} from '@pet/quantum.Floating'
-import type { MenuItem, MultiMenuData } from '.'
+import { ref, watch } from 'vue';
+import Floating, { offset, shift, flip, type Placement, type Relate } from '@pet/quantum.Floating';
+import type { MenuItem, MultiMenuData } from '.';
 
 const props = withDefaults(
   defineProps<{
     /** 通过 js 显示的 API，默认为 true */
-    show?: boolean
+    show?: boolean;
     /** 菜单参数 */
-    menu: MultiMenuData[]
+    menu: MultiMenuData[];
     /** 相对的dom元素或者选择器，不传就相对于父元素定位 */
-    relate?: Relate
+    relate?: Relate;
     /** 菜单位置，默认rt */
-    placement?: Placement
+    placement?: Placement;
     /** 去除延迟消失 */
-    noDelay?: boolean
+    noDelay?: boolean;
   }>(),
   {
     show: true,
     placement: 'right-start',
   },
-)
+);
 
 // 通过外部传入的show，延迟关闭自身
-const delayShow = ref(false)
+const delayShow = ref(false);
 // 鼠标是否在菜单内
-const selfPoint = ref(false)
-let delayShowTimer: ReturnType<typeof setTimeout> | undefined
+const selfPoint = ref(false);
+let delayShowTimer: ReturnType<typeof setTimeout> | undefined;
 watch(
   [() => props.show, () => props.noDelay, selfPoint],
   ([show, noDelay]) => {
-    clearTimeout(delayShowTimer)
+    clearTimeout(delayShowTimer);
     // 如果鼠标在菜单内，不关闭
     if (selfPoint.value) {
-      delayShow.value = true
-      return
+      delayShow.value = true;
+      return;
     }
     // 当 noDelay 为 true 时，立即响应 show 的变化
     if (show || noDelay) {
-      delayShow.value = show
+      delayShow.value = show;
     } else {
       delayShowTimer = setTimeout(() => {
-        delayShow.value = show
-      }, 100)
+        delayShow.value = show;
+      }, 100);
     }
   },
   { immediate: true },
-)
+);
 
 // 控制子菜单显示，同时只能有一个子菜单显示
-const subIndex = ref(-1)
+const subIndex = ref(-1);
 
 const handlePointerEnter = (item: MenuItem, i: number) => {
-  subIndex.value = i
+  subIndex.value = i;
   // hover 在子菜单的时候，触发埋点上报
-  if (item?.children && item.type === 'item') item?.onClick?.()
-}
+  if (item?.children && item.type === 'item') item?.onClick?.();
+};
 
-const gap = 4 // parseFloat(getComputedStyle(selfEl.value).getPropertyValue('--multi-menu-item-gap'));
-const middleware = [
-  offset(gap),
-  flip({ crossAxis: false }),
-  shift({ padding: gap }),
-]
+const gap = 4; // parseFloat(getComputedStyle(selfEl.value).getPropertyValue('--multi-menu-item-gap'));
+const middleware = [offset(gap), flip({ crossAxis: false }), shift({ padding: gap })];
 </script>
 
 <!-- 每一行，字和下一个菜单 -->
@@ -109,11 +99,7 @@ const middleware = [
           :menu="item.children"
           :show="subIndex === i"
           :placement="placement.includes('left') ? 'left-start' : 'right-start'"
-          :no-delay="
-            subIndex > -1 &&
-            (menu[subIndex] as MenuItem)?.children &&
-            subIndex !== i
-          "
+          :no-delay="subIndex > -1 && (menu[subIndex] as MenuItem)?.children && subIndex !== i"
           @pointerenter="() => handlePointerEnter(item, i)"
           @pointerleave="subIndex = -1"
         />

@@ -3,16 +3,16 @@ App 应用根组件：
 - 启动时探测一次登录态，供全局路由/页面使用
 -->
 <script lang="ts" setup>
-import { useUserStore } from '@/stores/user'
+import { useUserStore } from '@/stores/user';
 
 /** 是否为 Vite 开发环境；生产构建时会被静态替换为 false */
-const isDev = import.meta.env.DEV
+const isDev = import.meta.env.DEV;
 
 /** 初始化颜色模式，应用系统偏好或已持久化的用户选择 */
-useColorMode()
+useColorMode();
 
 /** 启动时与路由守卫共享登录态请求 */
-useUserStore().fetchMe()
+useUserStore().fetchMe();
 </script>
 
 <template>

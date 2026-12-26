@@ -1,3 +1,3 @@
-import ColorfulText from './index.vue'
+import ColorfulText from './index.vue';
 
-export default ColorfulText
+export default ColorfulText;

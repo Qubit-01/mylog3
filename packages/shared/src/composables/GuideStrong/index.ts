@@ -1,3 +1,3 @@
-import GuideStrong from './index.vue'
+import GuideStrong from './index.vue';
 
-export default GuideStrong
+export default GuideStrong;

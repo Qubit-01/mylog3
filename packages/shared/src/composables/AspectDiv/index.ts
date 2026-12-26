@@ -1,3 +1,3 @@
-import AspectDiv from './index.vue'
+import AspectDiv from './index.vue';
 
-export default AspectDiv
+export default AspectDiv;

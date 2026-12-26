@@ -1,18 +1,18 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { menuData } from './data'
-import { vMultiMenu, type MultiMenuData } from '..'
+import { ref } from 'vue';
+import { menuData } from './data';
+import { vMultiMenu, type MultiMenuData } from '..';
 
-const menu = ref<MultiMenuData[]>(menuData)
+const menu = ref<MultiMenuData[]>(menuData);
 
 const pushItem = () => {
   setTimeout(() => {
     menu.value.push({
       type: 'item',
       text: '新菜单项',
-    })
-  }, 2000)
-}
+    });
+  }, 2000);
+};
 </script>
 
 <template>

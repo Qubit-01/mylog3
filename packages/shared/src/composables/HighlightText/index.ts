@@ -1,4 +1,4 @@
-import HighlightText from './index.vue'
-export { getHighlights, replaceHighlights } from './utils'
+import HighlightText from './index.vue';
+export { getHighlights, replaceHighlights } from './utils';
 
-export default HighlightText
+export default HighlightText;

@@ -1,4 +1,4 @@
-import type { UploadUserFile } from 'element-plus'
+import type { UploadUserFile } from 'element-plus';
 
 /**
  * 可适配为上传列表项的既有资源。
@@ -6,43 +6,43 @@ import type { UploadUserFile } from 'element-plus'
  */
 export interface Resource {
   /** 资源业务类型 */
-  type: 'image' | 'video' | 'audio' | 'file'
+  type: 'image' | 'video' | 'audio' | 'file';
   /** 上传时的原始文件名，用于展示和下载命名 */
-  name: string
+  name: string;
   /** 资源 URL 或 COS object key */
-  url: string
+  url: string;
   /** 优先用于列表展示的轻量预览资源 */
-  previewUrl?: string
+  previewUrl?: string;
 }
 
 /** 图片 / 视频资源，类型契约跟随后端 `LogMediaDto` */
 export interface MediaResource extends Resource {
   /** 媒体类型 */
-  type: 'image' | 'video'
+  type: 'image' | 'video';
   /** 从媒体文件中解析并归一化的元数据 */
   metadata?: {
     /** 媒体拍摄时刻（ISO 8601 UTC 字符串） */
-    takenAt?: string
+    takenAt?: string;
     /** 媒体拍摄位置坐标 */
     location?: {
       /** 经度 */
-      lng: number
+      lng: number;
       /** 纬度 */
-      lat: number
-    }
-  }
+      lat: number;
+    };
+  };
 }
 
 /** 音频资源，类型契约跟随后端 `LogAudioDto` */
 export interface AudioResource extends Resource {
   /** 音频类型 */
-  type: 'audio'
+  type: 'audio';
 }
 
 /** 普通文件资源，类型契约跟随后端 `LogFileDto` */
 export interface FileResource extends Resource {
   /** 文件类型 */
-  type: 'file'
+  type: 'file';
 }
 
 /**
@@ -50,5 +50,5 @@ export interface FileResource extends Resource {
  */
 export interface UploadMediaFile extends UploadUserFile {
   /** 当前展示图片的轻量预览文件 */
-  previewFile?: File
+  previewFile?: File;
 }

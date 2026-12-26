@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import ColorfulText from '@pet/quantum.ColorfulText'
+import ColorfulText from '@pet/quantum.ColorfulText';
 </script>
 
 <template>

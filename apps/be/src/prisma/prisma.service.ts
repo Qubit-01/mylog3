@@ -1,9 +1,6 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
-import {
-  PrismaClient as RawPrismaClient,
-  type Prisma,
-} from '../../generated/prisma/client.js';
+import { PrismaClient as RawPrismaClient, type Prisma } from '../../generated/prisma/client.js';
 
 /**
  * 生成的 PrismaClient 因 @ts-nocheck 退化为 any，这里手动声明业务用到的最小门面
@@ -111,18 +108,9 @@ interface Delegate<TRow, TData = Partial<TRow>> {
   findFirst(args: unknown): Promise<(TRow & Record<string, unknown>) | null>;
   findMany(args?: unknown): Promise<TRow[]>;
   count(args?: unknown): Promise<number>;
-  create(args: {
-    data: TData;
-    select?: unknown;
-    include?: unknown;
-  }): Promise<TRow>;
-  update(args: {
-    where: Partial<TRow> | Record<string, unknown>;
-    data: TData;
-  }): Promise<TRow>;
-  delete(args: {
-    where: Partial<TRow> | Record<string, unknown>;
-  }): Promise<TRow>;
+  create(args: { data: TData; select?: unknown; include?: unknown }): Promise<TRow>;
+  update(args: { where: Partial<TRow> | Record<string, unknown>; data: TData }): Promise<TRow>;
+  delete(args: { where: Partial<TRow> | Record<string, unknown> }): Promise<TRow>;
   updateMany(args: {
     where: Partial<TRow> | Record<string, unknown>;
     data: TData;

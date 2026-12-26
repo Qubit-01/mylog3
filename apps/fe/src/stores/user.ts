@@ -1,4 +1,4 @@
-import { getMe, type User } from '@/api'
+import { getMe, type User } from '@/api';
 
 /**
  * 当前登录用户状态
@@ -7,17 +7,17 @@ import { getMe, type User } from '@/api'
  */
 export const useUserStore = defineStore('user', () => {
   /** 当前用户，undefined = 未登录 */
-  const user = ref<User>()
+  const user = ref<User>();
   /** 是否已登录 */
-  const signed = computed(() => !!user.value)
+  const signed = computed(() => !!user.value);
 
   /** 首次探测 Promise 缓存，做并发去重 */
-  let pending: Promise<void>
+  let pending: Promise<void>;
   /** 拉取当前用户，幂等：多次调用共享同一次请求；401 静默清空 */
   const fetchMe = () =>
     (pending ??= getMe()
       .then((u) => void (user.value = u))
-      .catch(() => void (user.value = undefined)))
+      .catch(() => void (user.value = undefined)));
 
   return {
     /** 当前登录用户，undefined 表示未登录 */
@@ -26,5 +26,5 @@ export const useUserStore = defineStore('user', () => {
     signed,
     /** 探测当前登录态；重复调用共享同一次请求 */
     fetchMe,
-  }
-})
+  };
+});

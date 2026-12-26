@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import HighlightText from '../index.vue'
+import HighlightText from '../index.vue';
 
-const text = '哈哈哈${高光}哈哈哈${高光中的${高光}试试}哈哈哈${惰性}匹配}哈哈哈'
+const text = '哈哈哈${高光}哈哈哈${高光中的${高光}试试}哈哈哈${惰性}匹配}哈哈哈';
 </script>
 
 <template>
@@ -13,11 +13,7 @@ const text = '哈哈哈${高光}哈哈哈${高光中的${高光}试试}哈哈哈
     <h1>属性透传 使你可以直接添加高亮样式</h1>
     <HighlightText :text="text" :style="{ background: 'green' }" />
     <h1>样式被污染了，可以去除默认带的highlight类</h1>
-    <HighlightText
-      :text="text"
-      no-default-class
-      :style="{ background: 'green' }"
-    />
+    <HighlightText :text="text" no-default-class :style="{ background: 'green' }" />
   </div>
 </template>
 

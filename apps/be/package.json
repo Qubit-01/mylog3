@@ -1,8 +1,8 @@
 {
   "name": "be",
   "version": "2026.5.20",
-  "description": "",
   "private": true,
+  "description": "",
   "exports": {
     "./prisma": "./generated/prisma/browser.ts"
   },

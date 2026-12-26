@@ -20,8 +20,7 @@ const isProd = process.env.NODE_ENV === 'production';
         // 复用前端传入的 X-Request-ID，否则生成 uuid；并回写响应头方便前后端串联
         genReqId: (req, res) => {
           const incoming = req.headers['x-request-id'];
-          const id =
-            typeof incoming === 'string' && incoming ? incoming : randomUUID();
+          const id = typeof incoming === 'string' && incoming ? incoming : randomUUID();
           res.setHeader('x-request-id', id);
           return id;
         },

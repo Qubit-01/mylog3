@@ -1,4 +1,4 @@
-export const RegExp_Highlight = /\$\{([^}]+?)\}/g
+export const RegExp_Highlight = /\$\{([^}]+?)\}/g;
 
 /**
  * 获取高亮对象
@@ -8,29 +8,27 @@ export const RegExp_Highlight = /\$\{([^}]+?)\}/g
  * @example getHighlights('哈${高亮}哈')
  * 返回: [{text: '哈', highlight: false}, {text: '高亮', highlight: true}, {text: '哈', highlight: false}]
  */
-export const getHighlights = (
-  text: string,
-): { text: string; highlight: boolean }[] => {
-  const highlights: { text: string; highlight: boolean }[] = []
-  const matchs = text.match(RegExp_Highlight)
+export const getHighlights = (text: string): { text: string; highlight: boolean }[] => {
+  const highlights: { text: string; highlight: boolean }[] = [];
+  const matchs = text.match(RegExp_Highlight);
   if (matchs === null) {
-    return [{ text: text, highlight: false }]
+    return [{ text: text, highlight: false }];
   }
 
-  let start = 0
+  let start = 0;
   for (const match of matchs) {
-    const i = text.indexOf(match, start)
+    const i = text.indexOf(match, start);
     if (i > start) {
-      highlights.push({ text: text.slice(start, i), highlight: false })
+      highlights.push({ text: text.slice(start, i), highlight: false });
     }
-    highlights.push({ text: match.slice(2, -1), highlight: true })
-    start = i + match.length
+    highlights.push({ text: match.slice(2, -1), highlight: true });
+    start = i + match.length;
   }
   if (start < text.length) {
-    highlights.push({ text: text.slice(start), highlight: false })
+    highlights.push({ text: text.slice(start), highlight: false });
   }
-  return highlights
-}
+  return highlights;
+};
 
 /**
  * 替换高亮对象
@@ -46,8 +44,5 @@ export const replaceHighlights = (
   text: string,
   replacer: string | ((substring: string, ...args: any[]) => string),
 ) => {
-  return text.replace(
-    RegExp_Highlight,
-    typeof replacer === 'function' ? replacer : () => replacer,
-  )
-}
+  return text.replace(RegExp_Highlight, typeof replacer === 'function' ? replacer : () => replacer);
+};

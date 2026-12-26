@@ -13,11 +13,7 @@ import {
 import { ses } from 'tencentcloud-sdk-nodejs-ses';
 import { VerificationCodeService } from '../captcha/verification-code.service';
 import { PrismaService } from '../prisma/prisma.service';
-import {
-  EmailBindDto,
-  EmailSendCodeDto,
-  EmailSendCodeResultDto,
-} from './dto/email.dto';
+import { EmailBindDto, EmailSendCodeDto, EmailSendCodeResultDto } from './dto/email.dto';
 
 /**
  * 邮箱绑定：SES 投递、内存限频和一次性验证码校验，始终关联当前 Auth。
@@ -35,10 +31,7 @@ export class EmailAuthService {
   ) {}
 
   /** 发送 6 位验证码；同一账号或邮箱间隔 60 秒，滚动 24 小时最多各 10 次 */
-  async sendCode(
-    userId: number,
-    dto: EmailSendCodeDto,
-  ): Promise<EmailSendCodeResultDto> {
+  async sendCode(userId: number, dto: EmailSendCodeDto): Promise<EmailSendCodeResultDto> {
     // 1. 所有权来自当前登录身份；邮箱只在验证通过后写入 Auth。
     const auth = await this.prisma.auth.findFirst({
       where: { users: { some: { id: userId } } },
@@ -85,25 +78,16 @@ export class EmailAuthService {
     }
     const histories = ['auth:' + auth.id, 'email:' + dto.email].map((key) => ({
       key,
-      times: (this.sends.get(key) ?? []).filter(
-        (time) => time > now - 86_400_000,
-      ),
+      times: (this.sends.get(key) ?? []).filter((time) => time > now - 86_400_000),
     }));
     if (histories.some(({ times }) => (times.at(-1) ?? 0) > now - 60_000)) {
-      throw new HttpException(
-        '发送过于频繁，请在 60 秒后重试',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+      throw new HttpException('发送过于频繁，请在 60 秒后重试', HttpStatus.TOO_MANY_REQUESTS);
     }
     if (histories.some(({ times }) => times.length >= 10)) {
-      throw new HttpException(
-        '验证码发送次数已达上限，请稍后再试',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+      throw new HttpException('验证码发送次数已达上限，请稍后再试', HttpStatus.TOO_MANY_REQUESTS);
     }
     // 2.1 检查与预占之间不 await，保证当前进程的并发申请不能绕过限频。
-    for (const { key, times } of histories)
-      this.sends.set(key, [...times, now]);
+    for (const { key, times } of histories) this.sends.set(key, [...times, now]);
     // 2.2 重新申请即替换旧验证码；失败发送仍占配额，避免错误时无限重发。
     // 以认证账号为键，同一账号只保留最近一次申请；目标邮箱已经参与 HMAC。
     const record = this.codes.create('email-bind:' + auth.id, codeHash, {
@@ -158,8 +142,7 @@ export class EmailAuthService {
   /** 校验并消费一次验证码，再条件更新邮箱；最多校验 5 次 */
   async bind(userId: number, dto: EmailBindDto): Promise<void> {
     const signingKey = process.env.SecretKey;
-    if (!signingKey)
-      throw new ServiceUnavailableException('邮箱服务未配置，请联系管理员');
+    if (!signingKey) throw new ServiceUnavailableException('邮箱服务未配置，请联系管理员');
 
     // 1. 不接收客户端 authId，防止将验证码用于其他账号。
     const auth = await this.prisma.auth.findFirst({
@@ -178,8 +161,7 @@ export class EmailAuthService {
         where: { id: auth.id, email: null },
         data: { email: dto.email },
       });
-      if (!bound.count)
-        throw new ConflictException('邮箱绑定状态已变化，请刷新后重试');
+      if (!bound.count) throw new ConflictException('邮箱绑定状态已变化，请刷新后重试');
     } catch (error) {
       if ((error as { code?: string }).code === 'P2002') {
         throw new ConflictException('该邮箱已绑定其他账号');
@@ -200,8 +182,7 @@ export class EmailAuthService {
       where: { id: auth.id, email: auth.email },
       data: { email: null },
     });
-    if (updated.count !== 1)
-      throw new ConflictException('邮箱绑定状态已变化，请刷新后重试');
+    if (updated.count !== 1) throw new ConflictException('邮箱绑定状态已变化，请刷新后重试');
     this.codes.remove('email-bind:' + auth.id);
     this.logger.log({ authId: auth.id }, '邮箱已解绑');
   }

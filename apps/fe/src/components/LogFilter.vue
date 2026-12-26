@@ -5,33 +5,33 @@ LogFilter 日志筛选面板：
 - 支持按 Log ID 排除结果，排除条件不参与条件组的“和 / 或”组合。
 -->
 <script lang="ts" setup>
-import { RefreshRight } from '@element-plus/icons-vue'
-import { isEqual } from 'lodash-unified'
-import type { Where } from '@/api'
-import { toFilter, toWhere } from './filter'
+import { RefreshRight } from '@element-plus/icons-vue';
+import { isEqual } from 'lodash-unified';
+import type { Where } from '@/api';
+import { toFilter, toWhere } from './filter';
 
 const { loading } = defineProps<{
   /** 当前筛选结果是否正在加载 */
-  loading?: boolean
-}>()
+  loading?: boolean;
+}>();
 
 /** 输出的 Prisma where；undefined 表示没有有效筛选条件 */
-const where = defineModel<Where>({ required: true })
+const where = defineModel<Where>({ required: true });
 
 /** where 的表单投影；仅供模板组件编辑 */
-const filter = ref(toFilter(where.value))
+const filter = ref(toFilter(where.value));
 
 /** 将数字 Log ID 适配为 ElInputTag 使用的字符串，并在写回时校验 */
 const exclude = computed<string[]>({
   get: () => filter.value.exclude.map(String),
   set: (value) => {
     if (value.some((id) => !/^[1-9]\d*$/.test(id))) {
-      ElMessage('Log ID 必须为正整数')
-      return
+      ElMessage('Log ID 必须为正整数');
+      return;
     }
-    filter.value.exclude = value.map(Number)
+    filter.value.exclude = value.map(Number);
   },
-})
+});
 
 /**
  * 双向同步主状态 where 与表单投影
@@ -45,16 +45,16 @@ syncRef(where, filter, {
   transform: {
     ltr: toFilter,
     rtl: (value) => {
-      const { gte, lte } = value.logAt
+      const { gte, lte } = value.logAt;
       if (gte && lte && dayjs(gte).isAfter(lte, 'day')) {
-        value.logAt.lte = undefined
-        ElMessage('结束时间必须在开始时间之后哦！')
+        value.logAt.lte = undefined;
+        ElMessage('结束时间必须在开始时间之后哦！');
       }
-      const next = toWhere(value)
-      return isEqual(where.value, next) ? where.value : next
+      const next = toWhere(value);
+      return isEqual(where.value, next) ? where.value : next;
     },
   },
-})
+});
 </script>
 
 <template>
@@ -101,12 +101,7 @@ syncRef(where, filter, {
       class="item"
     >
       <span class="label">{{ label }}</span>
-      <ElInputTag
-        v-model="group.contains"
-        :placeholder
-        enterkeyhint="enter"
-        clearable
-      />
+      <ElInputTag v-model="group.contains" :placeholder enterkeyhint="enter" clearable />
       <ElSwitch
         v-model="group.mode"
         active-value="OR"

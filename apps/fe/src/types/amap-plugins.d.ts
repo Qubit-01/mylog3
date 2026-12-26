@@ -10,7 +10,7 @@
  * @see https://lbs.amap.com/api/jsapi-v2/documentation
  */
 
-import '@amap/amap-jsapi-types'
+import '@amap/amap-jsapi-types';
 
 declare global {
   namespace AMap {
@@ -21,126 +21,116 @@ declare global {
      * @see https://lbs.amap.com/api/jsapi-v2/documentation#geolocation
      */
     class Geolocation {
-      constructor(options?: GeolocationOptions)
+      constructor(options?: GeolocationOptions);
       /** 获取用户的精确位置，有失败几率（浏览器定位，需权限） */
       getCurrentPosition(
-        callback: (
-          status: 'complete' | 'error',
-          result: GeolocationResult,
-        ) => void,
-      ): void
+        callback: (status: 'complete' | 'error', result: GeolocationResult) => void,
+      ): void;
       /** 根据用户 IP 获取所在城市信息 */
       getCityInfo(
-        callback: (
-          status: 'complete' | 'error',
-          result: GeolocationResult,
-        ) => void,
-      ): void
+        callback: (status: 'complete' | 'error', result: GeolocationResult) => void,
+      ): void;
       /** 将控件挂到地图实例上 */
-      addTo(map: AMap.Map): void
-      remove(): void
-      show(): void
-      hide(): void
+      addTo(map: AMap.Map): void;
+      remove(): void;
+      show(): void;
+      hide(): void;
       /** 内部配置对象（私有实现字段，用于运行时查改配置） */
-      _config: GeolocationOptions
+      _config: GeolocationOptions;
       /** 当前定位坐标的 Marker（私有实现字段，用于业务替换图标等） */
-      _marker: AMap.Marker
+      _marker: AMap.Marker;
     }
 
     interface GeolocationOptions {
-      position?: string
-      offset?: AMap.Vector2
-      borderColor?: string
-      borderRadius?: string
-      buttonSize?: string
-      convert?: boolean
-      enableHighAccuracy?: boolean
-      timeout?: number
-      maximumAge?: number
-      showButton?: boolean
-      showCircle?: boolean
-      showMarker?: boolean
-      markerOptions?: AMap.MarkerOptions
-      circleOptions?: AMap.CircleMarkerOptions
-      panToLocation?: boolean
-      zoomToAccuracy?: boolean
-      GeoLocationFirst?: boolean
-      noIpLocate?: number
-      noGeoLocation?: number
-      useNative?: boolean
-      getCityWhenFail?: boolean
-      needAddress?: boolean
-      extensions?: string
+      position?: string;
+      offset?: AMap.Vector2;
+      borderColor?: string;
+      borderRadius?: string;
+      buttonSize?: string;
+      convert?: boolean;
+      enableHighAccuracy?: boolean;
+      timeout?: number;
+      maximumAge?: number;
+      showButton?: boolean;
+      showCircle?: boolean;
+      showMarker?: boolean;
+      markerOptions?: AMap.MarkerOptions;
+      circleOptions?: AMap.CircleMarkerOptions;
+      panToLocation?: boolean;
+      zoomToAccuracy?: boolean;
+      GeoLocationFirst?: boolean;
+      noIpLocate?: number;
+      noGeoLocation?: number;
+      useNative?: boolean;
+      getCityWhenFail?: boolean;
+      needAddress?: boolean;
+      extensions?: string;
     }
 
     interface GeolocationResult {
-      position: AMap.LngLat
-      accuracy: number
-      location_type: number
-      message: string
-      isConverted: boolean
-      info:
-        | 'SUCCESS'
-        | 'PERMISSION_DENIED'
-        | 'TIME_OUT'
-        | 'POSITION_UNAVAILABLE'
-      addressComponent: AddressComponent
-      formattedAddress: string
-      pois: ReGeocodePoi[]
-      roads: Road[]
-      crosses: Cross[]
+      position: AMap.LngLat;
+      accuracy: number;
+      location_type: number;
+      message: string;
+      isConverted: boolean;
+      info: 'SUCCESS' | 'PERMISSION_DENIED' | 'TIME_OUT' | 'POSITION_UNAVAILABLE';
+      addressComponent: AddressComponent;
+      formattedAddress: string;
+      pois: ReGeocodePoi[];
+      roads: Road[];
+      crosses: Cross[];
     }
 
     interface AddressComponent {
-      province: string
-      city: string
-      citycode: string
-      district: string
-      adcode: string
-      township: string
-      street: string
-      streetNumber: string
-      neighborhood: string
-      neighborhoodType: string
-      building: string
-      buildingType: string
-      businessAreas: BusinessArea[]
+      province: string;
+      city: string;
+      citycode: string;
+      district: string;
+      adcode: string;
+      township: string;
+      street: string;
+      streetNumber: string;
+      neighborhood: string;
+      neighborhoodType: string;
+      building: string;
+      buildingType: string;
+      businessAreas: BusinessArea[];
     }
 
     interface BusinessArea {
-      id: string
-      name: string
-      location: string
+      id: string;
+      name: string;
+      location: string;
     }
 
     interface ReGeocodePoi {
-      id: string
-      name: string
-      type: string
-      tel: string
-      distance: number
-      direction: string
-      address: string
-      location: AMap.LngLat
-      businessArea: string
+      id: string;
+      name: string;
+      type: string;
+      tel: string;
+      distance: number;
+      direction: string;
+      address: string;
+      location: AMap.LngLat;
+      businessArea: string;
     }
 
     interface Road {
-      id: string
-      name: string
-      distance: number
-      location: AMap.LngLat
-      direction: string
+      id: string;
+      name: string;
+      distance: number;
+      location: AMap.LngLat;
+      direction: string;
     }
 
     interface Cross {
-      distance: number
-      direction: string
-      location: AMap.LngLat
-      first_id: string
-      first_name: string
-      second_id: string
-      second_name: string
+      distance: number;
+      direction: string;
+      location: AMap.LngLat;
+      first_id: string;
+      first_name: string;
+      second_id: string;
+      second_name: string;
     }
 
     /* ================== AMap.CitySearch ================== */
@@ -150,30 +140,24 @@ declare global {
      * @see https://lbs.amap.com/api/jsapi-v2/documentation#citysearch
      */
     class CitySearch {
-      constructor()
+      constructor();
       /** 自动获取用户 IP 后返回本地城市 */
       getLocalCity(
-        callback: (
-          status: 'complete' | 'error' | 'no_data',
-          result: CitySearchResult,
-        ) => void,
-      ): void
+        callback: (status: 'complete' | 'error' | 'no_data', result: CitySearchResult) => void,
+      ): void;
       /** 根据输入 IP 返回对应城市 */
       getCityByIp(
         ip: string,
-        callback: (
-          status: 'complete' | 'error' | 'no_data',
-          result: CitySearchResult,
-        ) => void,
-      ): void
+        callback: (status: 'complete' | 'error' | 'no_data', result: CitySearchResult) => void,
+      ): void;
     }
 
     interface CitySearchResult {
       /** 结果状态；`'OK'` 表示查询成功 */
-      info: string
-      city: string
-      province: string
-      bounds: AMap.Bounds
+      info: string;
+      city: string;
+      province: string;
+      bounds: AMap.Bounds;
     }
 
     /* ================== AMap.Geocoder ================== */
@@ -183,53 +167,50 @@ declare global {
      * @see https://lbs.amap.com/api/jsapi-v2/documentation#geocoder
      */
     class Geocoder {
-      constructor(opts?: GeocoderOptions)
+      constructor(opts?: GeocoderOptions);
       /** 将地址描述转为经纬度坐标 */
-      getLocation(
-        keyword: string,
-        cbk: (status: string, result: GeocoderResult) => void,
-      ): void
-      setCity(city: string): void
+      getLocation(keyword: string, cbk: (status: string, result: GeocoderResult) => void): void;
+      setCity(city: string): void;
       /** 将经纬度转为结构化地址描述 */
       getAddress(
         location: AMap.LngLat | AMap.Vector2,
         cbk: (status: string, result: ReGeocoderResult) => void,
-      ): void
+      ): void;
     }
 
     interface GeocoderOptions {
-      city?: string | 'citycode' | 'adcode'
-      radius?: number
-      lang?: 'zh_cn' | 'en'
-      batch?: boolean
-      extensions?: 'base' | 'all'
+      city?: string | 'citycode' | 'adcode';
+      radius?: number;
+      lang?: 'zh_cn' | 'en';
+      batch?: boolean;
+      extensions?: 'base' | 'all';
     }
 
     interface GeocoderResult {
-      info: string
+      info: string;
       geocodes: Array<{
-        formattedAddress: string
-        country: string
-        province: string
-        city: string
-        citycode: string
-        district: string
-        street: string
-        number: string
-        adcode: string
-        location: AMap.LngLat
-        level: string
-      }>
+        formattedAddress: string;
+        country: string;
+        province: string;
+        city: string;
+        citycode: string;
+        district: string;
+        street: string;
+        number: string;
+        adcode: string;
+        location: AMap.LngLat;
+        level: string;
+      }>;
     }
 
     interface ReGeocoderResult {
-      info: string
+      info: string;
       regeocode: {
-        formattedAddress: string
-        addressComponent: AddressComponent
-      }
+        formattedAddress: string;
+        addressComponent: AddressComponent;
+      };
     }
   }
 }
 
-export {}
+export {};

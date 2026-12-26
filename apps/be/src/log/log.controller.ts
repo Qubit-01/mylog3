@@ -1,18 +1,9 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import {
-  ApiBody,
-  ApiNoContentResponse,
-  ApiOkResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBody, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Auth, UserId } from '../auth/auth.guard';
 import { CreateLogDto } from './dto/create-log.dto';
 import { LogIdDto } from './dto/log-id.dto';
-import {
-  LogListDto,
-  LogListResultDto,
-  LogMineListDto,
-} from './dto/log-list.dto';
+import { LogListDto, LogListResultDto, LogMineListDto } from './dto/log-list.dto';
 import { LogDto } from './dto/log.dto';
 import { LogService } from './log.service';
 import { UpdateLogDto } from './dto/update-log.dto';
@@ -44,10 +35,7 @@ export class LogController {
   @Post('list-mine')
   @ApiBody({ type: LogMineListDto })
   @ApiOkResponse({ type: LogListResultDto, description: '我的 Log 列表' })
-  listMine(
-    @UserId() userId: number,
-    @Body() dto: LogMineListDto,
-  ): Promise<LogListResultDto> {
+  listMine(@UserId() userId: number, @Body() dto: LogMineListDto): Promise<LogListResultDto> {
     return this.logService.listMine(userId, dto);
   }
 
@@ -55,10 +43,7 @@ export class LogController {
   @Post('get')
   @ApiBody({ type: LogIdDto })
   @ApiOkResponse({ type: LogDto, description: 'Log 详情' })
-  get(
-    @UserId() userId: number | undefined,
-    @Body() dto: LogIdDto,
-  ): Promise<LogDto> {
+  get(@UserId() userId: number | undefined, @Body() dto: LogIdDto): Promise<LogDto> {
     return this.logService.get(userId, dto.id);
   }
 

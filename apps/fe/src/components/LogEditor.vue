@@ -3,49 +3,36 @@ LogEditor 日志编辑器：
 - 新增和编辑共用；每条 Log 使用独立实例，草稿仅在初始化时读取 log
 -->
 <script lang="ts" setup>
-import {
-  Clock,
-  Document,
-  Headset,
-  Hide,
-  Picture,
-  Promotion,
-  View,
-} from '@element-plus/icons-vue'
-import { EditorAudios, EditorFiles, EditorMedias } from 'shared/Editor'
-import type { Log } from '@/api'
-import { useLogEditor, type LogEdit } from '@/composables/useLogEditor'
+import { Clock, Document, Headset, Hide, Picture, Promotion, View } from '@element-plus/icons-vue';
+import { EditorAudios, EditorFiles, EditorMedias } from 'shared/Editor';
+import type { Log } from '@/api';
+import { useLogEditor, type LogEdit } from '@/composables/useLogEditor';
 
 const { log } = defineProps<{
   /** 当前编辑器对应的 Log；不传时创建新 Log */
-  log?: Log
-}>()
+  log?: Log;
+}>();
 
 const emit = defineEmits<{
   /** 保存成功时触发，携带保存后的 Log；宿主可据此关闭编辑态或刷新上下文 */
-  done: [log: Log]
-}>()
+  done: [log: Log];
+}>();
 
-const { logEdit, pending, status, submit } = useLogEditor(log)
+const { logEdit, pending, status, submit } = useLogEditor(log);
 
 /** 包装 submit：成功则带着保存后的 Log 知会宿主 */
-const onSubmit = () => submit().then((saved) => saved && emit('done', saved))
+const onSubmit = () => submit().then((saved) => saved && emit('done', saved));
 
 /** 使用媒体拍摄时间覆盖草稿记录时间，并启用记录时间编辑项 */
 const onTakenAt = (file: NonNullable<LogEdit['medias']>[number]) => {
-  const takenAt = file.metadata?.takenAt
-  if (takenAt) logEdit.value.logAt = takenAt
-}
+  const takenAt = file.metadata?.takenAt;
+  if (takenAt) logEdit.value.logAt = takenAt;
+};
 
 /** 切换草稿字段的启用状态；启用时使用传入的初值 */
-const toggle = <K extends keyof LogEdit>(
-  key: K,
-  initial: NonNullable<LogEdit[K]>,
-) => {
-  logEdit.value[key] = (
-    logEdit.value[key] === undefined ? initial : undefined
-  ) as LogEdit[K]
-}
+const toggle = <K extends keyof LogEdit>(key: K, initial: NonNullable<LogEdit[K]>) => {
+  logEdit.value[key] = (logEdit.value[key] === undefined ? initial : undefined) as LogEdit[K];
+};
 </script>
 
 <template>
@@ -97,9 +84,7 @@ const toggle = <K extends keyof LogEdit>(
         :type="logEdit.scope === 'PUBLIC' ? 'primary' : 'default'"
         title="公开"
         circle
-        @click="
-          logEdit.scope = logEdit.scope === 'PUBLIC' ? 'PRIVATE' : 'PUBLIC'
-        "
+        @click="logEdit.scope = logEdit.scope === 'PUBLIC' ? 'PRIVATE' : 'PUBLIC'"
       />
       <ElButton
         :icon="Promotion"
@@ -122,10 +107,7 @@ const toggle = <K extends keyof LogEdit>(
         class="swiper-no-swiping"
         :on-taken-at="onTakenAt"
       />
-      <EditorAudios
-        v-if="logEdit.audios !== undefined"
-        v-model="logEdit.audios"
-      />
+      <EditorAudios v-if="logEdit.audios !== undefined" v-model="logEdit.audios" />
       <EditorFiles v-if="logEdit.files !== undefined" v-model="logEdit.files" />
     </template>
     <div v-if="status" class="status">{{ status }}</div>

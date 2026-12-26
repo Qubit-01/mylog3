@@ -11,150 +11,138 @@
 - 仅维护编辑状态和本地预览，不负责上传或删除远端资源。
 -->
 <script lang="ts" setup>
-import type { MediaResource, UploadMediaFile } from './utils'
-import { generateImagePreview } from 'shared/compression'
-import { toResourceUrl } from 'shared/cos'
-import { stringifyError } from 'shared/error'
-import { parseImageMetadata } from 'shared/exifr'
-import {
-  ElMessage,
-  ElNotification,
-  type UploadProps,
-  type UploadUserFile,
-} from 'element-plus'
-import {
-  Check,
-  Clock,
-  Delete,
-  MoreFilled,
-  Plus,
-  VideoPlay,
-} from '@element-plus/icons-vue'
+import type { MediaResource, UploadMediaFile } from './utils';
+import { generateImagePreview } from 'shared/compression';
+import { toResourceUrl } from 'shared/cos';
+import { stringifyError } from 'shared/error';
+import { parseImageMetadata } from 'shared/exifr';
+import { ElMessage, ElNotification, type UploadProps, type UploadUserFile } from 'element-plus';
+import { Check, Clock, Delete, MoreFilled, Plus, VideoPlay } from '@element-plus/icons-vue';
 
 /** 带业务资源字段和本地派生预览的媒体上传文件 */
-type MediaFile = UploadMediaFile & MediaResource
+type MediaFile = UploadMediaFile & MediaResource;
 
 const { onTakenAt } = defineProps<{
   /** 用户选择带拍摄时间的媒体时调用；未传入时不展示时间按钮 */
-  onTakenAt?: (file: MediaFile) => void
-}>()
+  onTakenAt?: (file: MediaFile) => void;
+}>();
 
 /** 媒体编辑列表；本地待上传项通过 `raw` 保留原始 File */
 const medias = defineModel<MediaFile[]>({
   required: true,
-})
+});
 
 /** 正在生成预览的本地图片；避免列表连续变化时重复处理 */
-const processingFiles = new WeakSet<MediaFile>()
+const processingFiles = new WeakSet<MediaFile>();
 
 /** 组件是否已销毁；异步任务结束后据此丢弃结果 */
-let disposed = false
+let disposed = false;
 
 /** 当前项是否是视频；新增项读取 MIME，既有项读取业务类型 */
 const isVideo = (file: UploadUserFile) =>
-  file.raw?.type.startsWith('video/') || (file as MediaFile).type === 'video'
+  file.raw?.type.startsWith('video/') || (file as MediaFile).type === 'video';
 
 /** 获取媒体展示地址；既有项解析远端 key，本地项读取已维护的 blob URL */
 const previewUrl = (file: UploadUserFile) => {
-  if (file.raw) return file.url?.startsWith('blob:') ? file.url : undefined
-  const media = file as MediaFile
-  return toResourceUrl(media.previewUrl ?? media.url ?? file.url ?? '')
-}
+  if (file.raw) return file.url?.startsWith('blob:') ? file.url : undefined;
+  const media = file as MediaFile;
+  return toResourceUrl(media.previewUrl ?? media.url ?? file.url ?? '');
+};
 
 /** 释放本地预览 blob URL，避免反复选文件后残留 */
 const revoke = (file: MediaFile) => {
-  if (file.url?.startsWith('blob:')) URL.revokeObjectURL(file.url)
+  if (file.url?.startsWith('blob:')) URL.revokeObjectURL(file.url);
   if (file.raw) {
-    file.url = file.name
-    delete file.previewFile
+    file.url = file.name;
+    delete file.previewFile;
   }
-}
+};
 
 /** 当前下标是否属于实际展示的前 8 项或后 2 项 */
 const isVisible = (index: number) =>
-  medias.value.length <= 10 || index < 8 || index >= medias.value.length - 2
+  medias.value.length <= 10 || index < 8 || index >= medias.value.length - 2;
 
 /** 当前本地媒体是否仍在展示范围内 */
 const isVisibleLocal = (file: MediaFile) => {
-  const index = medias.value.indexOf(file)
-  return index >= 0 && isVisible(index)
-}
+  const index = medias.value.indexOf(file);
+  return index >= 0 && isVisible(index);
+};
 
 /** 为当前展示的本地图片生成 metadata 和独立预览 */
 const processImage = async (file: MediaFile) => {
-  const { raw } = file
+  const { raw } = file;
   if (
     !raw?.type.startsWith('image/') ||
     processingFiles.has(file) ||
     file.url?.startsWith('blob:')
   ) {
-    return
+    return;
   }
 
-  processingFiles.add(file)
+  processingFiles.add(file);
   try {
-    const metadata = await parseImageMetadata(raw)
-    if (metadata) file.metadata = metadata
-    if (disposed || !isVisibleLocal(file)) return
-    const preview = await generateImagePreview(raw)
-    if (!preview || disposed || !isVisibleLocal(file)) return
-    file.previewFile = preview
-    file.url = URL.createObjectURL(preview)
+    const metadata = await parseImageMetadata(raw);
+    if (metadata) file.metadata = metadata;
+    if (disposed || !isVisibleLocal(file)) return;
+    const preview = await generateImagePreview(raw);
+    if (!preview || disposed || !isVisibleLocal(file)) return;
+    file.previewFile = preview;
+    file.url = URL.createObjectURL(preview);
   } catch (error) {
     if (!disposed && isVisibleLocal(file)) {
-      console.error(`生成媒体预览失败：${file.name}`, error)
-      ElNotification.error({ message: stringifyError(error), duration: 0 })
+      console.error(`生成媒体预览失败：${file.name}`, error);
+      ElNotification.error({ message: stringifyError(error), duration: 0 });
     }
   } finally {
-    processingFiles.delete(file)
+    processingFiles.delete(file);
   }
-}
+};
 
 /** 选择后只校验类型并补充业务字段；图片读取仅交给可见项 */
 const onChange: UploadProps['onChange'] = (_file) => {
-  const raw = _file.raw
-  const type = raw?.type ?? ''
+  const raw = _file.raw;
+  const type = raw?.type ?? '';
   if (!raw || (!type.startsWith('image/') && !type.startsWith('video/'))) {
-    ElMessage.warning('只能添加图片或视频')
-    medias.value = medias.value.filter((item) => item.uid !== _file.uid)
-    return
+    ElMessage.warning('只能添加图片或视频');
+    medias.value = medias.value.filter((item) => item.uid !== _file.uid);
+    return;
   }
 
   Object.assign(_file, {
     type: type.startsWith('video/') ? 'video' : 'image',
     url: _file.url ?? _file.name,
-  })
-}
+  });
+};
 
 /** 只处理当前展示的本地媒体，并回收移除或折叠项的地址 */
 watch(
   medias,
   (value, oldValue) => {
     for (const old of oldValue ?? []) {
-      if (!value.some((file) => file.uid === old.uid)) revoke(old)
+      if (!value.some((file) => file.uid === old.uid)) revoke(old);
     }
 
     value.forEach((file, index) => {
-      if (!file.raw) return
+      if (!file.raw) return;
       if (!isVisible(index)) {
-        revoke(file)
-        return
+        revoke(file);
+        return;
       }
       if (file.raw.type.startsWith('image/')) {
-        processImage(file)
+        processImage(file);
       } else if (!file.url?.startsWith('blob:')) {
-        file.url = URL.createObjectURL(file.raw)
+        file.url = URL.createObjectURL(file.raw);
       }
-    })
+    });
   },
   { immediate: true },
-)
+);
 
 /** 组件销毁前停止接收异步结果并清空全部派生预览 URL */
 onBeforeUnmount(() => {
-  disposed = true
-  medias.value.forEach(revoke)
-})
+  disposed = true;
+  medias.value.forEach(revoke);
+});
 </script>
 
 <template>
@@ -213,9 +201,7 @@ onBeforeUnmount(() => {
           <ElButton
             :icon="Delete"
             link
-            @click.stop="
-              medias = medias.filter((item) => item.uid !== file.uid)
-            "
+            @click.stop="medias = medias.filter((item) => item.uid !== file.uid)"
           />
         </span>
       </template>

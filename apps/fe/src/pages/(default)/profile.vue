@@ -5,93 +5,85 @@ profile 个人页：
 - 账号绑定展示已验证邮箱，未绑定时可发送邮件验证码完成绑定。
 -->
 <script lang="ts" setup>
-import { getMe, signOut, startBindQq, unbindQq } from '@/api'
-import { getCosUsage } from '@/composables/cos'
-import { useUserStore } from '@/stores/user'
+import { getMe, signOut, startBindQq, unbindQq } from '@/api';
+import { getCosUsage } from '@/composables/cos';
+import { useUserStore } from '@/stores/user';
 
-definePage({ meta: { auth: true, title: '个人' } })
+definePage({ meta: { auth: true, title: '个人' } });
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 /** 用户选择的颜色模式，`auto` 表示跟随系统 */
-const { store } = useColorMode()
+const { store } = useColorMode();
 /** 当前用户；鉴权路由保证页面挂载时一定存在 */
-const user = computed(() => userStore.user!)
+const user = computed(() => userStore.user!);
 /** 退出请求是否正在进行，用于防止重复提交 */
-const pending = ref(false)
+const pending = ref(false);
 /** QQ 绑定或解绑请求是否正在进行，防止重复操作 */
-const qqPending = ref(false)
+const qqPending = ref(false);
 /** 当前展开的资料区，默认展示账户信息、账号绑定与外观设置 */
-const active = ref(['account', 'binding', 'appearance'])
+const active = ref(['account', 'binding', 'appearance']);
 /** 按需查询的存储信息及请求状态，成功结果在本次页面生命周期内复用 */
 const {
   state: usage,
   isLoading: usagePending,
   error: usageError,
   execute: fetchUsage,
-} = useAsyncState(getCosUsage, undefined, { immediate: false })
+} = useAsyncState(getCosUsage, undefined, { immediate: false });
 
 /** 将 COS 字节数格式化为适合页面展示的单位 */
 const formatBytes = (bytes: number) => {
-  if (!bytes) return '0 B'
-  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), 4)
+  if (!bytes) return '0 B';
+  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), 4);
   return `${new Intl.NumberFormat('zh-CN', {
     maximumFractionDigits: 2,
-  }).format(bytes / 1024 ** index)} ${['B', 'KB', 'MB', 'GB', 'TB'][index]}`
-}
+  }).format(bytes / 1024 ** index)} ${['B', 'KB', 'MB', 'GB', 'TB'][index]}`;
+};
 
 /** 退出当前账号并刷新应用登录态 */
 const onSignOut = async () => {
-  if (pending.value) return
-  pending.value = true
+  if (pending.value) return;
+  pending.value = true;
   try {
-    await signOut()
-    location.href = '/'
+    await signOut();
+    location.href = '/';
   } finally {
-    pending.value = false
+    pending.value = false;
   }
-}
+};
 
 /** 从个人页发起 QQ 授权，授权完成后绑定当前账号并回到个人页 */
 const onQqBind = async () => {
-  if (qqPending.value) return
-  qqPending.value = true
+  if (qqPending.value) return;
+  qqPending.value = true;
   try {
-    const { url } = await startBindQq({ redirect: '/profile' })
-    location.href = url
+    const { url } = await startBindQq({ redirect: '/profile' });
+    location.href = url;
   } finally {
-    qqPending.value = false
+    qqPending.value = false;
   }
-}
+};
 
 /** 解绑 QQ 后重新获取当前用户，立即刷新绑定状态及关联的 QQ 资料 */
 const onQqUnbind = async () => {
-  if (qqPending.value) return
-  qqPending.value = true
+  if (qqPending.value) return;
+  qqPending.value = true;
   try {
-    await unbindQq()
-    userStore.user = await getMe()
+    await unbindQq();
+    userStore.user = await getMe();
   } finally {
-    qqPending.value = false
+    qqPending.value = false;
   }
-}
+};
 
 /** 仅在展开存储信息且没有可用统计结果时查询 */
 watch(
   active,
-  (names) =>
-    names.includes('storage') &&
-    !usage.value &&
-    !usagePending.value &&
-    fetchUsage(),
-)
+  (names) => names.includes('storage') && !usage.value && !usagePending.value && fetchUsage(),
+);
 </script>
 
 <template>
-  <ElScrollbar
-    class="profile default-scrollbar"
-    wrap-class="wrap"
-    view-class="view"
-  >
+  <ElScrollbar class="profile default-scrollbar" wrap-class="wrap" view-class="view">
     <!-- 头像与昵称 -->
     <header class="intro m-panel">
       <ElAvatar :src="user.avatar ?? undefined" :size="88">
@@ -130,12 +122,7 @@ watch(
           <div class="item">
             <span class="label">QQ</span>
             <div class="binding">
-              <ElAvatar
-                v-if="user.qqAvatar"
-                class="avatar"
-                :src="user.qqAvatar"
-                :size="28"
-              />
+              <ElAvatar v-if="user.qqAvatar" class="avatar" :src="user.qqAvatar" :size="28" />
               <span v-if="user.qqNickname" class="name">
                 {{ user.qqNickname }}
               </span>
@@ -149,18 +136,10 @@ watch(
                 @confirm="onQqUnbind"
               >
                 <template #reference>
-                  <ElButton link type="danger" :loading="qqPending">
-                    解绑
-                  </ElButton>
+                  <ElButton link type="danger" :loading="qqPending"> 解绑 </ElButton>
                 </template>
               </ElPopconfirm>
-              <ElButton
-                v-else
-                link
-                type="primary"
-                :loading="qqPending"
-                @click="onQqBind"
-              >
+              <ElButton v-else link type="primary" :loading="qqPending" @click="onQqBind">
                 绑定
               </ElButton>
             </div>
@@ -213,41 +192,29 @@ watch(
           </div>
           <template v-if="usage.objectCount">
             <h3>目录用量</h3>
-            <div
-              v-for="item in usage.directories"
-              :key="item.name"
-              class="item"
-            >
+            <div v-for="item in usage.directories" :key="item.name" class="item">
               <span class="label">{{ item.name }}</span>
-              <span>
-                {{ item.objectCount }} 个 · {{ formatBytes(item.totalBytes) }}
-              </span>
+              <span> {{ item.objectCount }} 个 · {{ formatBytes(item.totalBytes) }} </span>
             </div>
             <h3>文件后缀</h3>
             <div v-for="item in usage.extensions" :key="item.name" class="item">
               <span class="label">
                 {{ item.name === '无后缀' ? item.name : `.${item.name}` }}
               </span>
-              <span>
-                {{ item.objectCount }} 个 · {{ formatBytes(item.totalBytes) }}
-              </span>
+              <span> {{ item.objectCount }} 个 · {{ formatBytes(item.totalBytes) }} </span>
             </div>
           </template>
         </div>
         <div v-else class="status">
           <span>{{ usageError ? '获取失败' : '正在统计…' }}</span>
-          <ElButton v-if="usageError" link type="primary" @click="fetchUsage()">
-            重试
-          </ElButton>
+          <ElButton v-if="usageError" link type="primary" @click="fetchUsage()"> 重试 </ElButton>
         </div>
       </ElCollapseItem>
     </ElCollapse>
 
     <!-- 退出当前账号 -->
     <footer class="actions m-panel">
-      <ElButton type="danger" text :loading="pending" @click="onSignOut">
-        退出登录
-      </ElButton>
+      <ElButton type="danger" text :loading="pending" @click="onSignOut"> 退出登录 </ElButton>
     </footer>
   </ElScrollbar>
 </template>

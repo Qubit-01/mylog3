@@ -4,17 +4,12 @@ Test：
 - 不包含业务处理、排序或实际上传，避免其他逻辑影响验证结果。
 -->
 <script lang="ts" setup>
-import { Plus } from '@element-plus/icons-vue'
+import { Plus } from '@element-plus/icons-vue';
 </script>
 
 <template>
   <div class="Test">
-    <ElUpload
-      list-type="picture-card"
-      accept="image/*,video/*"
-      multiple
-      :auto-upload="false"
-    >
+    <ElUpload list-type="picture-card" accept="image/*,video/*" multiple :auto-upload="false">
       <ElIcon><Plus /></ElIcon>
     </ElUpload>
   </div>

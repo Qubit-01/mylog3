@@ -5,23 +5,23 @@ LogCard 日志卡片：
 - 点击非资源区域进入详情附属页；选择文字时不跳转。
 -->
 <script lang="ts" setup>
-import { vEllipsis } from 'shared/ellipsis'
-import type { Log } from '@/api'
+import { vEllipsis } from 'shared/ellipsis';
+import type { Log } from '@/api';
 
 const { log, hideMeta } = defineProps<{
   /** 当前展示的 Log 数据 */
-  log: Log
+  log: Log;
   /** 是否隐藏用户与时间信息，默认展示 */
-  hideMeta?: boolean
-}>()
+  hideMeta?: boolean;
+}>();
 
-const router = useRouter()
+const router = useRouter();
 
 /** 点击卡片外层时进入详情附属页；正在选择文字时保留文本选择 */
 const onOpen = () => {
-  if (window.getSelection()?.toString()) return
-  router.push({ path: '/log', query: { id: log.id } })
-}
+  if (window.getSelection()?.toString()) return;
+  router.push({ path: '/log', query: { id: log.id } });
+};
 </script>
 
 <template>

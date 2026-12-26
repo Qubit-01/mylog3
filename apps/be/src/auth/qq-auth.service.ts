@@ -75,10 +75,7 @@ export class QqAuthService {
   ) {}
 
   /** 创建短期可信状态并返回 QQ Authorization Code 授权地址 */
-  async start(
-    redirect = '/',
-    bindUserId?: number,
-  ): Promise<{ url: string; stateToken: string }> {
+  async start(redirect = '/', bindUserId?: number): Promise<{ url: string; stateToken: string }> {
     const state = randomUUID();
     const stateToken = await this.jwt.signAsync<QqState>(
       {
@@ -128,15 +125,8 @@ export class QqAuthService {
     // 3. Access Token 仅在后端使用，前端资料不参与账号创建。
     const accessToken = await this.exchangeCode(code);
     const { openid, unionid } = await this.getIdentity(accessToken);
-    const { unionQq, ...profile } = await this.getProfile(
-      accessToken,
-      openid,
-      unionid,
-    );
-    const userId =
-      oauth.bindUserId === undefined
-        ? await this.findPrimaryUserId(unionid)
-        : null;
+    const { unionQq, ...profile } = await this.getProfile(accessToken, openid, unionid);
+    const userId = oauth.bindUserId === undefined ? await this.findPrimaryUserId(unionid) : null;
     if (userId) {
       // 3.1 已绑定账号也读取最新 QQ 资料，补齐旧绑定并刷新昵称、头像等原始字段。
       // 只刷新 Auth.unionQq；本站昵称、头像和其他账号数据不随 QQ 登录覆盖。
@@ -211,9 +201,7 @@ export class QqAuthService {
         if ((e as { code?: string }).code !== 'P2002') throw e;
 
         // 1.1 同一 QQ 并发注册时，使用已经创建完成的账号登录。
-        const existingUserId = await this.findPrimaryUserId(
-          pending.unionQq.unionid,
-        );
+        const existingUserId = await this.findPrimaryUserId(pending.unionQq.unionid);
         if (existingUserId) return this.jwt.signAsync({ sub: existingUserId });
       }
     }
@@ -262,9 +250,7 @@ export class QqAuthService {
     if (!auth.unionQq) return;
     // 邮箱登录同样依赖密码，手机号和预留的微信资料尚未实现登录，不能替代当前的密码校验。
     if (!auth.pswd) {
-      throw new BadRequestException(
-        '当前账号尚未设置密码，暂不能解绑唯一的 QQ 登录方式',
-      );
+      throw new BadRequestException('当前账号尚未设置密码，暂不能解绑唯一的 QQ 登录方式');
     }
     const updated = await this.prisma.auth.updateMany({
       where: {
@@ -280,11 +266,8 @@ export class QqAuthService {
   }
 
   /** 校验 QQ OAuth 临时 Cookie，并读取当前流程阶段 */
-  private async verifyOAuth(
-    token: string | undefined,
-  ): Promise<QqState | QqPending> {
-    if (!token)
-      throw new UnauthorizedException('QQ 登录请求已失效，请返回重试');
+  private async verifyOAuth(token: string | undefined): Promise<QqState | QqPending> {
+    if (!token) throw new UnauthorizedException('QQ 登录请求已失效，请返回重试');
     try {
       const oauth = await this.jwt.verifyAsync<QqState | QqPending>(token);
       if (typeof oauth.redirect !== 'string') throw new Error();
@@ -325,8 +308,7 @@ export class QqAuthService {
   private normalizeRedirect(redirect: string): string {
     try {
       const url = new URL(redirect, QQ_REDIRECT_URI);
-      return redirect.startsWith('/') &&
-        url.origin === new URL(QQ_REDIRECT_URI).origin
+      return redirect.startsWith('/') && url.origin === new URL(QQ_REDIRECT_URI).origin
         ? `${url.pathname}${url.search}${url.hash}`
         : '/';
     } catch {
@@ -388,20 +370,13 @@ export class QqAuthService {
       error_description?: string;
     }>(identityUrl);
     if (identity.error || !identity.openid) {
-      throw new UnauthorizedException(
-        identity.error_description || 'QQ 登录状态无效，请重新登录',
-      );
+      throw new UnauthorizedException(identity.error_description || 'QQ 登录状态无效，请重新登录');
     }
     if (identity.client_id !== QQ_CLIENT_ID) {
       throw new UnauthorizedException('QQ 用户身份与本站应用不匹配');
     }
-    if (
-      typeof identity.unionid !== 'string' ||
-      identity.unionid.trim().length === 0
-    ) {
-      throw new BadGatewayException(
-        'QQ 未返回 UnionID，请先在 QQ 互联平台开通 UnionID',
-      );
+    if (typeof identity.unionid !== 'string' || identity.unionid.trim().length === 0) {
+      throw new BadGatewayException('QQ 未返回 UnionID，请先在 QQ 互联平台开通 UnionID');
     }
     return { openid: identity.openid, unionid: identity.unionid };
   }
@@ -418,12 +393,9 @@ export class QqAuthService {
     profileUrl.searchParams.set('openid', openid);
     const profile = await this.requestQq<QqProfileResponse>(profileUrl);
     if (profile.ret !== undefined && profile.ret !== 0) {
-      throw new BadGatewayException(
-        profile.msg || 'QQ 用户信息获取失败，请重新登录',
-      );
+      throw new BadGatewayException(profile.msg || 'QQ 用户信息获取失败，请重新登录');
     }
-    const nickname =
-      typeof profile.nickname === 'string' ? profile.nickname.trim() : '';
+    const nickname = typeof profile.nickname === 'string' ? profile.nickname.trim() : '';
     const avatar =
       [profile.figureurl_qq_2, profile.figureurl_qq_1]
         .find((url) => typeof url === 'string' && url.trim())

@@ -25,9 +25,9 @@
 
 ```ts
 // 用法1: 只拿状态
-const { appState, isHidden } = useAppState()
+const { appState, isHidden } = useAppState();
 // 用法2: 挂事件
-useAppState(() => {}, { immediate: true })
+useAppState(() => {}, { immediate: true });
 ```
 
 ### useEffectUpdate
@@ -35,7 +35,7 @@ useAppState(() => {}, { immediate: true })
 忽略首次执行，只在依赖更新时执行
 
 ```ts
-useEffectUpdate(() => {}, [data])
+useEffectUpdate(() => {}, [data]);
 ```
 
 ### useEffectUpdateOnce
@@ -45,7 +45,7 @@ useEffectUpdate(() => {}, [data])
 常用于主接口数据首次变化的埋点。
 
 ```ts
-useEffectUpdateOnce(() => {}, [data])
+useEffectUpdateOnce(() => {}, [data]);
 ```
 
 ### usePushPermission
@@ -55,7 +55,7 @@ useEffectUpdateOnce(() => {}, [data])
 - `permitted`: 会自动检测权限变化
 
 ```ts
-const { permitted } = usePushPermission()
+const { permitted } = usePushPermission();
 ```
 
 ### useRefSync
@@ -65,7 +65,7 @@ const { permitted } = usePushPermission()
 常用于闭包里要取最新的值。
 
 ```ts
-const xxxRef = useRefSync(() => ({ test: data.xxx }), [data])
+const xxxRef = useRefSync(() => ({ test: data.xxx }), [data]);
 ```
 
 ---

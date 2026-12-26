@@ -1,58 +1,58 @@
-import { ref, type Directive, h, render, type Raw } from 'vue'
-import type { Placement } from '../Floating'
-import MultiMenu from './index.vue'
+import { ref, type Directive, h, render, type Raw } from 'vue';
+import type { Placement } from '../Floating';
+import MultiMenu from './index.vue';
 
-export { MultiMenu }
+export { MultiMenu };
 
 /** item，下拉菜单项：不传 children 时当普通菜单项用，写点击事件 */
 export type MenuItem = {
-  type: 'item'
+  type: 'item';
   /** 显示文字 */
-  text: string
+  text: string;
   /** 图标 */
-  icon?: string
+  icon?: string;
   /** 下一级菜单 */
-  children?: MultiMenuData[]
+  children?: MultiMenuData[];
   /** 点击的回调 */
-  onClick?: () => void
-}
+  onClick?: () => void;
+};
 
 /** group 分组(分割线) 给菜单分组 */
 export type MenuGroup = {
-  type: 'group'
+  type: 'group';
   /** 显示文字 */
-  text: string
-}
+  text: string;
+};
 
 /** link 链接 */
 export type MenuLink = {
-  type: 'link'
+  type: 'link';
   /** 显示文字 */
-  text: string
+  text: string;
   /** 链接 */
-  link: string
+  link: string;
   /** 图标 */
-  icon?: string
-}
+  icon?: string;
+};
 
 /** diy 自定义菜单项 */
 export type MenuDiy = {
-  type: 'diy'
+  type: 'diy';
   /** dom 或者是组件 */
-  dom: Raw<any>
+  dom: Raw<any>;
   /** 传入组件的数据 */
-  props?: Record<string, any>
-}
+  props?: Record<string, any>;
+};
 
 /** 菜单数据 */
 export type MultiMenuData =
   // 通用菜单项
   {
     /** 每个菜单项的唯一标识，会加载每个子项上，省略的话会自动生成 */
-    id?: string
-  } & (MenuItem | MenuGroup | MenuLink | MenuDiy)
+    id?: string;
+  } & (MenuItem | MenuGroup | MenuLink | MenuDiy);
 
-const createdSet = new Set<HTMLElement>()
+const createdSet = new Set<HTMLElement>();
 
 /**
  * 初始化下拉菜单
@@ -65,49 +65,49 @@ const createdSet = new Set<HTMLElement>()
 export const initMultiMenu = (
   el: HTMLElement,
   props: Ref<{
-    menu: MultiMenuData[]
-    placement: Placement
-    relate?: HTMLElement
+    menu: MultiMenuData[];
+    placement: Placement;
+    relate?: HTMLElement;
   }>,
   options?: {
-    className?: string
-    show?: boolean
+    className?: string;
+    show?: boolean;
     /** 挂载后调用 */
-    onMounted?: (container: HTMLElement) => void
+    onMounted?: (container: HTMLElement) => void;
     /** 菜单显示时调用 */
-    onShow?: () => void
+    onShow?: () => void;
     /** 菜单隐藏时调用 */
-    onHide?: () => void
+    onHide?: () => void;
   },
 ) => {
   if (createdSet.has(el)) {
-    return
+    return;
   }
-  createdSet.add(el)
+  createdSet.add(el);
 
-  const container = document.createElement('div')
-  container.className = `multi-menu-container ${options?.className ?? ''}`
-  document.body.appendChild(container)
+  const container = document.createElement('div');
+  container.className = `multi-menu-container ${options?.className ?? ''}`;
+  document.body.appendChild(container);
 
-  const show = ref(options?.show ?? true)
-  const menuVNode = h(MultiMenu, { show, relate: el, ...props.value })
-  render(menuVNode, container)
-  options?.onMounted?.(container)
-  show.value && options?.onShow?.()
+  const show = ref(options?.show ?? true);
+  const menuVNode = h(MultiMenu, { show, relate: el, ...props.value });
+  render(menuVNode, container);
+  options?.onMounted?.(container);
+  show.value && options?.onShow?.();
 
   el.addEventListener('pointerenter', () => {
-    show.value = true
-    const menuVNode = h(MultiMenu, { show, relate: el, ...props.value })
-    render(menuVNode, container)
-    options?.onShow?.()
-  })
+    show.value = true;
+    const menuVNode = h(MultiMenu, { show, relate: el, ...props.value });
+    render(menuVNode, container);
+    options?.onShow?.();
+  });
   el.addEventListener('pointerleave', () => {
-    show.value = false
-    options?.onHide?.()
-  })
+    show.value = false;
+    options?.onHide?.();
+  });
 
-  return { show }
-}
+  return { show };
+};
 
 /**
  * 下拉菜单组件快捷指令
@@ -119,6 +119,6 @@ export const vMultiMenu: Directive = {
   mounted(el, { arg, value = [] }) {
     initMultiMenu(el, ref({ menu: value, placement: arg as Placement }), {
       show: false,
-    })
+    });
   },
-}
+};

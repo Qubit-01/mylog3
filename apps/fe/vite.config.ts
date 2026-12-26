@@ -1,12 +1,12 @@
-import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
-import VueRouter from 'vue-router/vite'
-import vue from '@vitejs/plugin-vue'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import { VueRouterAutoImports } from 'vue-router/unplugin'
-import { imagetools } from 'vite-imagetools'
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vite';
+import VueRouter from 'vue-router/vite';
+import vue from '@vitejs/plugin-vue';
+import AutoImport from 'unplugin-auto-import/vite';
+import Components from 'unplugin-vue-components/vite';
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
+import { VueRouterAutoImports } from 'vue-router/unplugin';
+import { imagetools } from 'vite-imagetools';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -24,9 +24,9 @@ export default defineConfig({
           return new URLSearchParams({
             w: '640;1280;1920',
             format: `avif;webp;${url.pathname.split('.').pop()}`,
-          })
+          });
         }
-        return new URLSearchParams()
+        return new URLSearchParams();
       },
     }),
     AutoImport({
@@ -59,4 +59,4 @@ export default defineConfig({
       },
     },
   },
-})
+});

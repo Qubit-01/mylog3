@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MultiAnimation from '..'
+import MultiAnimation from '..';
 </script>
 
 <template>

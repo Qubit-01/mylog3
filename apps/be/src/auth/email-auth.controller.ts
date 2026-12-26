@@ -1,17 +1,8 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import {
-  ApiBody,
-  ApiCreatedResponse,
-  ApiNoContentResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBody, ApiCreatedResponse, ApiNoContentResponse, ApiTags } from '@nestjs/swagger';
 import { Auth, UserId } from './auth.guard';
 import { EmailAuthService } from './email-auth.service';
-import {
-  EmailBindDto,
-  EmailSendCodeDto,
-  EmailSendCodeResultDto,
-} from './dto/email.dto';
+import { EmailBindDto, EmailSendCodeDto, EmailSendCodeResultDto } from './dto/email.dto';
 
 /** 邮箱绑定与解绑只面向当前登录账号，不创建账号或切换登录身份 */
 @ApiTags('auth')

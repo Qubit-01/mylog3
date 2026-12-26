@@ -1,19 +1,13 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import Floating, { ToolTip } from '..'
+import { ref } from 'vue';
+import Floating, { ToolTip } from '..';
 
-const show = ref(false)
+const show = ref(false);
 </script>
 
 <template>
   <div class="demo">
-    <div
-      class="menu-btn"
-      @pointerenter="show = true"
-      @pointerleave="show = false"
-    >
-      按钮
-    </div>
+    <div class="menu-btn" @pointerenter="show = true" @pointerleave="show = false">按钮</div>
     <Floating v-model:show="show">ToolTip</Floating>
 
     <div class="menu-btn">按钮</div>

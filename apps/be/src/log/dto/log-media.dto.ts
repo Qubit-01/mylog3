@@ -1,12 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import {
-  IsDateString,
-  IsIn,
-  IsNumber,
-  IsOptional,
-  ValidateNested,
-} from 'class-validator';
+import { IsDateString, IsIn, IsNumber, IsOptional, ValidateNested } from 'class-validator';
 import { LogResourceDto } from './log-resource.dto';
 
 /** 媒体内嵌位置坐标 DTO */

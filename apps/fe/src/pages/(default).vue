@@ -4,42 +4,42 @@ DefaultLayout 默认布局：
 - 统一展示全局侧边栏和底部 TabBar。
 -->
 <script lang="ts" setup>
-import type SwiperInstance from 'swiper'
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import 'swiper/css'
-import { useTabs } from './(default)/tabs'
+import type SwiperInstance from 'swiper';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import 'swiper/css';
+import { useTabs } from './(default)/tabs';
 
-const router = useRouter()
-const { tabs, index } = useTabs()
+const router = useRouter();
+const { tabs, index } = useTabs();
 
 /** swiper 实例 ref，用于响应路由变化命令式切页 */
-const swiper = shallowRef<SwiperInstance>()
+const swiper = shallowRef<SwiperInstance>();
 
 /**
  * 已挂载过的 tab 索引集合，实现按需懒挂载：未访问的 slide 保持空壳，
  * 避免未登录时 `mine` 等受保护页面被提前挂载并触发接口
  */
-const mounted = reactive(new Set<number>())
+const mounted = reactive(new Set<number>());
 
 /**
  * 手势滑动结束后同步路由；路由驱动的滑动不反向改写路由。
  * @returns 无返回值，仅同步当前路由
  */
 const onSlideChange = (instance: SwiperInstance) => {
-  const to = tabs.value[instance.activeIndex]?.to
-  if (to && instance.previousIndex === index.value) router.replace(to)
-}
+  const to = tabs.value[instance.activeIndex]?.to;
+  if (to && instance.previousIndex === index.value) router.replace(to);
+};
 
 /** 路由变化后等待分享 / 附属 Slide 增删完成，再更新 Swiper 并切页 */
 watch(index, async (i) => {
-  await nextTick()
-  swiper.value?.update()
-  swiper.value?.slideTo(i)
-})
+  await nextTick();
+  swiper.value?.update();
+  swiper.value?.slideTo(i);
+});
 
 watch(index, (i) => i < tabs.value.length && mounted.add(i), {
   immediate: true,
-})
+});
 </script>
 
 <template>

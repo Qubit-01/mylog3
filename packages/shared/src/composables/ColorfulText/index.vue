@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-defineProps<{}>()
+defineProps<{}>();
 </script>
 
 <template>
@@ -22,8 +22,7 @@ defineProps<{}>()
 
   background-image: linear-gradient(346.11deg, red 6.59%, blue 87.44%);
   background-repeat: no-repeat;
-  background-position: var(--quantum-ColorfulText-inset-x)
-    var(--quantum-ColorfulText-inset-y);
+  background-position: var(--quantum-ColorfulText-inset-x) var(--quantum-ColorfulText-inset-y);
   background-size: calc(100% - 2 * var(--quantum-ColorfulText-inset-x))
     calc(100% - 2 * var(--quantum-ColorfulText-inset-y));
 }

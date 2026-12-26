@@ -1,10 +1,4 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  HttpException,
-  Logger,
-} from '@nestjs/common';
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from '@nestjs/common';
 import type { Response } from 'express';
 
 /**
@@ -19,8 +13,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);
 
   catch(exception: unknown, host: ArgumentsHost): void {
-    const err =
-      exception instanceof Error ? exception : new Error(String(exception));
+    const err = exception instanceof Error ? exception : new Error(String(exception));
     const isHttp = exception instanceof HttpException;
     const status = isHttp ? exception.getStatus() : 500;
     /**
@@ -30,17 +23,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
      */
     const resp = isHttp ? exception.getResponse() : null;
     const body =
-      typeof resp === 'string'
-        ? { message: resp }
-        : ((resp ?? {}) as Record<string, unknown>);
+      typeof resp === 'string' ? { message: resp } : ((resp ?? {}) as Record<string, unknown>);
     const message = Array.isArray(body.message)
       ? body.message.join('; ')
       : ((body.message as string | undefined) ?? err.message);
 
-    this.logger[status >= 500 ? 'error' : 'warn'](
-      { err: exception },
-      err.message,
-    );
+    this.logger[status >= 500 ? 'error' : 'warn']({ err: exception }, err.message);
     host
       .switchToHttp()
       .getResponse<Response>()

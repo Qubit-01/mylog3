@@ -1,31 +1,9 @@
-import {
-  Body,
-  Controller,
-  HttpCode,
-  HttpStatus,
-  Post,
-  Req,
-  Res,
-} from '@nestjs/common';
-import {
-  ApiBody,
-  ApiNoContentResponse,
-  ApiOkResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common';
+import { ApiBody, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
-import {
-  AUTH_COOKIE_OPTIONS,
-  COOKIE_OPTIONS,
-  OAUTH_COOKIE_OPTIONS,
-} from './auth.constants';
+import { AUTH_COOKIE_OPTIONS, COOKIE_OPTIONS, OAUTH_COOKIE_OPTIONS } from './auth.constants';
 import { Auth, UserId } from './auth.guard';
-import {
-  QqCallbackDto,
-  QqCallbackResponseDto,
-  QqStartDto,
-  QqStartResponseDto,
-} from './dto/qq.dto';
+import { QqCallbackDto, QqCallbackResponseDto, QqStartDto, QqStartResponseDto } from './dto/qq.dto';
 import { QqAuthService } from './qq-auth.service';
 
 const QQ_OAUTH_COOKIE = 'qq-oauth';
@@ -60,10 +38,7 @@ export class QqAuthController {
     @Body() dto: QqStartDto,
     @Res({ passthrough: true }) res: Response,
   ): Promise<QqStartResponseDto> {
-    const { url, stateToken } = await this.qqAuthService.start(
-      dto.redirect ?? '/profile',
-      userId,
-    );
+    const { url, stateToken } = await this.qqAuthService.start(dto.redirect ?? '/profile', userId);
     res.cookie(QQ_OAUTH_COOKIE, stateToken, OAUTH_COOKIE_OPTIONS);
     return { url };
   }
@@ -102,15 +77,10 @@ export class QqAuthController {
   @Post('sign-up')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiNoContentResponse({ description: 'QQ 注册并登录成功' })
-  async signUp(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ): Promise<void> {
+  async signUp(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
     res.cookie(
       'token',
-      await this.qqAuthService.signUp(
-        req.cookies?.[QQ_OAUTH_COOKIE] as string | undefined,
-      ),
+      await this.qqAuthService.signUp(req.cookies?.[QQ_OAUTH_COOKIE] as string | undefined),
       AUTH_COOKIE_OPTIONS,
     );
     res.clearCookie(QQ_OAUTH_COOKIE, COOKIE_OPTIONS);
@@ -126,10 +96,7 @@ export class QqAuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<void> {
-    await this.qqAuthService.bind(
-      userId,
-      req.cookies?.[QQ_OAUTH_COOKIE] as string | undefined,
-    );
+    await this.qqAuthService.bind(userId, req.cookies?.[QQ_OAUTH_COOKIE] as string | undefined);
     res.clearCookie(QQ_OAUTH_COOKIE, COOKIE_OPTIONS);
   }
 
@@ -138,10 +105,7 @@ export class QqAuthController {
   @Auth()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiNoContentResponse({ description: 'QQ 已解绑' })
-  async unbind(
-    @UserId() userId: number,
-    @Res({ passthrough: true }) res: Response,
-  ): Promise<void> {
+  async unbind(@UserId() userId: number, @Res({ passthrough: true }) res: Response): Promise<void> {
     await this.qqAuthService.unbind(userId);
     res.clearCookie(QQ_OAUTH_COOKIE, COOKIE_OPTIONS);
   }

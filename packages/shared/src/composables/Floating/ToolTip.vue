@@ -1,96 +1,96 @@
 <!-- 场景：Hover 目标元素时显示 -->
 <script lang="ts" setup>
-import { ref, onMounted, watch } from 'vue'
-import type { Placement, UseFloatingOptions } from '@floating-ui/vue'
-import type { Relate } from './utils'
-import Floating from './index.vue'
+import { ref, onMounted, watch } from 'vue';
+import type { Placement, UseFloatingOptions } from '@floating-ui/vue';
+import type { Relate } from './utils';
+import Floating from './index.vue';
 
 const props = defineProps<{
   /** 默认找同级前一个兄弟元素，传入 parent 找父元素，也可以直接传入元素 */
-  relate?: Relate
+  relate?: Relate;
   /** 弹出框的定位方式 */
-  placement?: Placement
+  placement?: Placement;
   /** floating UI options, 上面的 placement 其实可以从这里传入 */
-  options?: UseFloatingOptions
+  options?: UseFloatingOptions;
   /** 只对参考元素 hover 事件不让其消失 */
-  hoverOnly?: boolean
+  hoverOnly?: boolean;
   /** 延迟消失时间，默认不延迟，当浮起元素和参考元素有间距时 */
-  delay?: number
-}>()
+  delay?: number;
+}>();
 
 const emits = defineEmits<{
   /** 浮动元素显示前执行 */
-  beforeShow: []
-}>()
+  beforeShow: [];
+}>();
 
-const $Floating = ref<InstanceType<typeof Floating>>()
+const $Floating = ref<InstanceType<typeof Floating>>();
 
 // 真正的show，因为要设置延迟
-const showReal = ref(false)
+const showReal = ref(false);
 watch(showReal, (val) => {
-  if (val) emits('beforeShow')
-})
+  if (val) emits('beforeShow');
+});
 
 // 参考元素是否悬停
-const referenceHovering = ref(false)
+const referenceHovering = ref(false);
 // 浮动元素是否悬停
-const floatHovering = ref(false)
+const floatHovering = ref(false);
 
 // 如果show变为false，要处理延迟消失
-let delayTimer: ReturnType<typeof setTimeout> | undefined
+let delayTimer: ReturnType<typeof setTimeout> | undefined;
 
 watch(referenceHovering, (val) => {
-  clearTimeout(delayTimer)
+  clearTimeout(delayTimer);
   // 如果是消失且延迟
   if (!val && props.delay) {
     // 如果有延迟消失，就设置定时器
     delayTimer = setTimeout(() => {
-      showReal.value = false
-    }, props.delay)
-    return
+      showReal.value = false;
+    }, props.delay);
+    return;
   }
   // 如果没有延迟消失，就直接同步
-  showReal.value = val
-})
+  showReal.value = val;
+});
 
 watch(floatHovering, (val) => {
   if (!props.hoverOnly) {
-    clearTimeout(delayTimer)
+    clearTimeout(delayTimer);
     // 如果是消失且延迟
     if (!val && props.delay) {
       // 如果有延迟消失，就设置定时器
       delayTimer = setTimeout(() => {
-        showReal.value = false
-      }, props.delay)
-      return
+        showReal.value = false;
+      }, props.delay);
+      return;
     }
     // 如果没有延迟消失，就直接同步
-    showReal.value = val
+    showReal.value = val;
   }
-})
+});
 
 // 给父元素加 hover 事件
 onMounted(() => {
-  if (!$Floating.value?.reference || !$Floating.value?.$el) return
+  if (!$Floating.value?.reference || !$Floating.value?.$el) return;
 
   // 给元素添加 hover 事件
   $Floating.value.reference.addEventListener('pointerenter', () => {
-    referenceHovering.value = true
-  })
+    referenceHovering.value = true;
+  });
   $Floating.value.reference.addEventListener('pointerleave', () => {
-    referenceHovering.value = false
-  })
+    referenceHovering.value = false;
+  });
 
   // 给浮动元素添加 hover 事件
   $Floating.value.$el.addEventListener('pointerenter', () => {
-    floatHovering.value = true
-  })
+    floatHovering.value = true;
+  });
   $Floating.value.$el.addEventListener('pointerleave', () => {
-    floatHovering.value = false
-  })
-})
+    floatHovering.value = false;
+  });
+});
 
-defineExpose({ showReal })
+defineExpose({ showReal });
 </script>
 
 <template>

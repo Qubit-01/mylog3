@@ -33,13 +33,13 @@
 
 ```js
 // 调用
-getHighlights('哈${高亮}哈')
+getHighlights('哈${高亮}哈');
 // 返回
-;[
+[
   { text: '哈', highlight: false },
   { text: '高亮', highlight: true },
   { text: '哈', highlight: false },
-]
+];
 ```
 
 ### replaceHighlights
@@ -55,7 +55,7 @@ getHighlights('哈${高亮}哈')
 
 ```js
 // 调用：其中 sub='${signInDays}', key='signInDays'
-replaceHighlights('坚持打卡${signInDays}天', (sub, key) => data[key])
+replaceHighlights('坚持打卡${signInDays}天', (sub, key) => data[key]);
 // 返回
-;('坚持打卡99天')
+('坚持打卡99天');
 ```

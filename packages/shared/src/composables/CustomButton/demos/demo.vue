@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import CustomeButton from '../index.vue'
-const num = ref(0)
+import { ref } from 'vue';
+import CustomeButton from '../index.vue';
+const num = ref(0);
 </script>
 
 <template>
@@ -12,9 +12,7 @@ const num = ref(0)
     <CustomeButton @click="num++">普通按钮</CustomeButton>
 
     <h1>禁用状态</h1>
-    <CustomeButton disable @click="num++" @disabled-click="num--"
-      >禁用按钮</CustomeButton
-    >
+    <CustomeButton disable @click="num++" @disabled-click="num--">禁用按钮</CustomeButton>
 
     <h1>基本使用</h1>
     <CustomeButton @click="num++" breath>普通按钮</CustomeButton>
@@ -22,17 +20,10 @@ const num = ref(0)
     <h1>自定义尺寸、背景、按下时的背景、按下时的动效</h1>
     <CustomeButton class="demo2" @click="num++" no-default-active>
       <!-- 通过插槽传参，可以获取到组件按下状态 -->
-      <template v-slot="{ active }">{{
-        active ? '按下状态' : '正常状态'
-      }}</template>
+      <template v-slot="{ active }">{{ active ? '按下状态' : '正常状态' }}</template>
       <template #lower="{ active }">
         <img src="./assets/btn_bg.png" alt="" />
-        <img
-          src="./assets/btn_down.png"
-          class="img_down"
-          :class="{ active }"
-          alt=""
-        />
+        <img src="./assets/btn_down.png" class="img_down" :class="{ active }" alt="" />
       </template>
     </CustomeButton>
   </div>

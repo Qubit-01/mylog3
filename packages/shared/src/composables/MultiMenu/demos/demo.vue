@@ -1,22 +1,16 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { menuData } from './data'
-import MultiMenu from '../index.vue'
-import type { MultiMenuData } from '..'
+import { ref } from 'vue';
+import { menuData } from './data';
+import MultiMenu from '../index.vue';
+import type { MultiMenuData } from '..';
 
-const show = ref(false)
-const menu = ref<MultiMenuData[]>(menuData)
+const show = ref(false);
+const menu = ref<MultiMenuData[]>(menuData);
 </script>
 
 <template>
   <div class="demo">
-    <div
-      class="menu-btn"
-      @pointerenter="show = true"
-      @pointerleave="show = false"
-    >
-      菜单
-    </div>
+    <div class="menu-btn" @pointerenter="show = true" @pointerleave="show = false">菜单</div>
     <MultiMenu :menu="menu" :show="show" />
 
     <div class="tip">

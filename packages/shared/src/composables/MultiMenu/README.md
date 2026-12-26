@@ -39,12 +39,7 @@ const show = ref(false);
 
 <div @pointerenter="show = true" @pointerleave="show = false">
   或者指定相对的定位元素，支持传入dom对象或者选择器
-  <MultiMenu
-    :data="menuData"
-    :show="true"
-    relative-dom="#MENU-BTN"
-    position="lt"
-  />
+  <MultiMenu :data="menuData" :show="true" relative-dom="#MENU-BTN" position="lt" />
 </div>
 ```
 

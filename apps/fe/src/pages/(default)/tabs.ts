@@ -1,19 +1,19 @@
-import type { RouteLocationAsPath } from 'vue-router'
-import { useShareStore } from '@/stores/share'
-import Index from './index.vue'
-import Mine from './mine.vue'
-import MapPage from './map.vue'
-import Profile from './profile.vue'
-import Share from './share.vue'
+import type { RouteLocationAsPath } from 'vue-router';
+import { useShareStore } from '@/stores/share';
+import Index from './index.vue';
+import Mine from './mine.vue';
+import MapPage from './map.vue';
+import Profile from './profile.vue';
+import Share from './share.vue';
 
 /** 默认布局中的单个 Tab 配置 */
 export interface Tab {
   /** RouterLink 跳转目标 */
-  to: RouteLocationAsPath
+  to: RouteLocationAsPath;
   /** TabBar 展示名称 */
-  label: string
+  label: string;
   /** Swiper 中挂载的页面组件 */
-  component: Component
+  component: Component;
 }
 
 /** 始终展示的主 Tab */
@@ -22,16 +22,16 @@ const mainTabs: Tab[] = [
   { to: { path: '/mine' }, label: '我的', component: Mine },
   { to: { path: '/map' }, label: '地图', component: MapPage },
   { to: { path: '/profile' }, label: '个人', component: Profile },
-]
+];
 
 /** TabBar 与 Swiper 共享的当前可见 Tab 列表 */
 export const useTabs = () => {
-  const route = useRoute()
-  const share = useShareStore()
+  const route = useRoute();
+  const share = useShareStore();
 
   /** 当前可见的 Tab 列表 */
   const tabs = computed<Tab[]>(() => {
-    if (!share.token && route.path !== '/share') return mainTabs
+    if (!share.token && route.path !== '/share') return mainTabs;
     return [
       ...mainTabs,
       {
@@ -39,18 +39,18 @@ export const useTabs = () => {
         label: '分享',
         component: Share,
       },
-    ]
-  })
+    ];
+  });
   /** 当前路由对应的 Tab 索引；附属页位于列表之后 */
   const index = computed(() => {
-    const i = tabs.value.findIndex(({ to }) => to.path === route.path)
-    return i < 0 ? tabs.value.length : i
-  })
+    const i = tabs.value.findIndex(({ to }) => to.path === route.path);
+    return i < 0 ? tabs.value.length : i;
+  });
 
   return {
     /** 当前可见的 Tab 列表 */
     tabs,
     /** 当前路由对应的 Tab 索引 */
     index,
-  }
-}
+  };
+};

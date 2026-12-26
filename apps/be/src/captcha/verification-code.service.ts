@@ -44,11 +44,7 @@ export class VerificationCodeService {
     return {
       /** 投递成功后启用并重新计时；已过期或被重发替换时返回 false */
       activate: (): boolean => {
-        if (
-          this.store.get(key) !== record ||
-          record.expireAt <= Date.now() ||
-          !record.pending
-        ) {
+        if (this.store.get(key) !== record || record.expireAt <= Date.now() || !record.pending) {
           return false;
         }
         record.pending = false;
@@ -73,8 +69,7 @@ export class VerificationCodeService {
     if (record.pending) return false;
     const expected = Buffer.from(record.code);
     const actual = Buffer.from(input);
-    const matches =
-      expected.length === actual.length && timingSafeEqual(expected, actual);
+    const matches = expected.length === actual.length && timingSafeEqual(expected, actual);
     record.attempts -= 1;
     if (matches || record.attempts <= 0) this.store.delete(key);
     return matches;
