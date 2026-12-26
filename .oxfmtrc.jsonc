@@ -1,0 +1,5 @@
+{
+  "singleQuote": true, // 字符串优先使用单引号
+  // "semi": true, // 语句末尾加分号
+  // "trailingComma": "all", // 多行结构的最后一项加逗号
+}
