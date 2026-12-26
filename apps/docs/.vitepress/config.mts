@@ -15,7 +15,7 @@ export default defineConfig({
     logo: { src: '/logo.svg', alt: '多元记' },
     nav: [
       { text: '使用指南', link: '/preface/' },
-      { text: '更新日志', link: '/changelog' },
+      { text: '时间线', link: '/timeline' },
       { text: '常见问题', link: '/help/faq' },
       { text: '打开多元记', link: 'https://mylog.ink' },
     ],
@@ -55,7 +55,7 @@ export default defineConfig({
       {
         text: '更多',
         items: [
-          { text: '更新日志', link: '/changelog' },
+          { text: '时间线', link: '/timeline' },
           { text: '常见问题', link: '/help/faq' },
         ],
       },

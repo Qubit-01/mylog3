@@ -28,7 +28,7 @@
   ·
   <a href="https://mylog.ink/docs/">使用文档</a>
   ·
-  <a href="https://mylog.ink/docs/changelog">更新日志</a>
+  <a href="https://mylog.ink/docs/timeline">时间线</a>
 </p>
 
 ---
@@ -163,6 +163,6 @@ pnpm --filter fe gen:api
 ## 延伸阅读
 
 - [使用文档](https://mylog.ink/docs/)
-- [更新日志](https://mylog.ink/docs/changelog)
+- [时间线](https://mylog.ink/docs/timeline)
 - [后端开发说明](apps/be/README.md)
 - [前端开发说明](apps/fe/README.md)
