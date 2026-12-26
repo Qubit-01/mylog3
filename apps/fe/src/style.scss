@@ -31,16 +31,8 @@ body {
   /* 关闭移动端点击时的蓝色/灰色高亮 */
   -webkit-tap-highlight-color: transparent;
   font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    'PingFang SC',
-    'Hiragino Sans GB',
-    'Microsoft YaHei',
-    sans-serif;
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   background-color: var(--el-bg-color-page, #f2f3f5);
   color: var(--el-text-color-primary, #303133);
 }

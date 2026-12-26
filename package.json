@@ -2,5 +2,11 @@
   "name": "mylog3",
   "version": "3",
   "description": "多元记",
-  "scripts": {}
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.84.0"
+  }
 }

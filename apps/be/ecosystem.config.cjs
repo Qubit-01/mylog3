@@ -13,4 +13,4 @@ module.exports = {
       time: true, // 日志加时间戳
     },
   ],
-}
+};

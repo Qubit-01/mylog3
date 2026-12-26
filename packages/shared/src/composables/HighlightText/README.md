@@ -51,7 +51,7 @@ getHighlights('哈${高亮}哈')
 参二数可为字符串或函数
 
 字符串的话就直接替换所有的 ${xxx}
-  参数会传入(${xxx}, xxx) ，返回的字符串会替换 ${xxx}
+参数会传入(${xxx}, xxx) ，返回的字符串会替换 ${xxx}
 
 ```js
 // 调用：其中 sub='${signInDays}', key='signInDays'

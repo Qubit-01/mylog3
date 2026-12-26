@@ -50,7 +50,6 @@ declare module '*as=picture' {
   const src: Picture
   export default src
 }
-
 ```
 
 ---

@@ -76,7 +76,8 @@ export const parseImageMetadata = async (
   | undefined
 > => {
   const exif = (await parse(file, imageExifOptions).catch(() => undefined)) as
-    ParsedExif | undefined
+    | ParsedExif
+    | undefined
   if (!exif) return
 
   let takenAt: string | undefined
