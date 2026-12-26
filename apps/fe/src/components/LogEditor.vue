@@ -1,8 +1,8 @@
+<!--
+LogEditor 日志编辑器：
+- 新增和编辑共用；每条 Log 使用独立实例，草稿仅在初始化时读取 log
+-->
 <script lang="ts" setup>
-/** Log 编辑器：新增和编辑共用；每条 Log 使用独立实例，草稿仅在初始化时读取 log */
-import type { Log } from '@/api'
-import { useLogEditor, type LogEdit } from '@/composables/useLogEditor'
-import { EditorAudios, EditorFiles, EditorMedias } from 'shared/Editor'
 import {
   Clock,
   Document,
@@ -12,8 +12,11 @@ import {
   Promotion,
   View,
 } from '@element-plus/icons-vue'
+import { EditorAudios, EditorFiles, EditorMedias } from 'shared/Editor'
+import type { Log } from '@/api'
+import { useLogEditor, type LogEdit } from '@/composables/useLogEditor'
 
-const props = defineProps<{
+const { log } = defineProps<{
   /** 当前编辑器对应的 Log；不传时创建新 Log */
   log?: Log
 }>()
@@ -23,7 +26,7 @@ const emit = defineEmits<{
   done: [log: Log]
 }>()
 
-const { logEdit, pending, status, submit } = useLogEditor(props.log)
+const { logEdit, pending, status, submit } = useLogEditor(log)
 
 /** 包装 submit：成功则带着保存后的 Log 知会宿主 */
 const onSubmit = () => submit().then((saved) => saved && emit('done', saved))
@@ -39,8 +42,9 @@ const toggle = <K extends keyof LogEdit>(
   key: K,
   initial: NonNullable<LogEdit[K]>,
 ) => {
-  const enabled = logEdit.value[key] !== undefined
-  logEdit.value[key] = (enabled ? undefined : initial) as LogEdit[K]
+  logEdit.value[key] = (
+    logEdit.value[key] === undefined ? initial : undefined
+  ) as LogEdit[K]
 }
 </script>
 
@@ -57,6 +61,7 @@ const toggle = <K extends keyof LogEdit>(
       @keydown.meta.enter.prevent="onSubmit"
       @keydown.ctrl.enter.prevent="onSubmit"
     />
+    <!-- 切换可选字段、公开范围及提交草稿 -->
     <div class="actions">
       <ElButton
         :icon="Clock"
@@ -108,8 +113,9 @@ const toggle = <K extends keyof LogEdit>(
       </ElButton>
     </div>
 
+    <!-- 提交前卸载附件编辑器，释放本地预览资源 -->
     <template v-if="!pending">
-      <EditorTime v-if="logEdit.logAt !== undefined" v-model="logEdit.logAt!" />
+      <EditorTime v-if="logEdit.logAt !== undefined" v-model="logEdit.logAt" />
       <EditorMedias
         v-if="logEdit.medias !== undefined"
         v-model="logEdit.medias"

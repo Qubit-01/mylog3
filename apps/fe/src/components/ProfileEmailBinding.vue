@@ -1,21 +1,24 @@
 <!--
-ProfileEmailBinding：
+ProfileEmailBinding 个人页邮箱绑定：
 - 展示当前认证账号的邮箱，未绑定时通过邮件验证码完成绑定。
 - 已绑定时支持确认解绑，成功后立即更新本地状态并清理旧表单。
 - 发送倒计时在关闭弹窗后保留；接口错误由统一 middleware 提示。
 -->
-<script setup lang="ts">
+<script lang="ts" setup>
 import type { FormInstance } from 'element-plus'
 import { bindEmail, sendEmailCode, unbindEmail } from '@/api'
 import { useUserStore } from '@/stores/user'
 
 const userStore = useUserStore()
+/** 表单校验实例 */
+const $elForm = useTemplateRef<FormInstance>('$elForm')
+/** 使用 VueUse 管理重发倒计时，组件卸载时自动清理计时器 */
+const { remaining, start } = useCountdown(0)
+
 /** 邮箱绑定弹窗是否打开 */
 const visible = ref(false)
 /** 绑定请求体；邮箱只在后端验证成功后写入账号 */
 const form = reactive<Parameters<typeof bindEmail>[0]>({ email: '', code: '' })
-/** 表单校验实例 */
-const formRef = useTemplateRef<FormInstance>('formRef')
 /** 验证码发送期间锁定输入与重复请求 */
 const sending = ref(false)
 /** 邮箱绑定提交期间禁止关闭弹窗与重复提交 */
@@ -30,15 +33,13 @@ const pending = computed(
 const normalizedEmail = computed(() => form.email.trim().toLowerCase())
 /** 最近成功发送的目标邮箱；修改目标后必须重新发送 */
 const sentEmail = ref('')
-/** 使用 VueUse 管理重发倒计时，组件卸载时自动清理计时器 */
-const { remaining, start } = useCountdown(0)
 
 /** 校验邮箱后发送验证码，成功才开始倒计时 */
 const onSend = async () => {
   if (pending.value || remaining.value) return
   sending.value = true
   try {
-    if (!(await formRef.value?.validateField('email'))) return
+    if (!(await $elForm.value?.validateField('email'))) return
     const result = await sendEmailCode({ email: form.email })
     sentEmail.value = normalizedEmail.value
     form.code = ''
@@ -52,15 +53,11 @@ const onSend = async () => {
 
 /** 验证成功后刷新当前邮箱；本地直接更新，避免刷新接口失败导致重复绑定 */
 const onBind = async () => {
-  if (
-    pending.value ||
-    !sentEmail.value ||
-    sentEmail.value !== normalizedEmail.value
-  )
-    return
+  if (pending.value) return
+  if (!sentEmail.value || sentEmail.value !== normalizedEmail.value) return
   binding.value = true
   try {
-    if (!(await formRef.value?.validate())) return
+    if (!(await $elForm.value?.validate())) return
     await bindEmail(form)
     if (userStore.user) userStore.user.email = sentEmail.value
     visible.value = false
@@ -91,6 +88,7 @@ const onUnbind = async () => {
 
 <template>
   <div class="ProfileEmailBinding">
+    <!-- 根据当前邮箱切换绑定与解绑入口 -->
     <template v-if="userStore.user?.email">
       <span class="email">{{ userStore.user.email }}</span>
       <ElPopconfirm
@@ -102,14 +100,15 @@ const onUnbind = async () => {
         @confirm="onUnbind"
       >
         <template #reference>
-          <ElButton link type="danger" :loading="unbinding" :disabled="pending"
-            >解绑</ElButton
-          >
+          <ElButton link type="danger" :loading="unbinding" :disabled="pending">
+            解绑
+          </ElButton>
         </template>
       </ElPopconfirm>
     </template>
     <ElButton v-else link type="primary" @click="visible = true">绑定</ElButton>
 
+    <!-- 更换邮箱后需要重新发送验证码 -->
     <ElDialog
       v-model="visible"
       title="绑定邮箱"
@@ -117,12 +116,12 @@ const onUnbind = async () => {
       :close-on-click-modal="false"
       :close-on-press-escape="!pending"
       :show-close="!pending"
-      @closed="formRef?.clearValidate()"
+      @closed="$elForm?.clearValidate()"
     >
       <!-- 规则归属各字段，发送时只校验邮箱，确认绑定时再校验整个表单。 -->
       <ElForm
         id="email-binding"
-        ref="formRef"
+        ref="$elForm"
         class="form"
         :model="form"
         :disabled="pending"
@@ -188,8 +187,9 @@ const onUnbind = async () => {
           form="email-binding"
           :loading="binding"
           :disabled="pending || !sentEmail || sentEmail !== normalizedEmail"
-          >确认绑定</ElButton
         >
+          确认绑定
+        </ElButton>
       </template>
     </ElDialog>
   </div>

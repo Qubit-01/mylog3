@@ -1,5 +1,4 @@
-import { ElMessage, ElNotification } from 'element-plus'
-import createClient from 'openapi-fetch'
+import createClient, { type RequestBodyOption } from 'openapi-fetch'
 import type { Prisma } from 'be/prisma'
 import type { components, paths } from './schema'
 
@@ -39,11 +38,7 @@ api.use({
 })
 
 /** 从 paths 里挑出 POST 接口的请求体类型 */
-type Body<P extends keyof paths> = paths[P] extends {
-  post: { requestBody: { content: { 'application/json': infer T } } }
-}
-  ? T
-  : never
+type Body<P extends keyof paths> = RequestBodyOption<paths[P]['post']>['body']
 
 /** 拆包 `{ data, error }`：成功返 data，失败抛出（Notification 由 middleware 负责） */
 const unwrap = async <T>(
@@ -166,11 +161,11 @@ export const listMineLogs = (
 export const getLog = (payload: Body<'/log/get'>) =>
   unwrap(api.POST('/log/get', { body: payload }))
 
-/** 创建一条 Log（需登录），当前前端先提交正文与发生时间 */
+/** 创建一条 Log（需登录），返回保存后的完整记录 */
 export const createLog = (payload: Body<'/log/create'>) =>
   unwrap(api.POST('/log/create', { body: payload }))
 
-/** 更新一条 Log（仅本人），未来编辑表单复用新增表单时调用 */
+/** 更新一条 Log（仅本人），供编辑器和详情页切换公开状态使用 */
 export const updateLog = (payload: Body<'/log/update'>) =>
   unwrap(api.POST('/log/update', { body: payload }))
 

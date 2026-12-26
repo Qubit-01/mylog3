@@ -1,9 +1,9 @@
 <!--
-TabBar：
+TabBar 底部导航栏：
 - 展示默认布局当前可见的 Tab 及附属页状态。
 -->
 <script lang="ts" setup>
-import { useTabs } from '../pages/(default)/tabs'
+import { useTabs } from '@/pages/(default)/tabs'
 
 const { tabs, index } = useTabs()
 /** 当前是否为 Tab 之外的通用附属页 */
@@ -12,6 +12,7 @@ const extra = computed(() => index.value >= tabs.value.length)
 
 <template>
   <div class="TabBar" :class="{ extra }">
+    <!-- 指示器跟随当前路由移动 -->
     <div class="indicator" />
 
     <RouterLink
@@ -23,6 +24,7 @@ const extra = computed(() => index.value >= tabs.value.length)
     >
       {{ t.label }}
     </RouterLink>
+    <!-- 附属页用圆点占位 -->
     <span v-if="extra" class="extra">
       <span class="dot" />
     </span>

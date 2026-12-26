@@ -1,11 +1,10 @@
 <!--
-AuthSignInUp：
+AuthSignInUp 登录注册表单：
 - 提供用户名或邮箱搭配现有密码登录与可选的注册表单，负责验证码和表单校验。
 - 通过可选 v-model 与异步提交回调将流程控制留给宿主。
 -->
 <script lang="ts" setup>
-import { createCaptcha } from '../api'
-import type { signIn, signUp } from '../api'
+import { createCaptcha, type signIn, type signUp } from '@/api'
 
 /** 当前登录或注册标签；宿主未控制时默认显示登录 */
 const activeTab = defineModel<'signIn' | 'signUp'>({ default: 'signIn' })
@@ -25,7 +24,7 @@ const signUpForm = reactive({ name: '', pswd: '', captcha: '' })
 const pswdConfirm = ref('')
 
 /** 当前一次性验证码；svg 包成 dataURL 用 <img> 渲染，避免 v-html */
-const captcha = ref<{ id: string; svg: string }>()
+const captcha = ref<Awaited<ReturnType<typeof createCaptcha>>>()
 /** 当前验证码图片地址；尚未加载时为空字符串 */
 const captchaSrc = computed(() =>
   captcha.value
@@ -34,11 +33,6 @@ const captchaSrc = computed(() =>
 )
 /** 获取一张新的验证码 */
 const refreshCaptcha = async () => (captcha.value = await createCaptcha())
-
-/** 切到注册标签时自动拉取验证码 */
-watch(activeTab, (mode) => mode === 'signUp' && refreshCaptcha(), {
-  immediate: true,
-})
 
 /** 提交登录表单 */
 const onSignIn = async () => {
@@ -63,11 +57,17 @@ const onSignUp = async () => {
     void refreshCaptcha()
   }
 }
+
+/** 切到注册标签时自动拉取验证码 */
+watch(activeTab, (mode) => mode === 'signUp' && refreshCaptcha(), {
+  immediate: true,
+})
 </script>
 
 <template>
   <div class="AuthSignInUp">
     <ElTabs v-model="activeTab" stretch>
+      <!-- 登录与注册分别保存表单内容 -->
       <ElTabPane label="登录" name="signIn">
         <form class="form" @submit.prevent="onSignIn">
           <ElInput
@@ -86,6 +86,7 @@ const onSignUp = async () => {
         </form>
       </ElTabPane>
 
+      <!-- 只有允许注册的页面才展示验证码和注册入口 -->
       <ElTabPane v-if="submitSignUp" label="注册" name="signUp">
         <form class="form" @submit.prevent="onSignUp">
           <ElInput
@@ -114,7 +115,7 @@ const onSignUp = async () => {
               maxlength="4"
               autocomplete="one-time-code"
             />
-            <img :src="captchaSrc" alt="验证码" @click="refreshCaptcha" />
+            <img :src="captchaSrc" @click="refreshCaptcha" />
           </div>
           <ElButton type="primary" native-type="submit">注册</ElButton>
         </form>

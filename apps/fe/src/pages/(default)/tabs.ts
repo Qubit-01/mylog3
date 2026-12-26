@@ -1,6 +1,5 @@
-import { useShareStore } from '@/stores/share'
-import type { Component } from 'vue'
 import type { RouteLocationAsPath } from 'vue-router'
+import { useShareStore } from '@/stores/share'
 import Index from './index.vue'
 import Mine from './mine.vue'
 import MapPage from './map.vue'
@@ -31,18 +30,17 @@ export const useTabs = () => {
   const share = useShareStore()
 
   /** 当前可见的 Tab 列表 */
-  const tabs = computed<Tab[]>(() => [
-    ...mainTabs,
-    ...(share.token || route.path === '/share'
-      ? [
-          {
-            to: { path: '/share', query: { token: share.token } },
-            label: '分享',
-            component: Share,
-          },
-        ]
-      : []),
-  ])
+  const tabs = computed<Tab[]>(() => {
+    if (!share.token && route.path !== '/share') return mainTabs
+    return [
+      ...mainTabs,
+      {
+        to: { path: '/share', query: { token: share.token } },
+        label: '分享',
+        component: Share,
+      },
+    ]
+  })
   /** 当前路由对应的 Tab 索引；附属页位于列表之后 */
   const index = computed(() => {
     const i = tabs.value.findIndex(({ to }) => to.path === route.path)

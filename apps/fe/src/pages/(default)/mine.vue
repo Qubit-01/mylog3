@@ -1,18 +1,16 @@
 <!--
-我的：
+mine 我的日志页：
 - 新增 Log，并按筛选条件展示当前用户的时间线。
 - 支持将当前自定义筛选创建为固定或动态分享，并复制公开链接。
 - 滚动到底部自动加载下一页。
 -->
 <script lang="ts" setup>
-import { createShare, type Log, type Where } from '@/api'
-import LogCard from '@/components/LogCard.vue'
-import LogEditor from '@/components/LogEditor.vue'
-import LogFilter from '@/components/LogFilter.vue'
-import { useLogList } from '@/stores/log'
 import { Share } from '@element-plus/icons-vue'
 import type { TimelineItemProps } from 'element-plus'
+import { createShare, type Log, type Where } from '@/api'
+import { useLogList } from '@/stores/log'
 
+/** 时间线包含年份、日期和日志三种节点 */
 interface TimelineEntry extends TimelineItemProps {
   /** 跨分页更新时保持稳定的节点 key */
   key: string
@@ -21,6 +19,8 @@ interface TimelineEntry extends TimelineItemProps {
 }
 
 definePage({ meta: { auth: true, title: '我的' } })
+
+const { copy } = useClipboard({ legacy: true })
 
 /** 0 是全部，-1 是自定义筛选，正数预留给已保存的筛选 */
 const whereId = ref(0)
@@ -41,40 +41,6 @@ const shareVisible = ref(false)
 const dynamicShare = ref(false)
 /** 创建分享与复制链接是否正在执行 */
 const sharing = ref(false)
-const { copy } = useClipboard({ legacy: true })
-
-/** 每次打开确认框都恢复为默认的固定分享 */
-const openShare = () => {
-  dynamicShare.value = false
-  shareVisible.value = true
-}
-
-/** 创建当前筛选分享，成功后复制完整公开链接并关闭确认框 */
-const submitShare = async () => {
-  if (sharing.value) return
-  sharing.value = true
-  try {
-    const { token } = await createShare({
-      dynamic: dynamicShare.value,
-      where: where.value,
-    })
-    const url = new URL('/share', window.location.origin)
-    url.searchParams.set('token', token)
-    await copy(url.href)
-    shareVisible.value = false
-    ElMessage.success('分享链接已复制')
-  } finally {
-    sharing.value = false
-  }
-}
-
-/** 将指定 Log ID 直接追加到当前 where 的排除条件 */
-const exclude = ({ id }: Log) => {
-  const excluded =
-    typeof where.value?.id === 'object' ? (where.value.id.notIn ?? []) : []
-  if (excluded.includes(id)) return
-  where.value = { ...where.value, id: { notIn: [...excluded, id] } }
-}
 
 /** 将 Log 列表转换为 Element Plus 可直接渲染的扁平时间线节点 */
 const timelineItems = computed<TimelineEntry[]>(() => {
@@ -111,6 +77,39 @@ const timelineItems = computed<TimelineEntry[]>(() => {
 
   return items
 })
+
+/** 每次打开确认框都恢复为默认的固定分享 */
+const openShare = () => {
+  dynamicShare.value = false
+  shareVisible.value = true
+}
+
+/** 创建当前筛选分享，成功后复制完整公开链接并关闭确认框 */
+const submitShare = async () => {
+  if (sharing.value) return
+  sharing.value = true
+  try {
+    const { token } = await createShare({
+      dynamic: dynamicShare.value,
+      where: where.value,
+    })
+    const url = new URL('/share', window.location.origin)
+    url.searchParams.set('token', token)
+    await copy(url.href)
+    shareVisible.value = false
+    ElMessage.success('分享链接已复制')
+  } finally {
+    sharing.value = false
+  }
+}
+
+/** 将指定 Log ID 直接追加到当前 where 的排除条件 */
+const exclude = ({ id }: Log) => {
+  const excluded =
+    typeof where.value?.id === 'object' ? (where.value.id.notIn ?? []) : []
+  if (excluded.includes(id)) return
+  where.value = { ...where.value, id: { notIn: [...excluded, id] } }
+}
 </script>
 
 <template>
@@ -121,7 +120,9 @@ const timelineItems = computed<TimelineEntry[]>(() => {
     :distance="720"
     @end-reached="(d) => d === 'bottom' && fetchMore()"
   >
+    <!-- 写入成功后按当前筛选条件刷新列表 -->
     <LogEditor @done="refresh" />
+    <!-- 切换筛选模式并分享当前条件 -->
     <div class="toolbar">
       <ElSegmented
         v-model="whereId"
@@ -140,14 +141,15 @@ const timelineItems = computed<TimelineEntry[]>(() => {
       />
     </div>
     <LogFilter v-show="whereId === -1" v-model="where" :loading />
+    <!-- 按年和日期分组，仅筛选时允许排除单条记录 -->
     <ElTimeline class="timeline">
       <ElTimelineItem
         v-for="{ key, log, ...props } in timelineItems"
         :key="key"
         v-bind="props"
       >
-        <LogCard v-if="log" :log="log" hide-meta>
-          <template v-if="whereId === -1" #tail="{ log }">
+        <LogCard v-if="log" :log hide-meta>
+          <template v-if="whereId === -1" #tail>
             <ElButton class="exclude" size="small" @click.stop="exclude(log)">
               排除
             </ElButton>
@@ -162,6 +164,7 @@ const timelineItems = computed<TimelineEntry[]>(() => {
       />
     </ElTimeline>
 
+    <!-- 选择固定结果或动态分享 -->
     <ElDialog
       v-model="shareVisible"
       title="分享当前筛选"

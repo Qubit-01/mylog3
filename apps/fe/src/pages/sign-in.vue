@@ -1,16 +1,16 @@
 <!--
-sign-in：
+sign-in 登录页：
 - 未登录时用标签切换登录与注册；已登录时展示用户信息与操作。
 -->
 <script lang="ts" setup>
-import { signIn, signOut, signUp, startQq } from '../api'
-import { useUserStore } from '../stores/user'
+import { signIn, signOut, signUp, startQq } from '@/api'
+import { useUserStore } from '@/stores/user'
 
 definePage({ meta: { title: '登录' } })
 
 const route = useRoute()
 const router = useRouter()
-const userStore = useUserStore()
+const { user } = storeToRefs(useUserStore())
 
 /** 当前标签由 URL query.mode 驱动，同时保留 redirect 等其他查询参数 */
 const activeTab = computed<'signIn' | 'signUp'>({
@@ -26,20 +26,18 @@ const activeTab = computed<'signIn' | 'signUp'>({
 })
 
 /** 登录/注册成功后回跳目标页（默认首页），整页刷新确保依赖登录态的组件重新初始化 */
-const redirect = () => {
-  location.href = (route.query.redirect as string) || '/'
-}
+const redirect = computed(() => (route.query.redirect as string) || '/')
 
 /** 提交登录表单 */
 const onSignIn = async (payload: Parameters<typeof signIn>[0]) => {
   await signIn(payload)
-  redirect()
+  location.href = redirect.value
 }
 
 /** 提交注册表单 */
 const onSignUp = async (payload: Parameters<typeof signUp>[0]) => {
   await signUp(payload)
-  redirect()
+  location.href = redirect.value
 }
 
 /** 退出当前账号并重新加载页面登录态 */
@@ -50,9 +48,7 @@ const onSignOut = async () => {
 
 /** 发起 QQ 登录，并保留当前页面指定的回跳地址 */
 const onSignInQq = async () => {
-  const { url } = await startQq({
-    redirect: (route.query.redirect as string) || '/',
-  })
+  const { url } = await startQq({ redirect: redirect.value })
   location.href = url
 }
 </script>
@@ -60,9 +56,9 @@ const onSignInQq = async () => {
 <template>
   <div class="sign-in">
     <!-- 已登录：展示用户 + 操作 -->
-    <div v-if="userStore.signed" class="account">
-      <ElAvatar :src="userStore.user!.avatar ?? undefined" :size="72" />
-      <h1>{{ userStore.user!.name }}</h1>
+    <div v-if="user" class="account">
+      <ElAvatar :src="user.avatar ?? undefined" :size="72" />
+      <h1>{{ user.name }}</h1>
       <ElButton type="primary" @click="router.push('/')">进入首页</ElButton>
       <ElButton type="danger" @click="onSignOut">退出登录</ElButton>
     </div>

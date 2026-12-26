@@ -1,8 +1,10 @@
+<!--
+AsideUser 侧边栏用户卡片：
+- 展示当前用户头像与昵称，并提供常用入口
+-->
 <script lang="ts" setup>
-/** 侧边栏用户卡片：展示当前用户头像与昵称，并提供常用入口 */
-import favicon from '@/assets/favicon.png?as=picture'
-import { useUserStore } from '@/stores/user'
 import PictureImg from 'shared/PictureImg'
+import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
 /** 当前登录用户；undefined 表示未登录 */
@@ -11,12 +13,13 @@ const { user } = storeToRefs(useUserStore())
 
 <template>
   <div class="AsideUser m-panel">
+    <!-- 已登录时提供个人页和写日志入口 -->
     <template v-if="user">
       <div class="avatar">
         <ElAvatar :src="user.avatar ?? undefined" :size="56">
           {{ user.name.slice(0, 1) }}
         </ElAvatar>
-        <PictureImg class="badge" :src="favicon" />
+        <PictureImg class="badge" src="/favicon.png" />
       </div>
       <div class="name" @click="router.push('/profile')">
         {{ user.name }}
@@ -25,6 +28,7 @@ const { user } = storeToRefs(useUserStore())
         去写一篇
       </ElButton>
     </template>
+    <!-- 访客登录入口 -->
     <template v-else>
       <ElAvatar :size="56">?</ElAvatar>
       <div class="name">未登录</div>

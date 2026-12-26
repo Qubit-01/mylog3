@@ -1,14 +1,14 @@
 <!--
-LogFilter：
+LogFilter 日志筛选面板：
 - 编辑“我的 Log”筛选条件，并与后端接收的 Prisma where 双向转换。
 - 时间上下界可独立筛选；正文、人员、标签各自及彼此可选择“和 / 或”。
 - 支持按 Log ID 排除结果，排除条件不参与条件组的“和 / 或”组合。
 -->
 <script lang="ts" setup>
-import type { Where } from '@/api'
 import { RefreshRight } from '@element-plus/icons-vue'
-import { toFilter, toWhere } from './filter'
 import { isEqual } from 'lodash-unified'
+import type { Where } from '@/api'
+import { toFilter, toWhere } from './filter'
 
 const { loading } = defineProps<{
   /** 当前筛选结果是否正在加载 */
@@ -55,15 +55,11 @@ syncRef(where, filter, {
     },
   },
 })
-
-/** 清空自定义条件，但保持筛选面板展开 */
-const reset = () => {
-  filter.value = toFilter(undefined)
-}
 </script>
 
 <template>
   <section class="LogFilter m-panel">
+    <!-- 可见范围和日期独立于条件组生效 -->
     <div class="item">
       <span class="label">范围</span>
       <ElSegmented
@@ -94,16 +90,25 @@ const reset = () => {
       />
     </div>
 
-    <div class="item">
-      <span class="label">正文</span>
+    <!-- 每组关键词可以单独选择全部满足或任意满足 -->
+    <div
+      v-for="{ label, placeholder, group } in [
+        { label: '正文', placeholder: '输入关键词后回车', group: filter.text },
+        { label: '人员', placeholder: '输入姓名后回车', group: filter.people },
+        { label: '标签', placeholder: '输入标签后回车', group: filter.tags },
+      ]"
+      :key="label"
+      class="item"
+    >
+      <span class="label">{{ label }}</span>
       <ElInputTag
-        v-model="filter.text.contains"
-        placeholder="输入关键词后回车"
+        v-model="group.contains"
+        :placeholder
         enterkeyhint="enter"
         clearable
       />
       <ElSwitch
-        v-model="filter.text.mode"
+        v-model="group.mode"
         active-value="OR"
         inactive-value="AND"
         active-text="或"
@@ -112,42 +117,7 @@ const reset = () => {
       />
     </div>
 
-    <div class="item">
-      <span class="label">人员</span>
-      <ElInputTag
-        v-model="filter.people.contains"
-        placeholder="输入姓名后回车"
-        enterkeyhint="enter"
-        clearable
-      />
-      <ElSwitch
-        v-model="filter.people.mode"
-        active-value="OR"
-        inactive-value="AND"
-        active-text="或"
-        inactive-text="和"
-        inline-prompt
-      />
-    </div>
-
-    <div class="item">
-      <span class="label">标签</span>
-      <ElInputTag
-        v-model="filter.tags.contains"
-        placeholder="输入标签后回车"
-        enterkeyhint="enter"
-        clearable
-      />
-      <ElSwitch
-        v-model="filter.tags.mode"
-        active-value="OR"
-        inactive-value="AND"
-        active-text="或"
-        inactive-text="和"
-        inline-prompt
-      />
-    </div>
-
+    <!-- 组合正文、人员和标签三组条件 -->
     <div class="item">
       <span class="label">条件组</span>
       <ElSwitch
@@ -160,6 +130,7 @@ const reset = () => {
       />
     </div>
 
+    <!-- 排除指定日志，不参与条件组组合 -->
     <div class="item">
       <span class="label">排除</span>
       <ElInputTag
@@ -170,6 +141,7 @@ const reset = () => {
       />
     </div>
 
+    <!-- 清空自定义条件，但保持筛选面板展开 -->
     <ElButton
       class="reset"
       :icon="RefreshRight"
@@ -177,7 +149,7 @@ const reset = () => {
       :loading-icon="RefreshRight"
       size="small"
       circle
-      @click="reset"
+      @click="filter = toFilter(undefined)"
     />
   </section>
 </template>

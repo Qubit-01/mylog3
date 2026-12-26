@@ -88,13 +88,6 @@ export const useLogList = (key: ListKey, where?: Ref<Where>) => {
     { immediate: false },
   )
 
-  watch(result, (value) => {
-    if (!value) return
-    if (cursor.value === undefined) store.lists[key] = []
-    store.append(key, value.items)
-    cursor.value = value.cursor
-  })
-
   /** 加载当前列表的下一页；并发加载或已到末页时跳过 */
   const fetchMore = () => {
     if (loading.value || cursor.value === null) return
@@ -112,6 +105,14 @@ export const useLogList = (key: ListKey, where?: Ref<Where>) => {
     if (loading.value) return '加载中…'
     if (cursor.value !== null) return ''
     return logs.value.length ? '没有更多了' : '暂无内容'
+  })
+
+  /** 首页替换旧列表，后续分页按列表顺序合并 */
+  watch(result, (value) => {
+    if (!value) return
+    if (cursor.value === undefined) store.lists[key] = []
+    store.append(key, value.items)
+    cursor.value = value.cursor
   })
 
   if (where) watch(where, refresh)

@@ -1,5 +1,5 @@
 <!--
-分享：
+share 分享页：
 - 展示全局 share store 中匿名加载的固定或动态分享。
 - 复用默认布局但不要求登录，处理链接缺失、失效和加载失败状态。
 -->
@@ -33,11 +33,11 @@ const {
   { immediate: false },
 )
 
-watch(result, (value) => {
-  if (!value) return
-  logs.value =
-    cursor.value === undefined ? value.items : [...logs.value, ...value.items]
-  cursor.value = value.cursor
+/** 列表底部提示语；空串表示还有下一页且当前无需提示 */
+const footerText = computed(() => {
+  if (loading.value) return '加载中…'
+  if (cursor.value !== null) return ''
+  return logs.value.length ? '没有更多了' : '分享中暂无内容'
 })
 
 /** 加载当前分享的下一页 */
@@ -58,6 +58,14 @@ const open = (value: string) => {
   void fetchMore()
 }
 
+/** 首页替换全部记录，后续分页追加到末尾 */
+watch(result, (value) => {
+  if (!value) return
+  logs.value =
+    cursor.value === undefined ? value.items : [...logs.value, ...value.items]
+  cursor.value = value.cursor
+})
+
 /** 进入或切换分享链接时，由分享页自行初始化全局状态 */
 watch(
   () => route.fullPath,
@@ -70,13 +78,6 @@ watch(
   },
   { immediate: true },
 )
-
-/** 列表底部提示语；空串表示还有下一页且当前无需提示 */
-const footerText = computed(() => {
-  if (loading.value) return '加载中…'
-  if (cursor.value !== null) return ''
-  return logs.value.length ? '没有更多了' : '分享中暂无内容'
-})
 </script>
 
 <template>
@@ -87,6 +88,7 @@ const footerText = computed(() => {
     :distance="720"
     @end-reached="(d) => d === 'bottom' && fetchMore()"
   >
+    <!-- 无效链接与首次加载失败 -->
     <ElEmpty
       v-if="!token || (failed && !logs.length)"
       class="state m-panel"
@@ -102,8 +104,9 @@ const footerText = computed(() => {
       :rows="6"
       animated
     />
+    <!-- 后续分页失败时保留已加载的记录 -->
     <template v-else>
-      <LogCard v-for="log in logs" :key="log.id" :log="log" />
+      <LogCard v-for="log in logs" :key="log.id" :log />
       <div v-if="failed" class="footer">
         <ElButton link type="primary" @click="fetchMore">
           加载失败，重试

@@ -1,10 +1,10 @@
 <!--
-DefaultLayout：
+DefaultLayout 默认布局：
 - 使用横向 Swiper 承载当前可见 Tab 和通用附属页。
 - 统一展示全局侧边栏和底部 TabBar。
 -->
 <script lang="ts" setup>
-import type { Swiper as SwiperType } from 'swiper/types'
+import type SwiperInstance from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import 'swiper/css'
 import { useTabs } from './(default)/tabs'
@@ -13,7 +13,22 @@ const router = useRouter()
 const { tabs, index } = useTabs()
 
 /** swiper 实例 ref，用于响应路由变化命令式切页 */
-const swiper = shallowRef<SwiperType>()
+const swiper = shallowRef<SwiperInstance>()
+
+/**
+ * 已挂载过的 tab 索引集合，实现按需懒挂载：未访问的 slide 保持空壳，
+ * 避免未登录时 `mine` 等受保护页面被提前挂载并触发接口
+ */
+const mounted = reactive(new Set<number>())
+
+/**
+ * 手势滑动结束后同步路由；路由驱动的滑动不反向改写路由。
+ * @returns 无返回值，仅同步当前路由
+ */
+const onSlideChange = (instance: SwiperInstance) => {
+  const to = tabs.value[instance.activeIndex]?.to
+  if (to && instance.previousIndex === index.value) router.replace(to)
+}
 
 /** 路由变化后等待分享 / 附属 Slide 增删完成，再更新 Swiper 并切页 */
 watch(index, async (i) => {
@@ -22,27 +37,14 @@ watch(index, async (i) => {
   swiper.value?.slideTo(i)
 })
 
-/**
- * 手势滑动结束后同步路由；路由驱动的滑动不反向改写路由。
- * @returns 无返回值，仅同步当前路由
- */
-const onSlideChange = (instance: SwiperType) => {
-  const to = tabs.value[instance.activeIndex]?.to
-  if (to && instance.previousIndex === index.value) router.replace(to)
-}
-
-/**
- * 已挂载过的 tab 索引集合，实现按需懒挂载：未访问的 slide 保持空壳，
- * 避免未登录时 `mine` 等受保护页面被提前挂载并触发接口
- */
-const mounted = reactive(new Set<number>())
 watch(index, (i) => i < tabs.value.length && mounted.add(i), {
   immediate: true,
 })
 </script>
 
 <template>
-  <div class="default">
+  <div class="DefaultLayout">
+    <!-- 主标签页首次访问时挂载，切换后保留页面状态 -->
     <Swiper
       class="main"
       :initial-slide="index"
@@ -73,7 +75,7 @@ $aside-width: 120px;
 /** Aside 与内容主区之间的间距，同时也是内容 padding 与 aside 顶端对齐值 */
 $aside-gap: 12px;
 
-.default {
+.DefaultLayout {
   --content-max-width: 100%;
 
   height: 100dvh;
@@ -81,10 +83,10 @@ $aside-gap: 12px;
 
   > .main {
     height: 100%;
-  }
 
-  .page {
-    overflow: hidden;
+    .page {
+      overflow: hidden;
+    }
   }
 
   // 全局 Aside：固定视口，左边紧贴内容主区居中后左侧外缘

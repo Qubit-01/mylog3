@@ -2,8 +2,8 @@
  * COS 业务适配层：不改官方方法逻辑，仅补充临时凭证、用户目录、按原名下载、默认参数、空输入保护和失败清理。
  */
 import COS from 'cos-js-sdk-v5'
-import { createCosCredential, createCosDownloadUrl } from '@/api'
 import { toResourceUrl } from 'shared/cos'
+import { createCosCredential, createCosDownloadUrl, type LogFile } from '@/api'
 
 /** 创建附带当前用户凭证信息的 COS 客户端，仅供当前适配层使用 */
 const createCosClient = async () => {
@@ -21,10 +21,9 @@ const createCosClient = async () => {
 }
 
 /** 按资源名称下载 COS 对象；完整外链直接打开，不请求 COS 签名 */
-export const downloadResource = async (resource: {
-  name: string
-  url: string
-}) => {
+export const downloadResource = async (
+  resource: Pick<LogFile, 'name' | 'url'>,
+) => {
   if (
     resource.url.startsWith('http://') ||
     resource.url.startsWith('https://')
@@ -42,7 +41,7 @@ export const downloadResource = async (resource: {
 
 /** 收集资源占用的 COS object key，跳过外链 */
 export const collectCosKeys = (
-  ...groups: ({ url: string; previewUrl?: string }[] | undefined)[]
+  ...groups: (Pick<LogFile, 'url' | 'previewUrl'>[] | undefined)[]
 ) =>
   groups
     .flatMap((items) => items ?? [])
@@ -69,6 +68,7 @@ export const getCosUsage = async () => {
     { objectCount: number; totalBytes: number }
   >()
 
+  // 1. 逐页读取当前用户目录，每页最多返回 1000 个对象
   while (true) {
     const result = await client.getBucket({
       Bucket: client.bucket,
@@ -77,6 +77,7 @@ export const getCosUsage = async () => {
       Marker: marker,
       MaxKeys: 1000,
     })
+    // 1.1 同时统计原文件、预览文件和各目录、后缀的用量
     for (const { Key, Size } of result.Contents) {
       const bytes = Number(Size)
       const relativeKey = Key.slice(client.prefix.length)
@@ -99,10 +100,12 @@ export const getCosUsage = async () => {
         })
       }
     }
+    // 1.2 仅在还有下一页时更新游标
     if (result.IsTruncated !== 'true' || !result.NextMarker) break
     marker = result.NextMarker
   }
 
+  // 2. 按占用空间从大到小展示统计结果
   return {
     /** 当前用户目录中的对象数量 */
     objectCount,
@@ -167,6 +170,7 @@ export const uploadCosFiles = async (
     ...file,
     Key: `${client.prefix}${file.Key}`,
   }))
+  /** 上传整体失败或部分文件失败时清理本批对象 */
   const rollback = () =>
     client
       .deleteMultipleObject({

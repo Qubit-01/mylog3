@@ -1,6 +1,8 @@
+<!--
+index 首页：
+- 公开 Log 竖向列表，滚动到底部自动加载下一页
+-->
 <script lang="ts" setup>
-/** 首页：公开 Log 竖向列表，滚动到底部自动加载下一页 */
-import LogCard from '@/components/LogCard.vue'
 import { useLogList } from '@/stores/log'
 
 const { logs, footerText, fetchMore } = useLogList('public')
@@ -14,7 +16,8 @@ const { logs, footerText, fetchMore } = useLogList('public')
     :distance="720"
     @end-reached="(d) => d === 'bottom' && fetchMore()"
   >
-    <LogCard v-for="log in logs" :key="log.id" :log="log" />
+    <!-- 公开日志和分页提示 -->
+    <LogCard v-for="log in logs" :key="log.id" :log />
     <div v-if="footerText" class="footer">{{ footerText }}</div>
   </ElScrollbar>
 </template>

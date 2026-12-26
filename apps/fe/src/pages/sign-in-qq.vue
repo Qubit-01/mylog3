@@ -1,25 +1,25 @@
 <!--
-sign-in-qq：
+sign-in-qq QQ 登录回调页：
 - 验证 QQ OAuth 回调；未绑定时由用户选择登录绑定或一键注册。
 - 待处理的 QQ 身份保存在后端签发的 HttpOnly Cookie 中，刷新页面仍可恢复。
 - 个人页发起的绑定授权自动绑定原账号，完成后回到个人页。
 -->
 <script lang="ts" setup>
-import { bindQq, callbackQq, signIn, signUpQq } from '../api'
+import { bindQq, callbackQq, signIn, signUpQq } from '@/api'
 
 definePage({ meta: { title: 'QQ 登录' } })
 
 const route = useRoute()
+/** 授权回调或自动绑定失败时在页面展示的提示 */
 const error = ref('')
+/** 未绑定时是否展开已有账号的登录表单 */
 const showSignIn = ref(false)
+/** 正在使用 QQ 资料创建账号 */
 const registering = ref(false)
 /** 个人页发起绑定时的回跳地址，绑定失败后用于返回原页面 */
 const bindingRedirect = ref('')
-const qq = shallowRef<{
-  redirect: string
-  nickname: string
-  avatar: string | null
-}>()
+/** 仅未绑定账号的 QQ 需要保留回调资料，供用户选择登录或注册 */
+const qq = shallowRef<Awaited<ReturnType<typeof callbackQq>>>()
 /** 回调页离开后不再强制跳转；已发出的请求可自然结束。 */
 let shouldRedirect = true
 
@@ -36,32 +36,6 @@ const getErrorMessage = (cause: unknown) => {
     ? message.join('；')
     : (message ?? 'QQ 登录失败，请返回重试')
 }
-
-onMounted(async () => {
-  try {
-    const result = await callbackQq({
-      code: typeof route.query.code === 'string' ? route.query.code : undefined,
-      state:
-        typeof route.query.state === 'string' ? route.query.state : undefined,
-    })
-    if (result.binding) {
-      bindingRedirect.value = result.redirect
-      await bindQq()
-      completeQqSignIn(result.redirect)
-    } else if (!result.profile) {
-      completeQqSignIn(result.redirect)
-    } else {
-      qq.value = { redirect: result.redirect, ...result.profile }
-    }
-  } catch (cause) {
-    error.value = getErrorMessage(cause)
-  }
-})
-
-/** 离开回调页后不再强制跳转；短期 QQ 身份由服务端自动过期 */
-onBeforeRouteLeave(() => {
-  shouldRedirect = false
-})
 
 /** 放弃当前 QQ 登录并返回本站登录页；个人页发起的绑定返回原页面 */
 const redirectToSignIn = () => {
@@ -87,10 +61,38 @@ const signInAndBind = async (payload: Parameters<typeof signIn>[0]) => {
   await bindQq()
   completeQqSignIn(qq.value!.redirect)
 }
+
+/** 校验回调后按发起入口完成绑定、登录或展示账号选择 */
+onMounted(async () => {
+  try {
+    const result = await callbackQq({
+      code: typeof route.query.code === 'string' ? route.query.code : undefined,
+      state:
+        typeof route.query.state === 'string' ? route.query.state : undefined,
+    })
+    if (result.binding) {
+      bindingRedirect.value = result.redirect
+      await bindQq()
+      completeQqSignIn(result.redirect)
+    } else if (!result.profile) {
+      completeQqSignIn(result.redirect)
+    } else {
+      qq.value = result
+    }
+  } catch (cause) {
+    error.value = getErrorMessage(cause)
+  }
+})
+
+/** 离开回调页后不再强制跳转；短期 QQ 身份由服务端自动过期 */
+onBeforeRouteLeave(() => {
+  shouldRedirect = false
+})
 </script>
 
 <template>
   <div class="sign-in-qq">
+    <!-- 校验中与失败状态 -->
     <div v-if="!qq && !error" class="state">正在通过 QQ 登录…</div>
     <div v-else-if="error" class="state">
       <p>{{ error }}</p>
@@ -98,11 +100,12 @@ const signInAndBind = async (payload: Parameters<typeof signIn>[0]) => {
         {{ bindingRedirect ? '返回个人页' : '返回登录' }}
       </ElButton>
     </div>
-    <div v-else-if="qq" class="content">
+    <!-- 未绑定的 QQ 可以关联已有账号或直接注册 -->
+    <div v-else-if="qq?.profile" class="content">
       <div class="qq">
-        <ElAvatar :src="qq.avatar ?? undefined" :size="56" />
+        <ElAvatar :src="qq.profile.avatar ?? undefined" :size="56" />
         <div class="info">
-          <strong>{{ qq.nickname }}</strong>
+          <strong>{{ qq.profile.nickname }}</strong>
           <span>该 QQ 还没有对应的本站账号</span>
         </div>
       </div>

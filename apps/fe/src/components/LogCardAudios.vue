@@ -1,13 +1,13 @@
 <!--
-LogCardAudios：
+LogCardAudios 日志卡片音频：
 - 展示 Log 关联的音频名称与原生播放器。
 - 仅负责只读播放，不包含上传、删除等编辑能力。
 -->
 <script lang="ts" setup>
-import type { LogAudio } from '@/api'
+import { Headset } from '@element-plus/icons-vue'
 import { toResourceUrl } from 'shared/cos'
 import { vEllipsis } from 'shared/ellipsis'
-import { Headset } from '@element-plus/icons-vue'
+import type { LogAudio } from '@/api'
 
 const { audios } = defineProps<{
   /** 当前 Log 的音频列表 */
@@ -18,6 +18,7 @@ const { audios } = defineProps<{
 <template>
   <div v-if="audios.length" class="LogCardAudios">
     <div v-for="audio in audios" :key="audio.url" class="item">
+      <!-- 音频名称和原生播放控件 -->
       <div class="meta">
         <ElIcon class="icon"><Headset /></ElIcon>
         <span v-ellipsis class="name">{{ audio.name }}</span>

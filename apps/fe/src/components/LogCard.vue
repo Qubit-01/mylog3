@@ -1,23 +1,18 @@
 <!--
-LogCard：
+LogCard 日志卡片：
 - 展示 Log 的用户、时间、正文、媒体、音频、文件和标签。
-- 通过 tail 作用域插槽扩展卡片尾部，并向插槽传出当前 Log。
+- 通过 tail 插槽扩展卡片尾部
 - 点击非资源区域进入详情附属页；选择文字时不跳转。
 -->
 <script lang="ts" setup>
-import type { Log } from '@/api'
 import { vEllipsis } from 'shared/ellipsis'
+import type { Log } from '@/api'
 
 const { log, hideMeta } = defineProps<{
   /** 当前展示的 Log 数据 */
   log: Log
   /** 是否隐藏用户与时间信息，默认展示 */
   hideMeta?: boolean
-}>()
-
-defineSlots<{
-  /** 卡片尾部扩展内容；log 为当前卡片数据 */
-  tail?(props: { log: Log }): any
 }>()
 
 const router = useRouter()
@@ -31,18 +26,21 @@ const onOpen = () => {
 
 <template>
   <article class="LogCard m-panel" @click="onOpen">
+    <!-- 时间线已展示日期时可隐藏作者和时间 -->
     <div v-if="!hideMeta" class="meta">
       <span>#{{ log.userId }}</span>
       <span>{{ dayjs(log.logAt).format('YYYY-MM-DD HH:mm') }}</span>
     </div>
     <p v-ellipsis="3" class="text">{{ log.text }}</p>
+    <!-- 操作附件时不触发卡片跳转 -->
     <LogCardMedias :medias="log.medias" @click.stop />
     <LogCardAudios :audios="log.audios" @click.stop />
     <LogCardFiles :files="log.files" @click.stop />
     <div v-if="log.tags.length" class="tags">
       <span v-for="t in log.tags" :key="t">#{{ t }}</span>
     </div>
-    <slot name="tail" :log />
+    <!-- 列表可在卡片尾部插入操作 -->
+    <slot name="tail" />
   </article>
 </template>
 

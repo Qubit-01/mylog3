@@ -1,3 +1,9 @@
+import type { UploadUserFile } from 'element-plus'
+import { cloneDeep, omit } from 'lodash-unified'
+import type { UploadMediaFile } from 'shared/Editor'
+import { generateImagePreview } from 'shared/compression'
+import { stringifyError } from 'shared/error'
+import { parseImageMetadata } from 'shared/exifr'
 import {
   createLog,
   type CreateLog,
@@ -7,18 +13,8 @@ import {
   type LogMedia,
   updateLog,
 } from '@/api'
-import {
-  collectCosKeys,
-  deleteCosFiles,
-  uploadCosFiles,
-} from '@/composables/cos'
 import { useLogStore } from '@/stores/log'
-import type { UploadUserFile } from 'element-plus'
-import { cloneDeep, omit } from 'lodash-unified'
-import type { UploadMediaFile } from 'shared/Editor'
-import { generateImagePreview } from 'shared/compression'
-import { stringifyError } from 'shared/error'
-import { parseImageMetadata } from 'shared/exifr'
+import { collectCosKeys, deleteCosFiles, uploadCosFiles } from './cos'
 
 /**
  * 编辑器草稿：`text` / `scope` 始终存在，其余字段仅在启用对应编辑组件时才出现（`undefined` 表示未启用）。
@@ -66,7 +62,9 @@ const replaceLocalResources = <T extends object>(
 export const useLogEditor = (log?: Log) => {
   const logStore = useLogStore()
   const { request: requestWakeLock, release: releaseWakeLock } = useWakeLock()
+  /** 草稿独立于列表缓存，取消编辑不影响原记录 */
   const logEdit = ref(createLogEdit(log))
+  /** 从开始提交到释放唤醒锁期间禁止重复提交 */
   const pending = ref(false)
   /** 当前提交阶段的展示文案；`undefined` 表示空闲 */
   const status = ref<string>()
@@ -125,6 +123,7 @@ export const useLogEditor = (log?: Log) => {
     // 2.2.4 按上传顺序将 COS key 转换为三类资源
     let i = 0
     return {
+      /** 图片与视频按原顺序保留预览和元数据 */
       medias: medias.map(({ raw, previewFile, metadata }) => ({
         type: raw.type.startsWith('video/')
           ? ('video' as const)
@@ -134,11 +133,13 @@ export const useLogEditor = (log?: Log) => {
         previewUrl: previewFile ? keys[i++] : undefined,
         metadata,
       })),
+      /** 已上传的音频 */
       audios: audios.map((file) => ({
         type: 'audio' as const,
         name: file.name,
         url: keys[i++]!,
       })),
+      /** 已上传的普通文件 */
       files: files.map((file) => ({
         type: 'file' as const,
         name: file.name,

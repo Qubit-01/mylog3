@@ -1,9 +1,12 @@
+<!--
+LogCardMedias 日志卡片媒体画廊：
+- 单行平铺，点击后进入图片 / 视频混合预览
+-->
 <script lang="ts" setup>
-/** Log 媒体画廊：单行平铺，点击后进入图片 / 视频混合预览 */
-import type { LogMedia } from '@/api'
-import { toResourceUrl } from 'shared/cos'
 import { Close, VideoPlay } from '@element-plus/icons-vue'
+import { toResourceUrl } from 'shared/cos'
 import PictureImg from 'shared/PictureImg'
+import type { LogMedia } from '@/api'
 
 const { medias } = defineProps<{
   /** 图片 + 视频混排列表，原始资源使用 url，轻量展示资源使用可选 previewUrl */
@@ -13,6 +16,7 @@ const { medias } = defineProps<{
 /** 当前预览下标，undefined 表示关闭预览 */
 const current = ref<number>()
 
+/** 按 Esc 关闭全屏预览 */
 useEventListener('keyup', (event: KeyboardEvent) => {
   if (event.key === 'Escape') current.value = undefined
 })
@@ -20,6 +24,7 @@ useEventListener('keyup', (event: KeyboardEvent) => {
 
 <template>
   <div v-if="medias.length" class="LogCardMedias swiper-no-swiping">
+    <!-- 图片缩略图与视频首帧 -->
     <div class="medias">
       <button
         v-for="(media, i) in medias"
@@ -29,20 +34,20 @@ useEventListener('keyup', (event: KeyboardEvent) => {
         @click="current = i"
       >
         <PictureImg
-          v-if="media.type === 'image'"
-          :src="toResourceUrl(media.previewUrl ?? media.url)"
+          :src="
+            media.type === 'image'
+              ? toResourceUrl(media.previewUrl ?? media.url)
+              : `${toResourceUrl(media.previewUrl ?? media.url)}?ci-process=snapshot&time=0&format=jpg`
+          "
           :lazy="{ delay: 400 }"
         />
-        <template v-else>
-          <PictureImg
-            :src="`${toResourceUrl(media.previewUrl ?? media.url)}?ci-process=snapshot&time=0&format=jpg`"
-            :lazy="{ delay: 400 }"
-          />
-          <ElIcon class="play"><VideoPlay /></ElIcon>
-        </template>
+        <ElIcon v-if="media.type === 'video'" class="play">
+          <VideoPlay />
+        </ElIcon>
       </button>
     </div>
 
+    <!-- 全屏预览脱离卡片的滚动容器 -->
     <Teleport to="body">
       <div
         v-if="current !== undefined"
@@ -57,7 +62,7 @@ useEventListener('keyup', (event: KeyboardEvent) => {
           @click="current = undefined"
         />
         <MediaSwiper
-          :medias="medias"
+          :medias
           :initial-slide="current"
           @background-click="current = undefined"
         />
@@ -81,34 +86,34 @@ useEventListener('keyup', (event: KeyboardEvent) => {
     &::-webkit-scrollbar {
       display: none;
     }
-  }
 
-  .item {
-    position: relative;
-    flex: 0 0 var(--size);
-    width: var(--size);
-    height: var(--size);
-    padding: 0;
-    overflow: hidden;
-    background: var(--el-fill-color-light);
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
+    > .item {
+      position: relative;
+      flex: 0 0 var(--size);
+      width: var(--size);
+      height: var(--size);
+      padding: 0;
+      overflow: hidden;
+      background: var(--el-fill-color-light);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
 
-    > .PictureImg {
-      width: 100%;
-      height: 100%;
+      > .PictureImg {
+        width: 100%;
+        height: 100%;
 
-      :deep(img) {
-        object-fit: cover;
+        :deep(img) {
+          object-fit: cover;
+        }
       }
-    }
 
-    > .play {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      color: #fffe;
+      > .play {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        color: #fffe;
+      }
     }
   }
 }

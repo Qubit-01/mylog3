@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { ElMessage } from 'element-plus'
 import { routes, handleHotUpdate } from 'vue-router/auto-routes'
-import { useUserStore } from '../stores/user'
+import { useUserStore } from '@/stores/user'
 
 /** 路由实例 */
 export const router = createRouter({

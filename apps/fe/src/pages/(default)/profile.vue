@@ -1,5 +1,5 @@
 <!--
-profile：
+profile 个人页：
 - 个人页：集中展示当前用户身份信息与账户操作。
 - 账号绑定默认展开，目前展示 QQ 绑定状态及有数据的昵称、头像，支持绑定与解绑。
 - 账号绑定展示已验证邮箱，未绑定时可发送邮件验证码完成绑定。
@@ -12,10 +12,10 @@ import { useUserStore } from '@/stores/user'
 definePage({ meta: { auth: true, title: '个人' } })
 
 const userStore = useUserStore()
-/** 当前用户；鉴权路由保证页面挂载时一定存在 */
-const user = computed(() => userStore.user!)
 /** 用户选择的颜色模式，`auto` 表示跟随系统 */
 const { store } = useColorMode()
+/** 当前用户；鉴权路由保证页面挂载时一定存在 */
+const user = computed(() => userStore.user!)
 /** 退出请求是否正在进行，用于防止重复提交 */
 const pending = ref(false)
 /** QQ 绑定或解绑请求是否正在进行，防止重复操作 */
@@ -29,14 +29,6 @@ const {
   error: usageError,
   execute: fetchUsage,
 } = useAsyncState(getCosUsage, undefined, { immediate: false })
-watch(
-  active,
-  (names) =>
-    names.includes('storage') &&
-    !usage.value &&
-    !usagePending.value &&
-    fetchUsage(),
-)
 
 /** 将 COS 字节数格式化为适合页面展示的单位 */
 const formatBytes = (bytes: number) => {
@@ -82,6 +74,16 @@ const onQqUnbind = async () => {
     qqPending.value = false
   }
 }
+
+/** 仅在展开存储信息且没有可用统计结果时查询 */
+watch(
+  active,
+  (names) =>
+    names.includes('storage') &&
+    !usage.value &&
+    !usagePending.value &&
+    fetchUsage(),
+)
 </script>
 
 <template>
@@ -90,8 +92,9 @@ const onQqUnbind = async () => {
     wrap-class="wrap"
     view-class="view"
   >
+    <!-- 头像与昵称 -->
     <header class="intro m-panel">
-      <ElAvatar :src="user.avatar ?? undefined" :size="88" :alt="user.name">
+      <ElAvatar :src="user.avatar ?? undefined" :size="88">
         {{ user.name.slice(0, 1) }}
       </ElAvatar>
       <div class="identity">
@@ -101,6 +104,7 @@ const onQqUnbind = async () => {
     </header>
 
     <ElCollapse v-model="active" class="account m-panel">
+      <!-- 账户资料 -->
       <ElCollapseItem title="账户信息" name="account">
         <div class="details">
           <div class="item">
@@ -115,6 +119,8 @@ const onQqUnbind = async () => {
           </div>
         </div>
       </ElCollapseItem>
+
+      <!-- 邮箱与 QQ 绑定 -->
       <ElCollapseItem title="账号绑定" name="binding">
         <div class="details">
           <div class="item">
@@ -161,6 +167,8 @@ const onQqUnbind = async () => {
           </div>
         </div>
       </ElCollapseItem>
+
+      <!-- 颜色模式 -->
       <ElCollapseItem title="外观设置" name="appearance">
         <div class="details">
           <div class="item">
@@ -183,6 +191,8 @@ const onQqUnbind = async () => {
           </div>
         </div>
       </ElCollapseItem>
+
+      <!-- 按需加载的存储统计 -->
       <ElCollapseItem title="存储信息" name="storage">
         <div v-if="usage" class="details">
           <div class="item">
@@ -233,6 +243,7 @@ const onQqUnbind = async () => {
       </ElCollapseItem>
     </ElCollapse>
 
+    <!-- 退出当前账号 -->
     <footer class="actions m-panel">
       <ElButton type="danger" text :loading="pending" @click="onSignOut">
         退出登录

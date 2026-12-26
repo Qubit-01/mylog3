@@ -1,6 +1,8 @@
 import type { Log, Where } from '@/api'
 
+/** 组内和组间均可选择全部满足或任意满足 */
 type Mode = 'AND' | 'OR'
+/** 已设置的 Prisma 查询条件 */
 type WhereValue = NonNullable<Where>
 
 /** Log 筛选表单结构 */
@@ -24,6 +26,7 @@ export type Filter = {
 /** 将筛选表单转换为完整 Prisma where；没有有效条件时返回 undefined */
 export const toWhere = (filter: Filter): Where => {
   const value: WhereValue = {}
+  // 1. 范围、日期和排除条件始终独立生效
   if (filter.scope) value.scope = filter.scope
   if (filter.logAt.gte || filter.logAt.lte) {
     value.logAt = {
@@ -37,6 +40,7 @@ export const toWhere = (filter: Filter): Where => {
   }
   if (filter.exclude.length) value.id = { notIn: [...filter.exclude] }
 
+  // 2. 按字段构造组内条件，再用表单选择的方式组合非空分组
   const groups: WhereValue[] = []
   if (filter.text.contains?.length) {
     groups.push({
@@ -66,6 +70,7 @@ export const toWhere = (filter: Filter): Where => {
 
 /** 将本组件生成的 Prisma where 还原为筛选表单 */
 export const toFilter = (where: Where): Filter => {
+  // 1. 用表单默认值补齐未参与筛选的字段
   const filter: Filter = {
     scope: (where?.scope || '') as Filter['scope'],
     logAt: {},
@@ -77,6 +82,7 @@ export const toFilter = (where: Where): Filter => {
   }
   if (!where) return filter
 
+  // 2. 将起止时间还原为本地日期，复制排除列表供表单编辑
   const logAt = where.logAt as Filter['logAt'] | undefined
   if (logAt?.gte) {
     filter.logAt.gte = dayjs(logAt.gte).format('YYYY-MM-DD')
@@ -88,6 +94,7 @@ export const toFilter = (where: Where): Filter => {
   const excluded = (where.id as { notIn: Log['id'][] } | undefined)?.notIn
   if (excluded) filter.exclude = [...excluded]
 
+  // 3. 同一组只匹配一个字段，可根据首个条件还原整组
   for (const group of (where[filter.mode] ?? []) as WhereValue[]) {
     const groupMode: Mode = group.OR ? 'OR' : 'AND'
     const conditions = group[groupMode] as WhereValue[]

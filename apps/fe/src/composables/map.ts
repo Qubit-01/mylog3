@@ -11,7 +11,7 @@ Object.assign(globalThis, {
  * 获取高德 JS API；官方 Loader 内部复用已加载资源，多处地图不会重复请求 SDK。
  * Loader 使用动态导入，只有真正访问地图功能时才进入页面产物。
  */
-export const getAMap = () =>
+export const getAMap = (): Promise<typeof AMap> =>
   import('@amap/amap-jsapi-loader').then(({ default: loader }) =>
     loader.load({
       key: '3e157c0915ab643cb42b74eb4c943cf5',
@@ -48,6 +48,7 @@ const 天府广场: AMap.Vector2 = [104.065739, 30.657452]
  * @see https://lbs.amap.com/api/javascript-api-v2/documentation#geolocation
  */
 let _geolocation: Promise<AMap.Geolocation> | null = null
+/** 获取共享定位控件，首次调用后复用同一个加载请求 */
 export const getGeolocation = () =>
   (_geolocation ??= getAMap().then(
     (AMap) =>
@@ -103,7 +104,7 @@ export const getCityByIp = async (ip?: string) => {
 export const getPositionByGeo = async (gl?: AMap.Geolocation) => {
   const geolocation = gl ?? (await getGeolocation())
   return new Promise<{ position: AMap.LngLat }>((resolve, reject) => {
-    geolocation.getCurrentPosition((status: string, result: any) => {
+    geolocation.getCurrentPosition((status, result) => {
       console.info('getPositionByGeo', status, result)
       status === 'complete' ? resolve(result) : reject({ status, result })
     })
@@ -143,8 +144,8 @@ export const getAddress = async (p: AMap.Vector2) => {
     // batch: false,
     // extensions: 'all',
   })
-  return new Promise<any>((resolve, reject) => {
-    geocoder.getAddress(p, (status: string, result: any) => {
+  return new Promise<AMap.ReGeocoderResult['regeocode']>((resolve, reject) => {
+    geocoder.getAddress(p, (status, result) => {
       status === 'complete' && result.info === 'OK'
         ? resolve(result.regeocode)
         : reject([status, result])
@@ -159,7 +160,7 @@ export const getAddress = async (p: AMap.Vector2) => {
  * @param options 地图初始化选项，会与内置默认值浅合并
  */
 export const useAMap = (
-  container: Readonly<Ref<HTMLElement | null>>,
+  container: Readonly<Ref<HTMLDivElement | null>>,
   options?: AMap.MapOptions,
 ) => {
   const map = shallowRef<AMap.Map>()
@@ -173,9 +174,11 @@ export const useAMap = (
 
   onMounted(async () => {
     try {
+      // 1. 等待 SDK 加载完成后再确认容器仍然存在
       const AMap = await getAMap()
       if (!container.value) return
 
+      // 2. 创建地图并挂载专用定位控件
       map.value = new AMap.Map(container.value, {
         zoom: 17, // 地图级别
         // center: 天府广场,
@@ -190,10 +193,11 @@ export const useAMap = (
         timeout: 10000, // 超过10秒后停止定位，默认：无穷大
         panToLocation: false,
       })
-      geolocation.value!.addTo(map.value!)
-      geolocation.value!.hide()
+      geolocation.value.addTo(map.value)
+      geolocation.value.hide()
 
-      map.value!.setCenter(await getPosition(geolocation.value), true)
+      // 3. 将地图中心移到定位结果或兜底坐标
+      map.value.setCenter(await getPosition(geolocation.value), true)
     } catch (e) {
       error.value = e instanceof Error ? e.message : '高德地图加载失败'
     }

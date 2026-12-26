@@ -1,4 +1,4 @@
-import { getMe, type User } from '../api'
+import { getMe, type User } from '@/api'
 
 /**
  * 当前登录用户状态
