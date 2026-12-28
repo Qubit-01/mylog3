@@ -129,7 +129,7 @@ export const getCityInfoByGeo = async (gl?: AMap.Geolocation) => {
 export const getPosition = async (gl?: AMap.Geolocation) =>
   getPositionByGeo(gl)
     .then((res) => l2v(res.position))
-    .catch(() => getCityInfoByGeo(gl).then((res) => res.position as AMap.Vector2))
+    .catch(() => getCityInfoByGeo(gl).then((res) => res.position))
     .catch(() => getCityByIp().then((res) => l2v(res.bounds.getCenter())))
     .catch(() => 天府广场);
 

@@ -179,7 +179,8 @@ declare global {
     }
 
     interface GeocoderOptions {
-      city?: string | 'citycode' | 'adcode';
+      /** 可填城市名中文或全拼（北京）、城市编码citycode（010）或 行政区划代码adcode（110000） */
+      city?: string;
       radius?: number;
       lang?: 'zh_cn' | 'en';
       batch?: boolean;

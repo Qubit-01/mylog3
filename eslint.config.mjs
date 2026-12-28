@@ -24,7 +24,10 @@ export default withVueTs(
     rules: {
       '@typescript-eslint/no-explicit-any': 'off', // 允许显式使用 any
       '@typescript-eslint/no-floating-promises': 'off', // 允许直接调用异步方法，不等待结果
+      '@typescript-eslint/no-misused-promises': 'off', // 允许在要求返回 void 的地方使用异步函数
       '@typescript-eslint/no-unused-expressions': 'off', // 允许单独使用三元和短路表达式
+      '@typescript-eslint/only-throw-error': 'off', // 允许直接 throw 原始错误
+      '@typescript-eslint/prefer-promise-reject-errors': 'off', // 允许 reject 传入任意值
     },
   },
   {
@@ -37,7 +40,8 @@ export default withVueTs(
     extends: [pluginVue.configs['flat/essential']], // 检查 Vue 模板和组件的常见错误
 
     rules: {
-      'vue/multi-word-component-names': 'off' // 允许组件名只有一个单词，如 Map、Index
+      'vue/multi-word-component-names': 'off', // 允许组件名只有一个单词，如 Map、Index
+      'vue/no-unused-vars': 'off', // 允许模板中的循环变量和插槽参数未使用
     },
   },
 );

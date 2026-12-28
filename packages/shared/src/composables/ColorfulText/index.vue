@@ -1,6 +1,4 @@
-<script lang="ts" setup>
-defineProps<{}>();
-</script>
+<script lang="ts" setup></script>
 
 <template>
   <span class="ColorfulText">

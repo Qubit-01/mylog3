@@ -73,13 +73,13 @@ const end = () => {
 
 <template>
   <div class="demo">
-    <h1 v-for="i of 5">强引导强引导</h1>
+    <h1 v-for="i of 5" :key="i">强引导强引导</h1>
     <button :height="38" class="start" @click.stop="start">开始</button>
-    <h1 v-for="i of 5">强引导强引导</h1>
+    <h1 v-for="i of 5" :key="i">强引导强引导</h1>
     <div class="box1">介绍我</div>
-    <h1 v-for="i of 15">强引导强引导</h1>
+    <h1 v-for="i of 15" :key="i">强引导强引导</h1>
     <div class="box2">再滚下来介绍我</div>
-    <h1 v-for="i of 5">强引导强引导</h1>
+    <h1 v-for="i of 5" :key="i">强引导强引导</h1>
 
     <Transition>
       <GuideStrong
