@@ -27,7 +27,7 @@ export const useFloatingRelate = (
     watch(
       relate,
       () => {
-        if (!Boolean(relate.value))
+        if (!relate.value)
           reference.value = getCurrentInstance()?.proxy?.$el.previousElementSibling as HTMLElement; // 获取上一个兄弟元素
         else if (relate.value === true)
           reference.value = getCurrentInstance()?.proxy?.$el.parentElement as HTMLElement; // 获取父元素

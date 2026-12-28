@@ -56,8 +56,7 @@ const getScrollOptions = (el: HTMLElement, instance: Record<string, any>): Scrol
   Object.entries(attributes).forEach(([name, option]) => {
     const { type, default: defaultValue } = option;
     const attrVal = el.getAttribute(`infinite-scroll-${name}`);
-    // @ts-ignore
-    let value = instance[attrVal] ?? attrVal ?? defaultValue;
+    let value = attrVal === null ? defaultValue : (instance[attrVal] ?? attrVal);
     value = type(value === 'false' ? false : value);
     acm[name] = Number.isNaN(value) ? defaultValue : value;
   });
@@ -86,7 +85,7 @@ const handleScroll = (el: InfiniteScrollEl, cb: InfiniteScrollCallback) => {
     return;
   }
 
-  let shouldTrigger = false;
+  let shouldTrigger: boolean;
 
   if (container === el) {
     shouldTrigger = scrollHeight - (clientHeight + scrollTop) <= distance;
