@@ -13,14 +13,16 @@ import type {
   ParamValueOneOrMore,
   ParamValueZeroOrMore,
   ParamValueZeroOrOne,
-} from 'vue-router';
-import type { _ExtractParamParserType } from 'vue-router/experimental';
+} from 'vue-router'
+import type {
+  _ExtractParamParserType,
+} from 'vue-router/experimental'
 
 declare module 'vue-router' {
   interface TypesConfig {
-    _ParamParsers: {};
-    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap;
-    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap;
+    _ParamParsers: {}
+    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
+    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
   }
 }
 
@@ -40,64 +42,70 @@ declare module 'vue-router/auto-routes' {
       | '/(default)/mine'
       | '/(default)/profile'
       | '/(default)/share'
-    >;
+    >,
     '/(default)/': RouteRecordInfo<
       '/(default)/',
       '/',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/(default)/log': RouteRecordInfo<
       '/(default)/log',
       '/log',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/(default)/map': RouteRecordInfo<
       '/(default)/map',
       '/map',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/(default)/mine': RouteRecordInfo<
       '/(default)/mine',
       '/mine',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/(default)/profile': RouteRecordInfo<
       '/(default)/profile',
       '/profile',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/(default)/share': RouteRecordInfo<
       '/(default)/share',
       '/share',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/sign-in': RouteRecordInfo<
       '/sign-in',
       '/sign-in',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
+      | never
+    >,
     '/sign-in-qq': RouteRecordInfo<
       '/sign-in-qq',
       '/sign-in-qq',
       Record<never, never>,
       Record<never, never>,
-      never
-    >;
-    '/test': RouteRecordInfo<'/test', '/test', Record<never, never>, Record<never, never>, never>;
+      | never
+    >,
+    '/test': RouteRecordInfo<
+      '/test',
+      '/test',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
   }
 
   /**
@@ -119,55 +127,84 @@ declare module 'vue-router/auto-routes' {
         | '/(default)/map'
         | '/(default)/mine'
         | '/(default)/profile'
-        | '/(default)/share';
-      views: 'default';
-      pathParamNames: never;
-    };
+        | '/(default)/share'
+      views:
+        | 'default'
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/index.vue': {
-      routes: '/(default)/';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/log.vue': {
-      routes: '/(default)/log';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/log'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/map.vue': {
-      routes: '/(default)/map';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/map'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/mine.vue': {
-      routes: '/(default)/mine';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/mine'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/profile.vue': {
-      routes: '/(default)/profile';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/profile'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/(default)/share.vue': {
-      routes: '/(default)/share';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/(default)/share'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/sign-in.vue': {
-      routes: '/sign-in';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/sign-in'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/sign-in-qq.vue': {
-      routes: '/sign-in-qq';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/sign-in-qq'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/test.vue': {
-      routes: '/test';
-      views: never;
-      pathParamNames: never;
-    };
+      routes:
+        | '/test'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
   }
 
   /**
@@ -177,7 +214,9 @@ declare module 'vue-router/auto-routes' {
    * @internal
    */
   export type _RouteNamesForFilePath<FilePath extends string> =
-    _RouteFileInfoMap extends Record<FilePath, infer Info> ? Info['routes'] : keyof RouteNamedMap;
+    _RouteFileInfoMap extends Record<FilePath, infer Info>
+      ? Info['routes']
+      : keyof RouteNamedMap
 }
 
-export {};
+export {}

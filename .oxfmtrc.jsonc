@@ -2,4 +2,12 @@
   "singleQuote": true, // 字符串优先使用单引号
   // "semi": true, // 语句末尾加分号
   // "trailingComma": "all", // 多行结构的最后一项加逗号
+  // 跳过 OpenAPI 和 Vite 插件自动生成的文件
+  "ignorePatterns": [
+    "apps/be/openapi.json",
+    "apps/fe/src/api/schema.d.ts",
+    "**/auto-imports.d.ts",
+    "**/components.d.ts",
+    "**/typed-router.d.ts",
+  ],
 }

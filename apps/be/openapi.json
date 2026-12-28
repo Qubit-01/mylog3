@@ -10,7 +10,9 @@
             "description": ""
           }
         },
-        "tags": ["App"]
+        "tags": [
+          "App"
+        ]
       },
       "post": {
         "operationId": "AppController_helloPost",
@@ -20,7 +22,9 @@
             "description": ""
           }
         },
-        "tags": ["App"]
+        "tags": [
+          "App"
+        ]
       }
     },
     "/captcha/create": {
@@ -39,7 +43,9 @@
             }
           }
         },
-        "tags": ["captcha"]
+        "tags": [
+          "captcha"
+        ]
       }
     },
     "/auth/sign-up": {
@@ -61,7 +67,9 @@
             "description": "注册成功，token 已写入 httpOnly cookie"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/sign-in": {
@@ -83,7 +91,9 @@
             "description": "登录成功，token 已写入 httpOnly cookie"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/sign-out": {
@@ -95,7 +105,9 @@
             "description": "登出，清除认证 cookie"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/start": {
@@ -124,7 +136,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/start-bind": {
@@ -153,7 +167,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/callback": {
@@ -182,7 +198,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/sign-up": {
@@ -194,7 +212,9 @@
             "description": "QQ 注册并登录成功"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/bind": {
@@ -206,7 +226,9 @@
             "description": "QQ 已绑定到当前账号"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/qq/unbind": {
@@ -218,7 +240,9 @@
             "description": "QQ 已解绑"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/email/send-code": {
@@ -247,7 +271,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/email/bind": {
@@ -269,7 +295,9 @@
             "description": "邮箱绑定成功"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/auth/email/unbind": {
@@ -281,7 +309,9 @@
             "description": "邮箱已解绑"
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/user/me": {
@@ -300,7 +330,9 @@
             }
           }
         },
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/log/create": {
@@ -329,7 +361,9 @@
             }
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/log/list-public": {
@@ -358,7 +392,9 @@
             }
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/log/list-mine": {
@@ -387,7 +423,9 @@
             }
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/log/get": {
@@ -416,7 +454,9 @@
             }
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/log/update": {
@@ -445,7 +485,9 @@
             }
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/log/delete": {
@@ -467,7 +509,9 @@
             "description": "删除成功"
           }
         },
-        "tags": ["log"]
+        "tags": [
+          "log"
+        ]
       }
     },
     "/share/create": {
@@ -496,7 +540,9 @@
             }
           }
         },
-        "tags": ["share"]
+        "tags": [
+          "share"
+        ]
       }
     },
     "/share/list": {
@@ -525,7 +571,9 @@
             }
           }
         },
-        "tags": ["share"]
+        "tags": [
+          "share"
+        ]
       }
     },
     "/cos/credential": {
@@ -544,7 +592,9 @@
             }
           }
         },
-        "tags": ["cos"]
+        "tags": [
+          "cos"
+        ]
       }
     },
     "/cos/download-url": {
@@ -573,7 +623,9 @@
             }
           }
         },
-        "tags": ["cos"]
+        "tags": [
+          "cos"
+        ]
       }
     }
   },
@@ -600,7 +652,10 @@
             "description": "SVG 文本，前端 v-html 或转 dataURL 直接用"
           }
         },
-        "required": ["id", "svg"]
+        "required": [
+          "id",
+          "svg"
+        ]
       },
       "SignUpDto": {
         "type": "object",
@@ -627,7 +682,12 @@
             "description": "图形验证码用户输入"
           }
         },
-        "required": ["name", "pswd", "captchaId", "captcha"]
+        "required": [
+          "name",
+          "pswd",
+          "captchaId",
+          "captcha"
+        ]
       },
       "SignInDto": {
         "type": "object",
@@ -642,7 +702,10 @@
             "description": "登录密码，明文传入"
           }
         },
-        "required": ["name", "pswd"]
+        "required": [
+          "name",
+          "pswd"
+        ]
       },
       "QqStartDto": {
         "type": "object",
@@ -661,7 +724,9 @@
             "description": "QQ OAuth 授权地址"
           }
         },
-        "required": ["url"]
+        "required": [
+          "url"
+        ]
       },
       "QqCallbackDto": {
         "type": "object",
@@ -689,7 +754,10 @@
             "description": "QQ 头像地址"
           }
         },
-        "required": ["nickname", "avatar"]
+        "required": [
+          "nickname",
+          "avatar"
+        ]
       },
       "QqCallbackResponseDto": {
         "type": "object",
@@ -713,7 +781,11 @@
             ]
           }
         },
-        "required": ["redirect", "binding", "profile"]
+        "required": [
+          "redirect",
+          "binding",
+          "profile"
+        ]
       },
       "EmailSendCodeDto": {
         "type": "object",
@@ -725,7 +797,9 @@
             "description": "待绑定邮箱"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "EmailSendCodeResultDto": {
         "type": "object",
@@ -735,7 +809,9 @@
             "description": "再次发送前需等待的秒数"
           }
         },
-        "required": ["retryAfter"]
+        "required": [
+          "retryAfter"
+        ]
       },
       "EmailBindDto": {
         "type": "object",
@@ -752,7 +828,10 @@
             "description": "收到的 6 位数字验证码"
           }
         },
-        "required": ["email", "code"]
+        "required": [
+          "email",
+          "code"
+        ]
       },
       "PublicUserDto": {
         "type": "object",
@@ -843,7 +922,10 @@
             "example": 39.916527
           }
         },
-        "required": ["lng", "lat"]
+        "required": [
+          "lng",
+          "lat"
+        ]
       },
       "LogMediaMetadataDto": {
         "type": "object",
@@ -870,7 +952,10 @@
           "type": {
             "type": "string",
             "description": "媒体类型：image 图片 / video 视频",
-            "enum": ["image", "video"],
+            "enum": [
+              "image",
+              "video"
+            ],
             "example": "image"
           },
           "name": {
@@ -896,7 +981,11 @@
             ]
           }
         },
-        "required": ["type", "name", "url"]
+        "required": [
+          "type",
+          "name",
+          "url"
+        ]
       },
       "LogAudioDto": {
         "type": "object",
@@ -904,7 +993,9 @@
           "type": {
             "type": "string",
             "description": "音频类型",
-            "enum": ["audio"],
+            "enum": [
+              "audio"
+            ],
             "example": "audio"
           },
           "name": {
@@ -922,7 +1013,11 @@
             "example": "users/1/mylog/preview/uuid-media.jpg"
           }
         },
-        "required": ["type", "name", "url"]
+        "required": [
+          "type",
+          "name",
+          "url"
+        ]
       },
       "LogFileDto": {
         "type": "object",
@@ -930,7 +1025,9 @@
           "type": {
             "type": "string",
             "description": "文件类型",
-            "enum": ["file"],
+            "enum": [
+              "file"
+            ],
             "example": "file"
           },
           "name": {
@@ -948,14 +1045,21 @@
             "example": "users/1/mylog/preview/uuid-media.jpg"
           }
         },
-        "required": ["type", "name", "url"]
+        "required": [
+          "type",
+          "name",
+          "url"
+        ]
       },
       "CreateLogDto": {
         "type": "object",
         "properties": {
           "scope": {
             "type": "string",
-            "enum": ["PRIVATE", "PUBLIC"],
+            "enum": [
+              "PRIVATE",
+              "PUBLIC"
+            ],
             "description": "可见范围，默认 PRIVATE",
             "example": "PRIVATE"
           },
@@ -1031,7 +1135,10 @@
           },
           "scope": {
             "type": "string",
-            "enum": ["PRIVATE", "PUBLIC"],
+            "enum": [
+              "PRIVATE",
+              "PUBLIC"
+            ],
             "description": "可见范围：PRIVATE 仅自己 / PUBLIC 完全公开",
             "example": "PRIVATE"
           },
@@ -1152,7 +1259,10 @@
             "description": "下一页游标；null 表示没有更多数据"
           }
         },
-        "required": ["items", "cursor"]
+        "required": [
+          "items",
+          "cursor"
+        ]
       },
       "LogMineListDto": {
         "type": "object",
@@ -1177,14 +1287,19 @@
             "description": "目标 Log id"
           }
         },
-        "required": ["id"]
+        "required": [
+          "id"
+        ]
       },
       "UpdateLogDto": {
         "type": "object",
         "properties": {
           "scope": {
             "type": "string",
-            "enum": ["PRIVATE", "PUBLIC"],
+            "enum": [
+              "PRIVATE",
+              "PUBLIC"
+            ],
             "description": "可见范围，默认 PRIVATE",
             "example": "PRIVATE"
           },
@@ -1248,7 +1363,9 @@
             "description": "要更新的 Log id"
           }
         },
-        "required": ["id"]
+        "required": [
+          "id"
+        ]
       },
       "CreateShareDto": {
         "type": "object",
@@ -1272,7 +1389,9 @@
             "description": "加密 Share id 得到的分享凭证"
           }
         },
-        "required": ["token"]
+        "required": [
+          "token"
+        ]
       },
       "ShareListDto": {
         "type": "object",
@@ -1287,7 +1406,9 @@
             "description": "创建分享时返回的加密凭证"
           }
         },
-        "required": ["token"]
+        "required": [
+          "token"
+        ]
       },
       "CosTemporaryCredentialDto": {
         "type": "object",
@@ -1305,7 +1426,11 @@
             "description": "临时会话 token，上传时放到 x-cos-security-token"
           }
         },
-        "required": ["tmpSecretId", "tmpSecretKey", "sessionToken"]
+        "required": [
+          "tmpSecretId",
+          "tmpSecretKey",
+          "sessionToken"
+        ]
       },
       "CosCredentialDto": {
         "type": "object",
@@ -1339,7 +1464,14 @@
             ]
           }
         },
-        "required": ["bucket", "region", "prefix", "startTime", "expiredTime", "credentials"]
+        "required": [
+          "bucket",
+          "region",
+          "prefix",
+          "startTime",
+          "expiredTime",
+          "credentials"
+        ]
       },
       "CreateDownloadUrlDto": {
         "type": "object",
@@ -1355,7 +1487,10 @@
             "example": "年度总结.pdf"
           }
         },
-        "required": ["key", "filename"]
+        "required": [
+          "key",
+          "filename"
+        ]
       },
       "DownloadUrlDto": {
         "type": "object",
@@ -1365,7 +1500,9 @@
             "description": "包含下载文件名响应参数的 COS 短时签名 URL"
           }
         },
-        "required": ["url"]
+        "required": [
+          "url"
+        ]
       }
     }
   }

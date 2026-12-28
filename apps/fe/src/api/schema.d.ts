@@ -4,1399 +4,1399 @@
  */
 
 export interface paths {
-  '/hello': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/hello": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AppController_hello"];
+        put?: never;
+        post: operations["AppController_helloPost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations['AppController_hello'];
-    put?: never;
-    post: operations['AppController_helloPost'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/captcha/create': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/captcha/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CaptchaController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['CaptchaController_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/sign-up': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/sign-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_signUp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['AuthController_signUp'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/sign-in': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_signIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['AuthController_signIn'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/sign-out': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_signOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['AuthController_signOut'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/start': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_start'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/start-bind': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/start-bind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_startBind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_startBind'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/callback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_callback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_callback'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/sign-up': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/sign-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_signUp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_signUp'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/bind': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/bind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_bind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_bind'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/qq/unbind': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/qq/unbind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QqAuthController_unbind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['QqAuthController_unbind'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/email/send-code': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/email/send-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmailAuthController_sendCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['EmailAuthController_sendCode'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/email/bind': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/email/bind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmailAuthController_bind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['EmailAuthController_bind'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/auth/email/unbind': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/auth/email/unbind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmailAuthController_unbind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['EmailAuthController_unbind'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/user/me': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/user/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["UserController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations['UserController_me'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/create': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/list-public': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/list-public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_listPublic"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_listPublic'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/list-mine': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/list-mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_listMine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_listMine'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/get': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_get"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_get'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/update': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_update"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_update'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/log/delete': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/log/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LogController_delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['LogController_delete'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/share/create': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/share/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ShareController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['ShareController_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/share/list': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/share/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ShareController_list"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['ShareController_list'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/cos/credential': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cos/credential": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CosController_createCredential"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['CosController_createCredential'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/cos/download-url': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cos/download-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CosController_createDownloadUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations['CosController_createDownloadUrl'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    CaptchaCreateDto: {
-      /**
-       * @description 验证码 id，提交业务接口时回传
-       * @example uuid-xxx
-       */
-      id: string;
-      /** @description SVG 文本，前端 v-html 或转 dataURL 直接用 */
-      svg: string;
+    schemas: {
+        CaptchaCreateDto: {
+            /**
+             * @description 验证码 id，提交业务接口时回传
+             * @example uuid-xxx
+             */
+            id: string;
+            /** @description SVG 文本，前端 v-html 或转 dataURL 直接用 */
+            svg: string;
+        };
+        SignUpDto: {
+            /**
+             * @description 用户昵称，全局唯一，不能包含 @
+             * @example alice
+             */
+            name: string;
+            /** @description 登录密码，明文传入，后端 hash 后入库 */
+            pswd: string;
+            /** @description 图形验证码 id（/captcha/create 返回的 id） */
+            captchaId: string;
+            /** @description 图形验证码用户输入 */
+            captcha: string;
+        };
+        SignInDto: {
+            /**
+             * @description 用户名或已绑定邮箱，自动识别
+             * @example alice
+             */
+            name: string;
+            /** @description 登录密码，明文传入 */
+            pswd: string;
+        };
+        QqStartDto: {
+            /** @description 登录成功后的站内回跳地址 */
+            redirect?: string;
+        };
+        QqStartResponseDto: {
+            /** @description QQ OAuth 授权地址 */
+            url: string;
+        };
+        QqCallbackDto: {
+            /** @description QQ 返回的一次性授权码 */
+            code?: string;
+            /** @description QQ 原样返回的 CSRF 状态 */
+            state?: string;
+        };
+        QqProfileDto: {
+            /** @description QQ 昵称 */
+            nickname: string;
+            /** @description QQ 头像地址 */
+            avatar: string | null;
+        };
+        QqCallbackResponseDto: {
+            /** @description 本站登录完成后的回跳地址 */
+            redirect: string;
+            /** @description 是否为个人页发起的 QQ 绑定流程；为 true 时继续绑定当前账号 */
+            binding: boolean;
+            /** @description 未绑定时的 QQ 资料；已登录时为 null */
+            profile: components["schemas"]["QqProfileDto"] | null;
+        };
+        EmailSendCodeDto: {
+            /**
+             * Format: email
+             * @description 待绑定邮箱
+             */
+            email: string;
+        };
+        EmailSendCodeResultDto: {
+            /** @description 再次发送前需等待的秒数 */
+            retryAfter: number;
+        };
+        EmailBindDto: {
+            /**
+             * Format: email
+             * @description 待绑定邮箱
+             */
+            email: string;
+            /** @description 收到的 6 位数字验证码 */
+            code: string;
+        };
+        PublicUserDto: {
+            /**
+             * @description 用户主键 id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description 所属认证 id
+             * @example 1
+             */
+            authId: number;
+            /**
+             * @description 用户昵称，全局唯一
+             * @example alice
+             */
+            name: string;
+            /**
+             * @description 头像 URL，未设置为 null
+             * @example https://cdn.example.com/a.png
+             */
+            avatar: string | null;
+            /** @description 当前认证账号已验证的绑定邮箱；未绑定为 null，仅登录本人可见 */
+            email: string | null;
+            /** @description 所属认证账号是否已绑定 QQ */
+            qqBound: boolean;
+            /** @description QQ 昵称，有数据时返回 */
+            qqNickname?: string;
+            /** @description QQ 头像地址，有数据时返回 */
+            qqAvatar?: string;
+            /**
+             * @description 用户资料（性别、生日、地区、个签等），JSON 对象
+             * @example {}
+             */
+            data: Record<string, never>;
+            /**
+             * @description 用户偏好设置（主题、语言、通知等），JSON 对象
+             * @example {}
+             */
+            settings: Record<string, never>;
+            /**
+             * Format: date-time
+             * @description 更新时间
+             */
+            updatedAt: string;
+            /**
+             * Format: date-time
+             * @description 创建时间
+             */
+            createdAt: string;
+        };
+        LogMediaLocationDto: {
+            /**
+             * @description 经度
+             * @example 116.397128
+             */
+            lng: number;
+            /**
+             * @description 纬度
+             * @example 39.916527
+             */
+            lat: number;
+        };
+        LogMediaMetadataDto: {
+            /**
+             * Format: date-time
+             * @description 媒体拍摄时刻（ISO 8601 UTC 字符串）
+             * @example 2026-07-19T06:30:00.000Z
+             */
+            takenAt?: string;
+            /** @description 媒体拍摄位置坐标 */
+            location?: components["schemas"]["LogMediaLocationDto"];
+        };
+        LogMediaDto: {
+            /**
+             * @description 媒体类型：image 图片 / video 视频
+             * @example image
+             * @enum {string}
+             */
+            type: "image" | "video";
+            /**
+             * @description 上传时的原始文件名，用于展示和下载命名
+             * @example 年度总结.pdf
+             */
+            name: string;
+            /** @description 资源引用：完整 URL 或 COS object key */
+            url: string;
+            /**
+             * @description 用于快速展示的轻量资源 COS object key；没有时省略
+             * @example users/1/mylog/preview/uuid-media.jpg
+             */
+            previewUrl?: string;
+            /** @description 从媒体文件中解析并归一化的元数据 */
+            metadata?: components["schemas"]["LogMediaMetadataDto"];
+        };
+        LogAudioDto: {
+            /**
+             * @description 音频类型
+             * @example audio
+             * @enum {string}
+             */
+            type: "audio";
+            /**
+             * @description 上传时的原始文件名，用于展示和下载命名
+             * @example 年度总结.pdf
+             */
+            name: string;
+            /** @description 资源引用：完整 URL 或 COS object key */
+            url: string;
+            /**
+             * @description 用于快速展示的轻量资源 COS object key；没有时省略
+             * @example users/1/mylog/preview/uuid-media.jpg
+             */
+            previewUrl?: string;
+        };
+        LogFileDto: {
+            /**
+             * @description 文件类型
+             * @example file
+             * @enum {string}
+             */
+            type: "file";
+            /**
+             * @description 上传时的原始文件名，用于展示和下载命名
+             * @example 年度总结.pdf
+             */
+            name: string;
+            /** @description 资源引用：完整 URL 或 COS object key */
+            url: string;
+            /**
+             * @description 用于快速展示的轻量资源 COS object key；没有时省略
+             * @example users/1/mylog/preview/uuid-media.jpg
+             */
+            previewUrl?: string;
+        };
+        CreateLogDto: {
+            /**
+             * @description 可见范围，默认 PRIVATE
+             * @example PRIVATE
+             * @enum {string}
+             */
+            scope?: "PRIVATE" | "PUBLIC";
+            /**
+             * Format: date-time
+             * @description 记录时间（ISO 字符串），不传则服务端以当前时间兼底
+             */
+            logAt?: string;
+            /** @description 正文文本 */
+            text?: string;
+            /** @description 图片 + 视频列表 */
+            medias?: components["schemas"]["LogMediaDto"][];
+            /** @description 音频列表 */
+            audios?: components["schemas"]["LogAudioDto"][];
+            /** @description 文件列表 */
+            files?: components["schemas"]["LogFileDto"][];
+            /** @description 标签列表 */
+            tags?: string[];
+            /** @description 位置坐标列表 */
+            location?: Record<string, never>[];
+            /** @description 关联人员列表 */
+            people?: Record<string, never>[];
+            /** @description 附加信息 */
+            extra?: Record<string, never>;
+        };
+        LogDto: {
+            /**
+             * @description Log 主键 id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description 所属用户 id
+             * @example 1
+             */
+            userId: number;
+            /**
+             * @description 可见范围：PRIVATE 仅自己 / PUBLIC 完全公开
+             * @example PRIVATE
+             * @enum {string}
+             */
+            scope: "PRIVATE" | "PUBLIC";
+            /**
+             * Format: date-time
+             * @description 记录时间，内容对应的真实发生时间
+             */
+            logAt: string;
+            /**
+             * @description 正文文本
+             * @example
+             */
+            text: string;
+            /**
+             * @description 图片 + 视频列表
+             * @example []
+             */
+            medias: components["schemas"]["LogMediaDto"][];
+            /**
+             * @description 音频列表，元素 `{ name, url }`
+             * @example []
+             */
+            audios: components["schemas"]["LogAudioDto"][];
+            /**
+             * @description 文件列表，元素 `{ name, url }`
+             * @example []
+             */
+            files: components["schemas"]["LogFileDto"][];
+            /**
+             * @description 标签列表
+             * @example []
+             */
+            tags: string[];
+            /**
+             * @description 位置坐标列表，元素 `{ lng, lat, name?, address?, time? }`
+             * @example []
+             */
+            location: Record<string, never>[];
+            /**
+             * @description 关联人员列表，元素 `{ userId?, name?, avatar? }`
+             * @example []
+             */
+            people: Record<string, never>[];
+            /**
+             * @description 附加信息，JSON 对象
+             * @example {}
+             */
+            extra: Record<string, never>;
+            /**
+             * Format: date-time
+             * @description 更新时间
+             */
+            updatedAt: string;
+            /**
+             * Format: date-time
+             * @description 创建时间，同时作为对外发送时间
+             */
+            createdAt: string;
+        };
+        LogListDto: {
+            /** @description 上一页返回的游标；首次请求不传 */
+            cursor?: number;
+        };
+        LogListResultDto: {
+            /** @description 当前页的 Log 列表 */
+            items: components["schemas"]["LogDto"][];
+            /** @description 下一页游标；null 表示没有更多数据 */
+            cursor: number | null;
+        };
+        LogMineListDto: {
+            /** @description 上一页返回的游标；首次请求不传 */
+            cursor?: number;
+            /** @description 完整 Prisma LogWhereInput 筛选条件 */
+            where?: {
+                [key: string]: unknown;
+            };
+        };
+        LogIdDto: {
+            /** @description 目标 Log id */
+            id: number;
+        };
+        UpdateLogDto: {
+            /**
+             * @description 可见范围，默认 PRIVATE
+             * @example PRIVATE
+             * @enum {string}
+             */
+            scope?: "PRIVATE" | "PUBLIC";
+            /**
+             * Format: date-time
+             * @description 记录时间（ISO 字符串），不传则服务端以当前时间兼底
+             */
+            logAt?: string;
+            /** @description 正文文本 */
+            text?: string;
+            /** @description 图片 + 视频列表 */
+            medias?: components["schemas"]["LogMediaDto"][];
+            /** @description 音频列表 */
+            audios?: components["schemas"]["LogAudioDto"][];
+            /** @description 文件列表 */
+            files?: components["schemas"]["LogFileDto"][];
+            /** @description 标签列表 */
+            tags?: string[];
+            /** @description 位置坐标列表 */
+            location?: Record<string, never>[];
+            /** @description 关联人员列表 */
+            people?: Record<string, never>[];
+            /** @description 附加信息 */
+            extra?: Record<string, never>;
+            /** @description 要更新的 Log id */
+            id: number;
+        };
+        CreateShareDto: {
+            /** @description 是否动态分享；不传或 false 时固定当前全部匹配 Log ID */
+            dynamic?: boolean;
+            /** @description 当前完整 Prisma LogWhereInput 筛选条件 */
+            where?: {
+                [key: string]: unknown;
+            };
+        };
+        ShareTokenDto: {
+            /** @description 加密 Share id 得到的分享凭证 */
+            token: string;
+        };
+        ShareListDto: {
+            /** @description 上一页返回的游标；首次请求不传 */
+            cursor?: number;
+            /** @description 创建分享时返回的加密凭证 */
+            token: string;
+        };
+        CosTemporaryCredentialDto: {
+            /** @description 临时密钥 SecretId */
+            tmpSecretId: string;
+            /** @description 临时密钥 SecretKey */
+            tmpSecretKey: string;
+            /** @description 临时会话 token，上传时放到 x-cos-security-token */
+            sessionToken: string;
+        };
+        CosCredentialDto: {
+            /** @description 存储桶名称，格式为 BucketName-APPID */
+            bucket: string;
+            /** @description 存储桶地域，如 ap-guangzhou */
+            region: string;
+            /** @description 当前用户的对象目录前缀，如 users/1/ */
+            prefix: string;
+            /** @description 临时密钥开始时间，Unix 秒 */
+            startTime: number;
+            /** @description 临时密钥过期时间，Unix 秒 */
+            expiredTime: number;
+            /** @description 客户端直传使用的临时密钥 */
+            credentials: components["schemas"]["CosTemporaryCredentialDto"];
+        };
+        CreateDownloadUrlDto: {
+            /**
+             * @description COS object key
+             * @example users/1/mylog/files/uuid-report.pdf
+             */
+            key: string;
+            /**
+             * @description 下载时使用的文件名
+             * @example 年度总结.pdf
+             */
+            filename: string;
+        };
+        DownloadUrlDto: {
+            /** @description 包含下载文件名响应参数的 COS 短时签名 URL */
+            url: string;
+        };
     };
-    SignUpDto: {
-      /**
-       * @description 用户昵称，全局唯一，不能包含 @
-       * @example alice
-       */
-      name: string;
-      /** @description 登录密码，明文传入，后端 hash 后入库 */
-      pswd: string;
-      /** @description 图形验证码 id（/captcha/create 返回的 id） */
-      captchaId: string;
-      /** @description 图形验证码用户输入 */
-      captcha: string;
-    };
-    SignInDto: {
-      /**
-       * @description 用户名或已绑定邮箱，自动识别
-       * @example alice
-       */
-      name: string;
-      /** @description 登录密码，明文传入 */
-      pswd: string;
-    };
-    QqStartDto: {
-      /** @description 登录成功后的站内回跳地址 */
-      redirect?: string;
-    };
-    QqStartResponseDto: {
-      /** @description QQ OAuth 授权地址 */
-      url: string;
-    };
-    QqCallbackDto: {
-      /** @description QQ 返回的一次性授权码 */
-      code?: string;
-      /** @description QQ 原样返回的 CSRF 状态 */
-      state?: string;
-    };
-    QqProfileDto: {
-      /** @description QQ 昵称 */
-      nickname: string;
-      /** @description QQ 头像地址 */
-      avatar: string | null;
-    };
-    QqCallbackResponseDto: {
-      /** @description 本站登录完成后的回跳地址 */
-      redirect: string;
-      /** @description 是否为个人页发起的 QQ 绑定流程；为 true 时继续绑定当前账号 */
-      binding: boolean;
-      /** @description 未绑定时的 QQ 资料；已登录时为 null */
-      profile: components['schemas']['QqProfileDto'] | null;
-    };
-    EmailSendCodeDto: {
-      /**
-       * Format: email
-       * @description 待绑定邮箱
-       */
-      email: string;
-    };
-    EmailSendCodeResultDto: {
-      /** @description 再次发送前需等待的秒数 */
-      retryAfter: number;
-    };
-    EmailBindDto: {
-      /**
-       * Format: email
-       * @description 待绑定邮箱
-       */
-      email: string;
-      /** @description 收到的 6 位数字验证码 */
-      code: string;
-    };
-    PublicUserDto: {
-      /**
-       * @description 用户主键 id
-       * @example 1
-       */
-      id: number;
-      /**
-       * @description 所属认证 id
-       * @example 1
-       */
-      authId: number;
-      /**
-       * @description 用户昵称，全局唯一
-       * @example alice
-       */
-      name: string;
-      /**
-       * @description 头像 URL，未设置为 null
-       * @example https://cdn.example.com/a.png
-       */
-      avatar: string | null;
-      /** @description 当前认证账号已验证的绑定邮箱；未绑定为 null，仅登录本人可见 */
-      email: string | null;
-      /** @description 所属认证账号是否已绑定 QQ */
-      qqBound: boolean;
-      /** @description QQ 昵称，有数据时返回 */
-      qqNickname?: string;
-      /** @description QQ 头像地址，有数据时返回 */
-      qqAvatar?: string;
-      /**
-       * @description 用户资料（性别、生日、地区、个签等），JSON 对象
-       * @example {}
-       */
-      data: Record<string, never>;
-      /**
-       * @description 用户偏好设置（主题、语言、通知等），JSON 对象
-       * @example {}
-       */
-      settings: Record<string, never>;
-      /**
-       * Format: date-time
-       * @description 更新时间
-       */
-      updatedAt: string;
-      /**
-       * Format: date-time
-       * @description 创建时间
-       */
-      createdAt: string;
-    };
-    LogMediaLocationDto: {
-      /**
-       * @description 经度
-       * @example 116.397128
-       */
-      lng: number;
-      /**
-       * @description 纬度
-       * @example 39.916527
-       */
-      lat: number;
-    };
-    LogMediaMetadataDto: {
-      /**
-       * Format: date-time
-       * @description 媒体拍摄时刻（ISO 8601 UTC 字符串）
-       * @example 2026-07-19T06:30:00.000Z
-       */
-      takenAt?: string;
-      /** @description 媒体拍摄位置坐标 */
-      location?: components['schemas']['LogMediaLocationDto'];
-    };
-    LogMediaDto: {
-      /**
-       * @description 媒体类型：image 图片 / video 视频
-       * @example image
-       * @enum {string}
-       */
-      type: 'image' | 'video';
-      /**
-       * @description 上传时的原始文件名，用于展示和下载命名
-       * @example 年度总结.pdf
-       */
-      name: string;
-      /** @description 资源引用：完整 URL 或 COS object key */
-      url: string;
-      /**
-       * @description 用于快速展示的轻量资源 COS object key；没有时省略
-       * @example users/1/mylog/preview/uuid-media.jpg
-       */
-      previewUrl?: string;
-      /** @description 从媒体文件中解析并归一化的元数据 */
-      metadata?: components['schemas']['LogMediaMetadataDto'];
-    };
-    LogAudioDto: {
-      /**
-       * @description 音频类型
-       * @example audio
-       * @enum {string}
-       */
-      type: 'audio';
-      /**
-       * @description 上传时的原始文件名，用于展示和下载命名
-       * @example 年度总结.pdf
-       */
-      name: string;
-      /** @description 资源引用：完整 URL 或 COS object key */
-      url: string;
-      /**
-       * @description 用于快速展示的轻量资源 COS object key；没有时省略
-       * @example users/1/mylog/preview/uuid-media.jpg
-       */
-      previewUrl?: string;
-    };
-    LogFileDto: {
-      /**
-       * @description 文件类型
-       * @example file
-       * @enum {string}
-       */
-      type: 'file';
-      /**
-       * @description 上传时的原始文件名，用于展示和下载命名
-       * @example 年度总结.pdf
-       */
-      name: string;
-      /** @description 资源引用：完整 URL 或 COS object key */
-      url: string;
-      /**
-       * @description 用于快速展示的轻量资源 COS object key；没有时省略
-       * @example users/1/mylog/preview/uuid-media.jpg
-       */
-      previewUrl?: string;
-    };
-    CreateLogDto: {
-      /**
-       * @description 可见范围，默认 PRIVATE
-       * @example PRIVATE
-       * @enum {string}
-       */
-      scope?: 'PRIVATE' | 'PUBLIC';
-      /**
-       * Format: date-time
-       * @description 记录时间（ISO 字符串），不传则服务端以当前时间兼底
-       */
-      logAt?: string;
-      /** @description 正文文本 */
-      text?: string;
-      /** @description 图片 + 视频列表 */
-      medias?: components['schemas']['LogMediaDto'][];
-      /** @description 音频列表 */
-      audios?: components['schemas']['LogAudioDto'][];
-      /** @description 文件列表 */
-      files?: components['schemas']['LogFileDto'][];
-      /** @description 标签列表 */
-      tags?: string[];
-      /** @description 位置坐标列表 */
-      location?: Record<string, never>[];
-      /** @description 关联人员列表 */
-      people?: Record<string, never>[];
-      /** @description 附加信息 */
-      extra?: Record<string, never>;
-    };
-    LogDto: {
-      /**
-       * @description Log 主键 id
-       * @example 1
-       */
-      id: number;
-      /**
-       * @description 所属用户 id
-       * @example 1
-       */
-      userId: number;
-      /**
-       * @description 可见范围：PRIVATE 仅自己 / PUBLIC 完全公开
-       * @example PRIVATE
-       * @enum {string}
-       */
-      scope: 'PRIVATE' | 'PUBLIC';
-      /**
-       * Format: date-time
-       * @description 记录时间，内容对应的真实发生时间
-       */
-      logAt: string;
-      /**
-       * @description 正文文本
-       * @example
-       */
-      text: string;
-      /**
-       * @description 图片 + 视频列表
-       * @example []
-       */
-      medias: components['schemas']['LogMediaDto'][];
-      /**
-       * @description 音频列表，元素 `{ name, url }`
-       * @example []
-       */
-      audios: components['schemas']['LogAudioDto'][];
-      /**
-       * @description 文件列表，元素 `{ name, url }`
-       * @example []
-       */
-      files: components['schemas']['LogFileDto'][];
-      /**
-       * @description 标签列表
-       * @example []
-       */
-      tags: string[];
-      /**
-       * @description 位置坐标列表，元素 `{ lng, lat, name?, address?, time? }`
-       * @example []
-       */
-      location: Record<string, never>[];
-      /**
-       * @description 关联人员列表，元素 `{ userId?, name?, avatar? }`
-       * @example []
-       */
-      people: Record<string, never>[];
-      /**
-       * @description 附加信息，JSON 对象
-       * @example {}
-       */
-      extra: Record<string, never>;
-      /**
-       * Format: date-time
-       * @description 更新时间
-       */
-      updatedAt: string;
-      /**
-       * Format: date-time
-       * @description 创建时间，同时作为对外发送时间
-       */
-      createdAt: string;
-    };
-    LogListDto: {
-      /** @description 上一页返回的游标；首次请求不传 */
-      cursor?: number;
-    };
-    LogListResultDto: {
-      /** @description 当前页的 Log 列表 */
-      items: components['schemas']['LogDto'][];
-      /** @description 下一页游标；null 表示没有更多数据 */
-      cursor: number | null;
-    };
-    LogMineListDto: {
-      /** @description 上一页返回的游标；首次请求不传 */
-      cursor?: number;
-      /** @description 完整 Prisma LogWhereInput 筛选条件 */
-      where?: {
-        [key: string]: unknown;
-      };
-    };
-    LogIdDto: {
-      /** @description 目标 Log id */
-      id: number;
-    };
-    UpdateLogDto: {
-      /**
-       * @description 可见范围，默认 PRIVATE
-       * @example PRIVATE
-       * @enum {string}
-       */
-      scope?: 'PRIVATE' | 'PUBLIC';
-      /**
-       * Format: date-time
-       * @description 记录时间（ISO 字符串），不传则服务端以当前时间兼底
-       */
-      logAt?: string;
-      /** @description 正文文本 */
-      text?: string;
-      /** @description 图片 + 视频列表 */
-      medias?: components['schemas']['LogMediaDto'][];
-      /** @description 音频列表 */
-      audios?: components['schemas']['LogAudioDto'][];
-      /** @description 文件列表 */
-      files?: components['schemas']['LogFileDto'][];
-      /** @description 标签列表 */
-      tags?: string[];
-      /** @description 位置坐标列表 */
-      location?: Record<string, never>[];
-      /** @description 关联人员列表 */
-      people?: Record<string, never>[];
-      /** @description 附加信息 */
-      extra?: Record<string, never>;
-      /** @description 要更新的 Log id */
-      id: number;
-    };
-    CreateShareDto: {
-      /** @description 是否动态分享；不传或 false 时固定当前全部匹配 Log ID */
-      dynamic?: boolean;
-      /** @description 当前完整 Prisma LogWhereInput 筛选条件 */
-      where?: {
-        [key: string]: unknown;
-      };
-    };
-    ShareTokenDto: {
-      /** @description 加密 Share id 得到的分享凭证 */
-      token: string;
-    };
-    ShareListDto: {
-      /** @description 上一页返回的游标；首次请求不传 */
-      cursor?: number;
-      /** @description 创建分享时返回的加密凭证 */
-      token: string;
-    };
-    CosTemporaryCredentialDto: {
-      /** @description 临时密钥 SecretId */
-      tmpSecretId: string;
-      /** @description 临时密钥 SecretKey */
-      tmpSecretKey: string;
-      /** @description 临时会话 token，上传时放到 x-cos-security-token */
-      sessionToken: string;
-    };
-    CosCredentialDto: {
-      /** @description 存储桶名称，格式为 BucketName-APPID */
-      bucket: string;
-      /** @description 存储桶地域，如 ap-guangzhou */
-      region: string;
-      /** @description 当前用户的对象目录前缀，如 users/1/ */
-      prefix: string;
-      /** @description 临时密钥开始时间，Unix 秒 */
-      startTime: number;
-      /** @description 临时密钥过期时间，Unix 秒 */
-      expiredTime: number;
-      /** @description 客户端直传使用的临时密钥 */
-      credentials: components['schemas']['CosTemporaryCredentialDto'];
-    };
-    CreateDownloadUrlDto: {
-      /**
-       * @description COS object key
-       * @example users/1/mylog/files/uuid-report.pdf
-       */
-      key: string;
-      /**
-       * @description 下载时使用的文件名
-       * @example 年度总结.pdf
-       */
-      filename: string;
-    };
-    DownloadUrlDto: {
-      /** @description 包含下载文件名响应参数的 COS 短时签名 URL */
-      url: string;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  AppController_hello: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
+    AppController_hello: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content?: never;
-      };
-    };
-  };
-  AppController_helloPost: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content?: never;
-      };
     };
-  };
-  CaptchaController_create: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description 生成一次性图形验证码 */
-      201: {
-        headers: {
-          [name: string]: unknown;
+    AppController_helloPost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['CaptchaCreateDto'];
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-      };
     };
-  };
-  AuthController_signUp: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SignUpDto'];
-      };
-    };
-    responses: {
-      /** @description 注册成功，token 已写入 httpOnly cookie */
-      204: {
-        headers: {
-          [name: string]: unknown;
+    CaptchaController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content?: never;
-      };
-    };
-  };
-  AuthController_signIn: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SignInDto'];
-      };
-    };
-    responses: {
-      /** @description 登录成功，token 已写入 httpOnly cookie */
-      204: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            /** @description 生成一次性图形验证码 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptchaCreateDto"];
+                };
+            };
         };
-        content?: never;
-      };
     };
-  };
-  AuthController_signOut: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description 登出，清除认证 cookie */
-      204: {
-        headers: {
-          [name: string]: unknown;
+    AuthController_signUp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content?: never;
-      };
-    };
-  };
-  QqAuthController_start: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['QqStartDto'];
-      };
-    };
-    responses: {
-      /** @description QQ 授权地址 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignUpDto"];
+            };
         };
-        content: {
-          'application/json': components['schemas']['QqStartResponseDto'];
+        responses: {
+            /** @description 注册成功，token 已写入 httpOnly cookie */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-      };
     };
-  };
-  QqAuthController_startBind: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['QqStartDto'];
-      };
-    };
-    responses: {
-      /** @description QQ 绑定授权地址 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    AuthController_signIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['QqStartResponseDto'];
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignInDto"];
+            };
         };
-      };
-    };
-  };
-  QqAuthController_callback: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['QqCallbackDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
+        responses: {
+            /** @description 登录成功，token 已写入 httpOnly cookie */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content: {
-          'application/json': components['schemas']['QqCallbackResponseDto'];
+    };
+    AuthController_signOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  QqAuthController_signUp: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description QQ 注册并登录成功 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            /** @description 登出，清除认证 cookie */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content?: never;
-      };
     };
-  };
-  QqAuthController_bind: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description QQ 已绑定到当前账号 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+    QqAuthController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content?: never;
-      };
-    };
-  };
-  QqAuthController_unbind: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description QQ 已解绑 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QqStartDto"];
+            };
         };
-        content?: never;
-      };
-    };
-  };
-  EmailAuthController_sendCode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['EmailSendCodeDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
+        responses: {
+            /** @description QQ 授权地址 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QqStartResponseDto"];
+                };
+            };
         };
-        content: {
-          'application/json': components['schemas']['EmailSendCodeResultDto'];
+    };
+    QqAuthController_startBind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  EmailAuthController_bind: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['EmailBindDto'];
-      };
-    };
-    responses: {
-      /** @description 邮箱绑定成功 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QqStartDto"];
+            };
         };
-        content?: never;
-      };
-    };
-  };
-  EmailAuthController_unbind: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description 邮箱已解绑 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+        responses: {
+            /** @description QQ 绑定授权地址 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QqStartResponseDto"];
+                };
+            };
         };
-        content?: never;
-      };
     };
-  };
-  UserController_me: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description 当前登录用户公开信息 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    QqAuthController_callback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['PublicUserDto'];
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QqCallbackDto"];
+            };
         };
-      };
-    };
-  };
-  LogController_create: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateLogDto'];
-      };
-    };
-    responses: {
-      /** @description 创建成功，返回新记录 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QqCallbackResponseDto"];
+                };
+            };
         };
-        content: {
-          'application/json': components['schemas']['LogDto'];
+    };
+    QqAuthController_signUp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  LogController_listPublic: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LogListDto'];
-      };
-    };
-    responses: {
-      /** @description 公开 Log 列表 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            /** @description QQ 注册并登录成功 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content: {
-          'application/json': components['schemas']['LogListResultDto'];
+    };
+    QqAuthController_bind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  LogController_listMine: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LogMineListDto'];
-      };
-    };
-    responses: {
-      /** @description 我的 Log 列表 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            /** @description QQ 已绑定到当前账号 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content: {
-          'application/json': components['schemas']['LogListResultDto'];
+    };
+    QqAuthController_unbind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  LogController_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LogIdDto'];
-      };
-    };
-    responses: {
-      /** @description Log 详情 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        requestBody?: never;
+        responses: {
+            /** @description QQ 已解绑 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-        content: {
-          'application/json': components['schemas']['LogDto'];
+    };
+    EmailAuthController_sendCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-    };
-  };
-  LogController_update: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateLogDto'];
-      };
-    };
-    responses: {
-      /** @description 更新后的 Log */
-      200: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailSendCodeDto"];
+            };
         };
-        content: {
-          'application/json': components['schemas']['LogDto'];
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailSendCodeResultDto"];
+                };
+            };
         };
-      };
     };
-  };
-  LogController_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LogIdDto'];
-      };
-    };
-    responses: {
-      /** @description 删除成功 */
-      204: {
-        headers: {
-          [name: string]: unknown;
+    EmailAuthController_bind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content?: never;
-      };
-    };
-  };
-  ShareController_create: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateShareDto'];
-      };
-    };
-    responses: {
-      /** @description 创建成功，返回加密分享凭证 */
-      201: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailBindDto"];
+            };
         };
-        content: {
-          'application/json': components['schemas']['ShareTokenDto'];
+        responses: {
+            /** @description 邮箱绑定成功 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-      };
     };
-  };
-  ShareController_list: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ShareListDto'];
-      };
-    };
-    responses: {
-      /** @description 分享 Log 列表 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    EmailAuthController_unbind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['LogListResultDto'];
+        requestBody?: never;
+        responses: {
+            /** @description 邮箱已解绑 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
-      };
     };
-  };
-  CosController_createCredential: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description 创建成功，返回客户端 COS 所需信息 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    UserController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['CosCredentialDto'];
+        requestBody?: never;
+        responses: {
+            /** @description 当前登录用户公开信息 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicUserDto"];
+                };
+            };
         };
-      };
     };
-  };
-  CosController_createDownloadUrl: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateDownloadUrlDto'];
-      };
-    };
-    responses: {
-      /** @description 在 COS 配置时长内有效的下载地址 */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    LogController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['DownloadUrlDto'];
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLogDto"];
+            };
         };
-      };
+        responses: {
+            /** @description 创建成功，返回新记录 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogDto"];
+                };
+            };
+        };
     };
-  };
+    LogController_listPublic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogListDto"];
+            };
+        };
+        responses: {
+            /** @description 公开 Log 列表 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogListResultDto"];
+                };
+            };
+        };
+    };
+    LogController_listMine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogMineListDto"];
+            };
+        };
+        responses: {
+            /** @description 我的 Log 列表 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogListResultDto"];
+                };
+            };
+        };
+    };
+    LogController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogIdDto"];
+            };
+        };
+        responses: {
+            /** @description Log 详情 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogDto"];
+                };
+            };
+        };
+    };
+    LogController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLogDto"];
+            };
+        };
+        responses: {
+            /** @description 更新后的 Log */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogDto"];
+                };
+            };
+        };
+    };
+    LogController_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogIdDto"];
+            };
+        };
+        responses: {
+            /** @description 删除成功 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ShareController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateShareDto"];
+            };
+        };
+        responses: {
+            /** @description 创建成功，返回加密分享凭证 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareTokenDto"];
+                };
+            };
+        };
+    };
+    ShareController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareListDto"];
+            };
+        };
+        responses: {
+            /** @description 分享 Log 列表 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogListResultDto"];
+                };
+            };
+        };
+    };
+    CosController_createCredential: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 创建成功，返回客户端 COS 所需信息 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CosCredentialDto"];
+                };
+            };
+        };
+    };
+    CosController_createDownloadUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDownloadUrlDto"];
+            };
+        };
+        responses: {
+            /** @description 在 COS 配置时长内有效的下载地址 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadUrlDto"];
+                };
+            };
+        };
+    };
 }
