@@ -123,7 +123,7 @@ export const useLogEditor = (log?: Log) => {
       medias: medias.map(({ raw, previewFile, metadata }) => ({
         type: raw.type.startsWith('video/') ? ('video' as const) : ('image' as const),
         name: raw.name,
-        url: keys[i++]!,
+        url: keys[i++],
         previewUrl: previewFile ? keys[i++] : undefined,
         metadata,
       })),
@@ -131,13 +131,13 @@ export const useLogEditor = (log?: Log) => {
       audios: audios.map((file) => ({
         type: 'audio' as const,
         name: file.name,
-        url: keys[i++]!,
+        url: keys[i++],
       })),
       /** 已上传的普通文件 */
       files: files.map((file) => ({
         type: 'file' as const,
         name: file.name,
-        url: keys[i++]!,
+        url: keys[i++],
       })),
     };
   };

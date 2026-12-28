@@ -1,6 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { routes, handleHotUpdate } from 'vue-router/auto-routes';
 
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** 页面标题 */
+    title?: string;
+  }
+}
+
 /** 路由实例 */
 export const router = createRouter({
   history: createWebHistory(),

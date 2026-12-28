@@ -2,6 +2,15 @@ import { createRouter, createWebHistory } from 'vue-router';
 import { routes, handleHotUpdate } from 'vue-router/auto-routes';
 import { useUserStore } from '@/stores/user';
 
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** 页面标题 */
+    title?: string;
+    /** 是否需要登录 */
+    auth?: boolean;
+  }
+}
+
 /** 路由实例 */
 export const router = createRouter({
   history: createWebHistory(),
