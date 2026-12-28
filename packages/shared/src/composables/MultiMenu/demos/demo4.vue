@@ -88,11 +88,3 @@ const showMenu = (e: Event, position: PositionType) => {
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "命令式调用",
-  "description": "场景：只能hover，且定位方式固定",
-  "priority": 9
-}
-</pet-info>

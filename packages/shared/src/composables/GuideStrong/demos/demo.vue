@@ -153,11 +153,3 @@ const end = () => {
   margin: 0;
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "基本使用",
-  "description": "手动在不同的事件上绑定控制 step 的方法，使 attrList[step]() 返回正确的蒙层参数。可在修改 step 值的前后加其他逻辑，比如滚动",
-  "priority": 9
-}
-</pet-info>

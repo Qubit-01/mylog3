@@ -62,11 +62,3 @@ const num = ref(0);
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "基本使用",
-  "description": "基操勿6，一看就会用了",
-  "priority": 9
-}
-</pet-info>

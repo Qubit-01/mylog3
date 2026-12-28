@@ -52,11 +52,3 @@ const menu = ref<MultiMenuData[]>(menuData);
   margin: 0;
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "基本使用",
-  "description": "基操勿🤙，可以无限递归",
-  "priority": 9
-}
-</pet-info>

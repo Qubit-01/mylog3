@@ -29,11 +29,3 @@ const text = '哈哈哈${高光}哈哈哈${高光中的${高光}试试}哈哈哈
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "你就学吧",
-  "description": "一学就会",
-  "priority": 9
-}
-</pet-info>

@@ -110,11 +110,3 @@ const leave = () => {
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "单例式使用",
-  "description": "MultiMenu 组件支持单例式使用，所有属性都支持响应式，你可以在任何地方修改，实时生效",
-  "priority": 9
-}
-</pet-info>

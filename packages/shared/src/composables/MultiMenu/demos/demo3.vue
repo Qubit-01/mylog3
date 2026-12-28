@@ -43,11 +43,3 @@ const pushItem = () => {
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "Vue指令调用",
-  "description": "场景：只能hover，且定位方式固定",
-  "priority": 9
-}
-</pet-info>

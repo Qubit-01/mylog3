@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, unref, type MaybeRef } from 'vue';
-import type { Relate, Placement } from '@pet/quantum.Floating';
+import type { Relate, Placement } from '../Floating';
 import MultiMenuSub from './MultiMenuSub.vue';
 import type { MultiMenuData } from '.';
 

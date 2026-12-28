@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, watch } from 'vue';
-import Floating, { offset, shift, flip, type Placement, type Relate } from '@pet/quantum.Floating';
+import Floating, { offset, shift, flip, type Placement, type Relate } from '../Floating';
 import type { MenuItem, MultiMenuData } from '.';
 
 const props = withDefaults(

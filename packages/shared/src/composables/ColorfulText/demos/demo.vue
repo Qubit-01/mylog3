@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import ColorfulText from '@pet/quantum.ColorfulText';
+import ColorfulText from '..';
 </script>
 
 <template>
@@ -43,11 +43,3 @@ import ColorfulText from '@pet/quantum.ColorfulText';
   }
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "基本使用",
-  "description": "基操勿6，一看就会用了",
-  "priority": 9
-}
-</pet-info>

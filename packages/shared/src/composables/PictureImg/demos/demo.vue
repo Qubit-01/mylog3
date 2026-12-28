@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import PictureImg from '@pet/quantum.PictureImg';
+import PictureImg from '..';
 // import examplePic from './assets/example.jpg?preset=modern';
 
 // 示例图片对象，项目中应该是由插件自动转换生成

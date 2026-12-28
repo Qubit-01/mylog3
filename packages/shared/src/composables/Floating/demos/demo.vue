@@ -58,11 +58,3 @@ const show = ref(false);
   margin: 0;
 }
 </style>
-
-<pet-info lang="json">
-{
-  "title": "基本使用，一看就会",
-  "description": "Pet 一直不更新Vue3.4以上，所以不支持defineModel，导致demo展示不了，先看看代码吧",
-  "priority": 9
-}
-</pet-info>
