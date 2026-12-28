@@ -7,7 +7,7 @@
     "./prisma": "./generated/prisma/browser.ts"
   },
   "scripts": {
-    "dev": "nest start --watch",
+    "dev": "prisma generate && nest start --watch",
     "start": "nest start",
     "build": "nest build",
     "format": "oxfmt \"src/**/*.ts\"",
